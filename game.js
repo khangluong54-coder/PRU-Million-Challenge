@@ -1,0 +1,101 @@
+(function () {
+  'use strict';
+  const E=window.PruEngine;
+  const $=id=>document.getElementById(id);
+  const screens=[...document.querySelectorAll('.screen')];
+  const levels={Easy:'Dễ',Medium:'Trung bình',Hard:'Khó'};
+  const number=new Intl.NumberFormat('vi-VN');
+  let bank=[], selectedLevel=null, round=null, interval=null, currentScreen='home', difficultyOrigin='home';
+  let buttons=[];
+  function show(id){
+    for(const screen of screens){const current=screen.id===id;screen.hidden=!current;screen.classList.toggle('active',current);}
+    currentScreen=id;const heading=$(id).querySelector('h1');if(heading){heading.focus({preventScroll:true});}
+    window.scrollTo({top:0,behavior:'auto'});
+  }
+  function setLoadState(ok,msg=''){
+    $('home-start').disabled=!ok;$('rules-start').disabled=!ok;$('load-message').textContent=msg;$('load-message').classList.toggle('error',!ok);
+  }
+  async function loadBank(){try{
+    if(Array.isArray(window.__PRU_QUESTIONS__))bank=window.__PRU_QUESTIONS__;
+    else {const response=await fetch('./questions.json',{cache:'no-store'});if(!response.ok)throw Error('Không thể tải dữ liệu câu hỏi.');bank=await response.json();}
+    E.validateBank(bank);if(!bank.length)throw Error('Ngân hàng câu hỏi đang trống.');setLoadState(true,'');
+  }catch(err){setLoadState(false,'Không thể tải câu hỏi. Hãy mở bản Preview hoặc chạy website qua HTTP.');console.error(err);}}
+  function configureQR(){
+    if(!/^https?:$/.test(location.protocol))return;
+    const url=new URL(location.href);url.hash='';url.search='';
+    $('copy-url').hidden=false;
+    try{window.PruQR.draw($('qr-canvas'),url.href);$('qr-wrap').hidden=false;$('qr-placeholder').hidden=true;$('qr-description').textContent=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(url.hostname)?'Mã QR dùng địa chỉ local; điện thoại cần một URL công khai.':'Quét QR Code để mở trò chơi.';}
+    catch(err){$('qr-description').textContent='Không thể tạo QR cho đường dẫn này. Bạn có thể sao chép URL.';}
+    $('copy-url').addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url.href);}else{const input=document.createElement('textarea');input.value=url.href;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();const ok=document.execCommand('copy');input.remove();if(!ok)throw Error('Clipboard unavailable');}$('copy-message').textContent='Đã sao chép đường dẫn.';}catch{$('copy-message').textContent='Sao chép từ thanh địa chỉ của trình duyệt.';}});
+  }
+  function openDifficulty(from){if(!bank.length)return;difficultyOrigin=from;selectedLevel=null;updateLevelUI();show('difficulty');}
+  function updateLevelUI(){
+    document.querySelectorAll('.level-card').forEach(b=>{b.setAttribute('aria-checked',String(b.dataset.level===selectedLevel));b.disabled=!bank.some(q=>q.difficulty===b.dataset.level);});
+    $('difficulty-start').disabled=!selectedLevel;
+    const count=selectedLevel?Math.min(E.CONFIG.questionsPerGame,bank.filter(q=>q.difficulty===selectedLevel).length):0;
+    $('level-hint').textContent=selectedLevel?`${count} câu hỏi · ${E.CONFIG.secondsPerQuestion} giây mỗi câu`:'Chọn mức độ phù hợp để bắt đầu.';
+  }
+  const stopTimer=()=>{if(interval!==null){clearInterval(interval);interval=null;}};
+  function begin(){
+    if(!selectedLevel)return;
+    try{stopTimer();round=E.startRound(E.makeRound(bank,selectedLevel),selectedLevel);show('game');renderQuestion();}
+    catch(err){$('level-hint').textContent=err.message;}
+  }
+  function renderQuestion(){
+    const q=round.questions[round.index];
+    $('game-level').textContent=levels[round.level];$('question-title').textContent=q.question;$('question-title').focus({preventScroll:true});
+    $('question-counter').textContent=`Câu ${round.index+1}/${round.questions.length}`;
+    $('progress-fill').style.width=`${(round.index+1)/round.questions.length*100}%`;
+    $('progress-track').setAttribute('aria-valuemax',String(round.questions.length));$('progress-track').setAttribute('aria-valuenow',String(round.index+1));
+    $('score').textContent=number.format(round.score);
+    $('answer-grid').replaceChildren();buttons=q.answers.map((answer,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='answer-button';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.dataset.letter=E.LETTERS[i];
+      const letter=document.createElement('span');letter.className='letter';letter.textContent=E.LETTERS[i]+'.';
+      const content=document.createElement('span');content.textContent=answer;b.append(letter,content);b.addEventListener('click',()=>pick(E.LETTERS[i]));$('answer-grid').append(b);return b;
+    });
+    $('feedback').hidden=true;$('feedback').className='answer-feedback';$('feedback').textContent='';
+    $('commit').textContent='Chốt đáp án';$('commit').disabled=true;
+    stopTimer();tick();interval=setInterval(tick,100);
+  }
+  function updateTimer(n){$('timer-number').textContent=String(n);$('timer').style.setProperty('--timer-value',`${n/E.CONFIG.secondsPerQuestion*100}%`);$('timer').classList.toggle('urgent',n<=5);}
+  function tick(){if(!round||round.phase!=='question')return;const n=E.remainingSeconds(round);updateTimer(n);if(n===0)commit();}
+  function pick(letter){if(!round||!E.choose(round,letter)){tick();return;}buttons.forEach(b=>{const chosen=b.dataset.letter===letter;b.classList.toggle('selected',chosen);b.setAttribute('aria-checked',String(chosen));});$('commit').disabled=false;}
+  function commit(){
+    if(!round)return;
+    if(round.phase==='feedback'){if(E.advance(round))renderQuestion();else displayResult();return;}
+    const outcome=E.evaluate(round);if(!outcome)return;stopTimer();
+    if(outcome.outcome==='timeout')updateTimer(0);
+    buttons.forEach(b=>{b.disabled=true;b.classList.toggle('correct',b.dataset.letter===outcome.correct);b.classList.toggle('wrong',outcome.outcome==='wrong'&&b.dataset.letter===round.currentChoice);b.classList.toggle('dimmed',b.dataset.letter!==outcome.correct&&b.dataset.letter!==round.currentChoice);});
+    $('score').textContent=number.format(round.score);
+    const feedback=$('feedback');feedback.hidden=false;const correctAnswer=round.questions[round.index].answers[E.LETTERS.indexOf(outcome.correct)];
+    if(outcome.outcome==='correct'){feedback.textContent='Chính xác! +100 điểm';feedback.classList.add('success');}
+    else if(outcome.outcome==='wrong'){feedback.textContent=`Chưa chính xác. Đáp án đúng: ${outcome.correct}. ${correctAnswer}`;feedback.classList.add('failure');}
+    else{feedback.textContent=`Hết giờ! Đáp án đúng: ${outcome.correct}. ${correctAnswer}`;feedback.classList.add('failure');}
+    $('commit').disabled=false;$('commit').textContent=outcome.outcome==='correct'&&round.index+1<round.questions.length?'Câu tiếp theo':'Xem kết quả';$('commit').focus({preventScroll:true});
+  }
+  function displayResult(){
+    stopTimer();if($('exit-dialog').open)$('exit-dialog').close();
+    const completed=round.outcome==='completed';const titles={completed:'Hoàn thành!',timeout:'Hết giờ!',wrong:'Kết thúc lượt chơi',quit:'Đã kết thúc lượt chơi'};
+    $('result-title').textContent=titles[round.outcome]||'Kết thúc lượt chơi';$('result-icon').textContent=completed?'★':'✓';
+    $('result-description').textContent=`Độ khó: ${levels[round.level]}`;
+    $('result-score').textContent=number.format(round.score);$('result-count').textContent=`${round.correctCount}/${round.questions.length} câu trả lời đúng`;show('result');
+  }
+  function requestExit(){if(currentScreen!=='game'){round=null;stopTimer();show('home');return;}const dialog=$('exit-dialog');if(typeof dialog.showModal==='function')dialog.showModal();else if(window.confirm('Kết thúc lượt chơi?'))quit();}
+  function quit(){if(currentScreen!=='game'||!round)return;stopTimer();round.phase='finished';round.outcome='quit';displayResult();}
+  $('home-brand').addEventListener('click',requestExit);
+  $('home-start').addEventListener('click',()=>openDifficulty('home'));
+  $('home-rules').addEventListener('click',()=>show('rules'));
+  $('rules-back').addEventListener('click',()=>show('home'));
+  $('rules-start').addEventListener('click',()=>openDifficulty('rules'));
+  $('difficulty-back').addEventListener('click',()=>show(difficultyOrigin));
+  document.querySelectorAll('.level-card').forEach(b=>b.addEventListener('click',()=>{selectedLevel=b.dataset.level;updateLevelUI();}));
+  $('difficulty-start').addEventListener('click',begin);
+  $('commit').addEventListener('click',commit);
+  $('quit-game').addEventListener('click',requestExit);
+  $('exit-cancel').addEventListener('click',()=>$('exit-dialog').close());
+  $('exit-confirm').addEventListener('click',quit);
+  $('play-again').addEventListener('click',()=>{round=null;openDifficulty('home');});
+  $('result-home').addEventListener('click',()=>{round=null;show('home');});
+  document.addEventListener('keydown',event=>{if(currentScreen!=='game'||!round||$('exit-dialog').open)return;if(round.phase==='question'&&['1','2','3','4'].includes(event.key)){event.preventDefault();pick(E.LETTERS[Number(event.key)-1]);}if(event.key==='Enter'&&(event.target.tagName!=='BUTTON'||event.target.classList.contains('answer-button'))&&!$('commit').disabled){event.preventDefault();commit();}});
+  configureQR();loadBank();
+})();

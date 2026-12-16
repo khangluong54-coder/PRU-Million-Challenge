@@ -1,0 +1,602 @@
+[
+  {
+    "id": 1,
+    "question": "Mục đích chính của bảo hiểm nhân thọ là gì?",
+    "answers": [
+      "Tăng thu nhập ngay lập tức",
+      "Bảo vệ tài chính trước rủi ro",
+      "Thay thế hoàn toàn tiền tiết kiệm",
+      "Loại bỏ mọi rủi ro"
+    ],
+    "correct": "B",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 2,
+    "question": "Bên mua bảo hiểm là ai?",
+    "answers": [
+      "Người giao kết hợp đồng và đóng phí",
+      "Người khám sức khỏe",
+      "Người làm chứng",
+      "Người quản lý bệnh viện"
+    ],
+    "correct": "A",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 3,
+    "question": "Người được bảo hiểm là ai?",
+    "answers": [
+      "Tư vấn viên bảo hiểm",
+      "Nhân viên ngân hàng",
+      "Người thu phí",
+      "Người có tính mạng hoặc sức khỏe được bảo hiểm"
+    ],
+    "correct": "D",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 4,
+    "question": "Người thụ hưởng có vai trò gì?",
+    "answers": [
+      "Thẩm định sức khỏe",
+      "Thiết kế sản phẩm",
+      "Nhận quyền lợi bảo hiểm theo hợp đồng",
+      "Thu phí bảo hiểm"
+    ],
+    "correct": "C",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 5,
+    "question": "Phí bảo hiểm là gì?",
+    "answers": [
+      "Tiền thưởng của tư vấn viên",
+      "Khoản tiền bên mua đóng theo hợp đồng",
+      "Tiền lãi ngân hàng",
+      "Tiền bồi thường thiệt hại"
+    ],
+    "correct": "B",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 6,
+    "question": "Loại bảo hiểm nào chủ yếu bảo vệ tính mạng con người?",
+    "answers": [
+      "Bảo hiểm hàng hóa",
+      "Bảo hiểm xe cơ giới",
+      "Bảo hiểm tài sản",
+      "Bảo hiểm nhân thọ"
+    ],
+    "correct": "D",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 7,
+    "question": "Hợp đồng bảo hiểm quy định nội dung nào?",
+    "answers": [
+      "Quyền và nghĩa vụ của các bên",
+      "Giá cổ phiếu trên thị trường",
+      "Lương của tư vấn viên",
+      "Thuế thu nhập của khách hàng"
+    ],
+    "correct": "A",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 8,
+    "question": "Khi tham gia bảo hiểm, khách hàng cần kê khai thông tin như thế nào?",
+    "answers": [
+      "Chỉ kê khai thông tin có lợi",
+      "Không cần kê khai",
+      "Trung thực và đầy đủ",
+      "Theo thông tin của người khác"
+    ],
+    "correct": "C",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 9,
+    "question": "Bảo hiểm sức khỏe có thể hỗ trợ chi phí nào theo hợp đồng?",
+    "answers": [
+      "Mua nhà",
+      "Mua xe",
+      "Du lịch",
+      "Điều trị y tế"
+    ],
+    "correct": "D",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 10,
+    "question": "Sự kiện bảo hiểm là gì?",
+    "answers": [
+      "Ngày nhận lương",
+      "Sự kiện được xác định trong hợp đồng làm phát sinh nghĩa vụ chi trả",
+      "Ngày sinh nhật tư vấn viên",
+      "Mọi sự kiện xảy ra trong cuộc sống"
+    ],
+    "correct": "B",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 11,
+    "question": "Tài liệu nào cần đọc để hiểu phạm vi bảo hiểm?",
+    "answers": [
+      "Quảng cáo trên mạng",
+      "Danh thiếp tư vấn viên",
+      "Quy tắc và điều khoản bảo hiểm",
+      "Hóa đơn mua hàng"
+    ],
+    "correct": "C",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 12,
+    "question": "Thời hạn bảo hiểm là gì?",
+    "answers": [
+      "Khoảng thời gian được bảo hiểm theo hợp đồng",
+      "Thời gian đi làm",
+      "Thời gian khám bệnh",
+      "Thời gian tư vấn"
+    ],
+    "correct": "A",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 13,
+    "question": "Bảo hiểm giúp gia đình chủ yếu quản lý điều gì?",
+    "answers": [
+      "Thời gian giải trí",
+      "Lịch làm việc",
+      "Phương tiện đi lại",
+      "Rủi ro tài chính"
+    ],
+    "correct": "D",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 14,
+    "question": "Ai có trách nhiệm giải thích sản phẩm trong quá trình tư vấn?",
+    "answers": [
+      "Bác sĩ",
+      "Tư vấn viên bảo hiểm",
+      "Người giao hàng",
+      "Nhân viên bảo vệ"
+    ],
+    "correct": "B",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 15,
+    "question": "Khi có câu hỏi về hợp đồng, khách hàng nên liên hệ với ai?",
+    "answers": [
+      "Doanh nghiệp bảo hiểm",
+      "Cửa hàng tiện lợi",
+      "Đơn vị vận chuyển",
+      "Bất kỳ người nào trên mạng"
+    ],
+    "correct": "A",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 16,
+    "question": "Quyền lợi bảo hiểm phụ thuộc chủ yếu vào yếu tố nào?",
+    "answers": [
+      "Số lượng bạn bè của khách hàng",
+      "Nghề nghiệp của tư vấn viên",
+      "Điều khoản hợp đồng",
+      "Mức độ nổi tiếng của doanh nghiệp"
+    ],
+    "correct": "C",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 17,
+    "question": "Khi nhận hợp đồng bảo hiểm, khách hàng nên làm gì?",
+    "answers": [
+      "Cất ngay mà không đọc",
+      "Kiểm tra thông tin và điều khoản",
+      "Chia sẻ thông tin cá nhân công khai",
+      "Bỏ qua các quyền lợi"
+    ],
+    "correct": "B",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 18,
+    "question": "Thẩm định bảo hiểm nhằm mục đích gì?",
+    "answers": [
+      "Tăng số lượng quảng cáo",
+      "Xác định tiền lương khách hàng",
+      "Tính doanh thu tư vấn viên",
+      "Đánh giá rủi ro để xem xét chấp nhận bảo hiểm"
+    ],
+    "correct": "D",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 19,
+    "question": "Điều khoản loại trừ bảo hiểm là gì?",
+    "answers": [
+      "Danh sách quyền lợi bổ sung",
+      "Các khoản thưởng cuối năm",
+      "Những trường hợp không thuộc phạm vi chi trả theo điều khoản",
+      "Lịch đóng phí"
+    ],
+    "correct": "C",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 20,
+    "question": "Thời hạn đóng phí và thời hạn bảo hiểm có nhất thiết giống nhau không?",
+    "answers": [
+      "Không, tùy thiết kế sản phẩm",
+      "Luôn giống nhau",
+      "Chỉ khác khi khách hàng lớn tuổi",
+      "Chỉ khác khi mua trực tuyến"
+    ],
+    "correct": "A",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 21,
+    "question": "Sản phẩm bảo hiểm bổ trợ thường có chức năng gì?",
+    "answers": [
+      "Thay thế mọi hợp đồng",
+      "Mở rộng quyền lợi bảo hiểm theo điều khoản",
+      "Xóa toàn bộ phí bảo hiểm",
+      "Đảm bảo lợi nhuận đầu tư"
+    ],
+    "correct": "B",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 22,
+    "question": "Thời gian chờ trong bảo hiểm được hiểu như thế nào?",
+    "answers": [
+      "Thời gian gặp tư vấn viên",
+      "Thời gian đóng phí đầu tiên",
+      "Thời gian nhận hợp đồng",
+      "Khoảng thời gian một số quyền lợi chưa được áp dụng theo điều khoản"
+    ],
+    "correct": "D",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 23,
+    "question": "Khi muốn yêu cầu giải quyết quyền lợi bảo hiểm, khách hàng nên làm gì trước tiên?",
+    "answers": [
+      "Kiểm tra quyền lợi và chuẩn bị hồ sơ theo hướng dẫn",
+      "Hủy hợp đồng",
+      "Đóng thêm phí không có căn cứ",
+      "Chuyển hợp đồng cho người khác"
+    ],
+    "correct": "A",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 24,
+    "question": "Yếu tố nào thường được xem xét khi thẩm định bảo hiểm nhân thọ?",
+    "answers": [
+      "Màu sắc yêu thích",
+      "Số lượt theo dõi mạng xã hội",
+      "Tuổi, sức khỏe và nghề nghiệp",
+      "Thương hiệu điện thoại"
+    ],
+    "correct": "C",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 25,
+    "question": "Quyền lợi đáo hạn được hiểu là gì?",
+    "answers": [
+      "Khoản phí đầu tiên",
+      "Khoản quyền lợi khi hợp đồng đến hạn nếu đáp ứng điều kiện",
+      "Chi phí khám sức khỏe",
+      "Tiền thưởng cho tư vấn viên"
+    ],
+    "correct": "B",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 26,
+    "question": "Giá trị hoàn lại của hợp đồng có phải luôn bằng tổng phí đã đóng không?",
+    "answers": [
+      "Luôn bằng",
+      "Luôn cao hơn",
+      "Luôn bằng một nửa",
+      "Không, phụ thuộc sản phẩm và điều khoản"
+    ],
+    "correct": "D",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 27,
+    "question": "Hợp đồng bảo hiểm có thể mất hiệu lực trong trường hợp nào?",
+    "answers": [
+      "Khách hàng đổi điện thoại",
+      "Khách hàng thay địa chỉ email",
+      "Không đáp ứng điều kiện duy trì hiệu lực theo hợp đồng",
+      "Khách hàng đi du lịch"
+    ],
+    "correct": "C",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 28,
+    "question": "Nếu muốn thay đổi người thụ hưởng, khách hàng nên làm gì?",
+    "answers": [
+      "Chỉ thông báo miệng cho người thân",
+      "Thực hiện thủ tục theo hợp đồng và quy định áp dụng",
+      "Viết lên mạng xã hội",
+      "Không cần thông báo doanh nghiệp"
+    ],
+    "correct": "B",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 29,
+    "question": "Bảo hiểm liên kết đơn vị kết hợp những yếu tố nào?",
+    "answers": [
+      "Bảo vệ bảo hiểm và đầu tư vào các quỹ liên kết",
+      "Tiền gửi ngân hàng và thẻ tín dụng",
+      "Bảo hiểm xe và bảo hiểm nhà",
+      "Vay vốn và mua bất động sản"
+    ],
+    "correct": "A",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 30,
+    "question": "Giá trị đầu tư của sản phẩm liên kết đơn vị có thể thay đổi do yếu tố nào?",
+    "answers": [
+      "Màu sắc hợp đồng",
+      "Số điện thoại khách hàng",
+      "Vị trí văn phòng tư vấn",
+      "Biến động giá trị các quỹ đầu tư"
+    ],
+    "correct": "D",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 31,
+    "question": "Khi tư vấn bảo hiểm, yếu tố nào cần được tìm hiểu để đánh giá nhu cầu khách hàng?",
+    "answers": [
+      "Thương hiệu quần áo",
+      "Thu nhập, nghĩa vụ tài chính và mục tiêu bảo vệ",
+      "Sở thích âm nhạc",
+      "Số lượng bạn bè"
+    ],
+    "correct": "B",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 32,
+    "question": "Tại sao khách hàng cần lưu giữ hồ sơ y tế liên quan đến sự kiện bảo hiểm?",
+    "answers": [
+      "Để thay hợp đồng",
+      "Để quảng cáo sản phẩm",
+      "Để hỗ trợ việc xác minh và giải quyết quyền lợi",
+      "Để thay đổi phí tự động"
+    ],
+    "correct": "C",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 33,
+    "question": "Khi xem bảng minh họa quyền lợi bảo hiểm, khách hàng cần phân biệt điều gì?",
+    "answers": [
+      "Giá trị được đảm bảo và không được đảm bảo",
+      "Số trang và màu giấy",
+      "Logo lớn và logo nhỏ",
+      "Địa chỉ và số điện thoại"
+    ],
+    "correct": "A",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 34,
+    "question": "Mọi sản phẩm bảo hiểm nhân thọ có quyền lợi giống nhau không?",
+    "answers": [
+      "Có, nếu cùng doanh nghiệp",
+      "Có, nếu cùng mức phí",
+      "Không, tùy từng sản phẩm và điều khoản",
+      "Có, nếu cùng độ tuổi"
+    ],
+    "correct": "C",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 35,
+    "question": "Trong hợp đồng giả định, quyền lợi được xác định là 500 triệu đồng và khoản khấu trừ là 20 triệu đồng. Số tiền chi trả còn lại là bao nhiêu?",
+    "answers": [
+      "500 triệu đồng",
+      "520 triệu đồng",
+      "450 triệu đồng",
+      "480 triệu đồng"
+    ],
+    "correct": "D",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 36,
+    "question": "Nếu quyền lợi thương tật giả định bằng 60% số tiền bảo hiểm 800 triệu đồng, số tiền quyền lợi là bao nhiêu?",
+    "answers": [
+      "400 triệu đồng",
+      "480 triệu đồng",
+      "600 triệu đồng",
+      "800 triệu đồng"
+    ],
+    "correct": "B",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 37,
+    "question": "Một hợp đồng có giá trị hoàn lại 75 triệu đồng và khoản nợ phải khấu trừ 5 triệu đồng. Giá trị còn lại theo giả định là bao nhiêu?",
+    "answers": [
+      "70 triệu đồng",
+      "75 triệu đồng",
+      "80 triệu đồng",
+      "65 triệu đồng"
+    ],
+    "correct": "A",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 38,
+    "question": "Nếu phí quản lý hợp đồng giả định là 300.000 đồng mỗi tháng, tổng phí trong 12 tháng là bao nhiêu?",
+    "answers": [
+      "3 triệu đồng",
+      "3,3 triệu đồng",
+      "3,6 triệu đồng",
+      "4,2 triệu đồng"
+    ],
+    "correct": "C",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 39,
+    "question": "Một tài khoản đầu tư có 2.000 đơn vị quỹ với giá 22.000 đồng mỗi đơn vị. Tổng giá trị là bao nhiêu?",
+    "answers": [
+      "22 triệu đồng",
+      "40 triệu đồng",
+      "48 triệu đồng",
+      "44 triệu đồng"
+    ],
+    "correct": "D",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 40,
+    "question": "Trong ví dụ giả định, phí đóng 20 triệu đồng, phí bảo hiểm rủi ro 7 triệu đồng và chi phí khác 1 triệu đồng. Phần còn lại là bao nhiêu?",
+    "answers": [
+      "12 triệu đồng",
+      "13 triệu đồng",
+      "19 triệu đồng",
+      "8 triệu đồng"
+    ],
+    "correct": "A",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 41,
+    "question": "Hai người thụ hưởng nhận quyền lợi 600 triệu đồng theo tỷ lệ 70% và 30%. Số tiền tương ứng là bao nhiêu?",
+    "answers": [
+      "300 và 300 triệu đồng",
+      "420 và 180 triệu đồng",
+      "400 và 200 triệu đồng",
+      "450 và 150 triệu đồng"
+    ],
+    "correct": "B",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 42,
+    "question": "Nếu mỗi lượt chơi gồm 15 câu hỏi và cần có đủ câu cho cả ba độ khó, ngân hàng câu hỏi tối thiểu cần bao nhiêu câu?",
+    "answers": [
+      "15 câu",
+      "30 câu",
+      "45 câu",
+      "50 câu"
+    ],
+    "correct": "C",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 43,
+    "question": "Khi thẩm định phát hiện rủi ro sức khỏe cao hơn dự kiến, doanh nghiệp bảo hiểm có thể làm gì tùy kết quả đánh giá?",
+    "answers": [
+      "Bắt buộc chấp nhận với điều kiện cũ",
+      "Bỏ qua thông tin sức khỏe",
+      "Đảm bảo mọi quyền lợi tự động",
+      "Xem xét chấp nhận có điều kiện hoặc không chấp nhận"
+    ],
+    "correct": "D",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 44,
+    "question": "Trong bảo hiểm liên kết đầu tư, nếu giá trị tài khoản không đủ đáp ứng các khoản phí cần thiết thì điều gì có thể xảy ra?",
+    "answers": [
+      "Quyền lợi tự động tăng",
+      "Hợp đồng có nguy cơ mất hiệu lực theo điều khoản",
+      "Toàn bộ chi phí tự động được miễn",
+      "Lợi nhuận đầu tư luôn tăng"
+    ],
+    "correct": "B",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 45,
+    "question": "Một giá trị đầu tư giả định ban đầu là 100 triệu đồng, sau đó giảm 10%. Giá trị còn lại trước các khoản phí là bao nhiêu?",
+    "answers": [
+      "90 triệu đồng",
+      "95 triệu đồng",
+      "100 triệu đồng",
+      "110 triệu đồng"
+    ],
+    "correct": "A",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 46,
+    "question": "Hai sản phẩm có cùng số tiền bảo hiểm nhưng khác điều khoản loại trừ. Điều này có ý nghĩa gì?",
+    "answers": [
+      "Quyền lợi luôn hoàn toàn giống nhau",
+      "Mức phí bắt buộc phải bằng nhau",
+      "Sản phẩm có nhiều loại trừ luôn tốt hơn",
+      "Phạm vi được chi trả có thể khác nhau"
+    ],
+    "correct": "D",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 47,
+    "question": "Phí đóng hằng năm giả định là 12 triệu đồng, trong khi đóng theo quý là 3,1 triệu đồng mỗi quý. Tổng phí đóng theo quý cao hơn bao nhiêu trong một năm?",
+    "answers": [
+      "200.000 đồng",
+      "400.000 đồng",
+      "600.000 đồng",
+      "1 triệu đồng"
+    ],
+    "correct": "B",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 48,
+    "question": "Khách hàng có chi phí điều trị thực tế nhưng sự kiện không thuộc phạm vi bảo hiểm. Nhận định nào phù hợp nhất?",
+    "answers": [
+      "Chắc chắn được chi trả toàn bộ",
+      "Được chi trả nếu phí bảo hiểm cao",
+      "Việc chi trả phải căn cứ vào phạm vi và điều khoản hợp đồng",
+      "Doanh nghiệp luôn chi trả một nửa"
+    ],
+    "correct": "C",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 49,
+    "question": "Trong hợp đồng giả định, quyền lợi bảo hiểm được tính bằng 1 tỷ đồng cộng với giá trị tài khoản 100 triệu đồng. Tổng quyền lợi là bao nhiêu?",
+    "answers": [
+      "1,1 tỷ đồng",
+      "900 triệu đồng",
+      "1 tỷ đồng",
+      "1,2 tỷ đồng"
+    ],
+    "correct": "A",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 50,
+    "question": "Một quyền lợi giả định có thời gian chờ 90 ngày. Sự kiện xảy ra vào ngày thứ 60 kể từ ngày bắt đầu tính thời gian chờ. Nhận định nào đúng?",
+    "answers": [
+      "Quyền lợi đương nhiên được chi trả",
+      "Thời gian chờ đã kết thúc",
+      "Sự kiện vẫn nằm trong thời gian chờ",
+      "Thời gian chờ không ảnh hưởng đến quyền lợi"
+    ],
+    "correct": "C",
+    "difficulty": "Hard"
+  }
+]

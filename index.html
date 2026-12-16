@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ED1B2E">
+  <meta name="description" content="PRU QUIZ — Trò chơi trắc nghiệm kiến thức bảo hiểm cá nhân.">
+  <title>PRU QUIZ | Thử thách kiến thức</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <button class="wordmark" id="home-brand" type="button" aria-label="PRU QUIZ, về trang chủ">PRU QUIZ</button>
+      <span class="header-caption" id="header-caption">Thử thách kiến thức</span>
+    </div>
+  </header>
+  <main class="app-main" id="main">
+    <section class="screen screen-home active" id="home" aria-labelledby="home-title">
+      <div class="home-content">
+        <div class="home-hero">
+          <div class="question-mark" aria-hidden="true">?</div>
+          <h1 id="home-title" tabindex="-1">Thử thách kiến thức</h1>
+          <p class="lead" id="home-subtitle">15 câu hỏi · 4 đáp án</p>
+          <div class="home-actions">
+            <button id="home-start" class="btn primary wide" type="button" disabled>Bắt đầu</button>
+            <button id="home-rules" class="text-button" type="button">Luật chơi</button>
+          </div>
+          <p class="load-message" id="load-message" role="status">Đang tải ngân hàng câu hỏi…</p>
+        </div>
+        <aside class="qr-panel" aria-labelledby="qr-title">
+          <div class="qr-wrap" id="qr-wrap" hidden><canvas id="qr-canvas" aria-label="Mã QR dẫn đến website" width="180" height="180"></canvas></div>
+          <div class="qr-placeholder" id="qr-placeholder" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <h2 id="qr-title">Chơi trên điện thoại</h2>
+          <p id="qr-description">Mã QR khả dụng khi website được triển khai.</p>
+          <button id="copy-url" class="text-button" type="button" hidden>Sao chép đường dẫn</button>
+          <p class="copy-message" id="copy-message" role="status"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen screen-rules" id="rules" hidden aria-labelledby="rules-title">
+      <button class="back-button" id="rules-back" type="button"><span aria-hidden="true">←</span> Quay lại</button>
+      <div class="center-content">
+        <h1 id="rules-title" tabindex="-1">Luật chơi</h1>
+        <ol class="rules-list">
+          <li><span class="rule-index">1</span><span>Chọn 1 trong 4 đáp án và chốt câu trả lời.</span></li>
+          <li><span class="rule-index">2</span><span>30 giây cho mỗi câu hỏi.</span></li>
+          <li><span class="rule-index">3</span><span>Trả lời đúng: cộng 100 điểm và tiếp tục.</span></li>
+          <li><span class="rule-index">4</span><span>Trả lời sai hoặc hết giờ: kết thúc lượt chơi.</span></li>
+        </ol>
+        <button id="rules-start" class="btn primary wide" type="button" disabled>Bắt đầu chơi</button>
+      </div>
+    </section>
+
+    <section class="screen screen-difficulty" id="difficulty" hidden aria-labelledby="difficulty-title">
+      <button class="back-button" id="difficulty-back" type="button"><span aria-hidden="true">←</span> Quay lại</button>
+      <div class="center-content difficulty-content">
+        <h1 id="difficulty-title" tabindex="-1">Chọn độ khó</h1>
+        <div class="level-grid" id="level-grid" role="radiogroup" aria-label="Độ khó">
+          <button class="level-card" type="button" data-level="Easy" role="radio" aria-checked="false">
+            <span class="level-bars one" aria-hidden="true"><i></i></span>
+            <strong>Dễ</strong><span>Kiến thức cơ bản</span>
+          </button>
+          <button class="level-card" type="button" data-level="Medium" role="radio" aria-checked="false">
+            <span class="level-bars two" aria-hidden="true"><i></i><i></i></span>
+            <strong>Trung bình</strong><span>Kiến thức nâng cao</span>
+          </button>
+          <button class="level-card" type="button" data-level="Hard" role="radio" aria-checked="false">
+            <span class="level-bars three" aria-hidden="true"><i></i><i></i><i></i></span>
+            <strong>Khó</strong><span>Thử thách chuyên sâu</span>
+          </button>
+        </div>
+        <p class="level-hint" id="level-hint" aria-live="polite">Chọn mức độ phù hợp để bắt đầu.</p>
+        <button id="difficulty-start" class="btn primary wide" type="button" disabled>Bắt đầu chơi</button>
+      </div>
+    </section>
+
+    <section class="screen screen-game" id="game" hidden aria-labelledby="question-title">
+      <div class="game-top">
+        <span class="level-label" id="game-level"></span>
+        <button class="text-button exit-button" id="quit-game" type="button">Thoát<span aria-hidden="true"> ×</span></button>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Tiến độ câu hỏi" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="progress-track"><span id="progress-fill"></span></div>
+      <div class="game-status">
+        <div class="question-counter" id="question-counter">Câu 1/15</div>
+        <div class="timer" id="timer" aria-label="Thời gian còn lại"><span id="timer-number">30</span><small>s</small></div>
+        <div class="score-display"><strong id="score">0</strong><span> điểm</span></div>
+      </div>
+      <h1 id="question-title" class="question-title" tabindex="-1"></h1>
+      <div id="answer-grid" class="answer-grid" role="radiogroup" aria-label="Chọn đáp án"></div>
+      <div class="answer-feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+      <div class="game-actions"><button id="commit" class="btn primary wide" type="button" disabled>Chốt đáp án</button></div>
+      <p class="keyboard-hint">Phím 1–4 để chọn, Enter để xác nhận</p>
+    </section>
+
+    <section class="screen screen-result" id="result" hidden aria-labelledby="result-title">
+      <div class="center-content result-content">
+        <div class="result-icon" id="result-icon" aria-hidden="true">★</div>
+        <h1 id="result-title" tabindex="-1">Hoàn thành!</h1>
+        <p class="result-description" id="result-description"></p>
+        <p class="result-score"><strong id="result-score">0</strong><span> điểm</span></p>
+        <p class="result-count" id="result-count"></p>
+        <div class="result-actions"><button class="btn primary" id="play-again" type="button">Chơi lại</button><button class="btn secondary" id="result-home" type="button">Trang chủ</button></div>
+      </div>
+    </section>
+  </main>
+  <footer class="app-footer">PRU QUIZ <span aria-hidden="true">·</span> Phiên bản thử nghiệm</footer>
+  <dialog id="exit-dialog" aria-labelledby="exit-title">
+    <h2 id="exit-title">Kết thúc lượt chơi?</h2><p>Điểm của lượt chơi hiện tại sẽ không được tiếp tục.</p>
+    <div class="dialog-actions"><button class="btn secondary" id="exit-cancel" type="button">Tiếp tục</button><button class="btn primary" id="exit-confirm" type="button">Thoát game</button></div>
+  </dialog>
+  <script src="engine.js" defer></script>
+  <script src="assets/qr.js" defer></script>
+  <script src="game.js" defer></script>
+</body>
+</html>
