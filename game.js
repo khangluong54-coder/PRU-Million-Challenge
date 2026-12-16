@@ -35,6 +35,7 @@
     catch(err){show('home');setLoadState(false,err.message);}
   }
   function renderQuestion(){
+    $('risk-panel').hidden=true;$('question-area').hidden=false;$('timer').hidden=false;
     const q=round.questions[round.index];
     $('game-level').textContent=levels[q.difficulty];$('question-title').textContent=q.question;$('question-title').focus({preventScroll:true});
     $('question-counter').textContent=`Câu ${round.index+1}/${round.questions.length}`;
@@ -53,39 +54,107 @@
   function updateTimer(n){$('timer-number').textContent=String(n);$('timer').style.setProperty('--timer-value',`${n/E.CONFIG.secondsPerQuestion*100}%`);$('timer').classList.toggle('urgent',n<=5);}
   function tick(){if(!round||round.phase!=='question')return;const n=E.remainingSeconds(round);updateTimer(n);if(n===0)commit();}
   function pick(letter){if(!round||!E.choose(round,letter)){tick();return;}buttons.forEach(b=>{const chosen=b.dataset.letter===letter;b.classList.toggle('selected',chosen);b.setAttribute('aria-checked',String(chosen));});$('commit').disabled=false;}
+  function rewardLabel(score){
+    const reward=E.rewardFor(score);
+    return reward ? reward.tier+' · '+reward.gift : 'Chưa đạt mốc quà (500 điểm)';
+  }
+  function showDecision(gained){
+    stopTimer();
+    $('question-area').hidden=true;$('timer').hidden=true;
+    $('risk-success').textContent='Chính xác! +'+number.format(gained)+' điểm';
+    $('risk-current-score').textContent=number.format(round.score);
+    $('risk-stop-score').textContent=number.format(round.score)+' điểm';
+    $('risk-stop-reward').textContent=rewardLabel(round.score);
+    const next=E.SCORE_LADDER[round.index+1];
+    $('risk-next-score').textContent=number.format(next)+' điểm';
+    $('risk-next-reward').textContent=rewardLabel(next);
+    $('risk-panel').hidden=false;
+    $('risk-title').focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'auto'});
+  }
+  function continueRound(){
+    if(!round||round.phase!=='decision')return;
+    if(E.advance(round)) {
+      renderQuestion();
+      window.scrollTo({top:0,behavior:'auto'});
+    }
+  }
+  function stopRound(){
+    if(round&&E.cashOut(round))displayResult();
+  }
   function commit(){
     if(!round)return;
-    if(round.phase==='feedback'){if(E.advance(round))renderQuestion();else displayResult();return;}
+    if(round.phase==='feedback'){E.advance(round);displayResult();return;}
+    if(round.phase!=='question')return;
     const outcome=E.evaluate(round);if(!outcome)return;stopTimer();
-    if(outcome.outcome==='timeout')updateTimer(0);
+    if(outcome.outcome==='timeout'){updateTimer(0);if($('exit-dialog').open)$('exit-dialog').close();}
     buttons.forEach(b=>{b.disabled=true;b.classList.toggle('correct',b.dataset.letter===outcome.correct);b.classList.toggle('wrong',outcome.outcome==='wrong'&&b.dataset.letter===round.currentChoice);b.classList.toggle('dimmed',b.dataset.letter!==outcome.correct&&b.dataset.letter!==round.currentChoice);});
     $('score').textContent=number.format(round.score);
     const feedback=$('feedback');feedback.hidden=false;const correctAnswer=round.questions[round.index].answers[E.LETTERS.indexOf(outcome.correct)];
-    if(outcome.outcome==='correct'){feedback.textContent='Chính xác! +100 điểm';feedback.classList.add('success');}
-    else if(outcome.outcome==='wrong'){feedback.textContent=`Chưa chính xác. Đáp án đúng: ${outcome.correct}. ${correctAnswer}`;feedback.classList.add('failure');}
-    else{feedback.textContent=`Hết giờ! Đáp án đúng: ${outcome.correct}. ${correctAnswer}`;feedback.classList.add('failure');}
-    $('commit').disabled=false;$('commit').textContent=outcome.outcome==='correct'&&round.index+1<round.questions.length?'Câu tiếp theo':'Xem kết quả';$('commit').focus({preventScroll:true});
+    if(outcome.outcome==='correct'){feedback.textContent='Chính xác! +'+number.format(outcome.gained)+' điểm';feedback.classList.add('success');}
+    else if(outcome.outcome==='wrong'){feedback.textContent=`Chưa chính xác. Đáp án đúng: ${outcome.correct}. ${correctAnswer}. Bạn mất toàn bộ điểm.`;feedback.classList.add('failure');}
+    else{feedback.textContent=`Hết giờ! Đáp án đúng: ${outcome.correct}. ${correctAnswer}. Bạn mất toàn bộ điểm.`;feedback.classList.add('failure');}
+    if(round.phase==='decision'){
+      $('commit').disabled=true;showDecision(outcome.gained);return;
+    }
+    $('commit').disabled=false;$('commit').textContent='Xem kết quả';$('commit').focus({preventScroll:true});
   }
   function displayResult(){
     stopTimer();if($('exit-dialog').open)$('exit-dialog').close();
-    const completed=round.outcome==='completed';const titles={completed:'Hoàn thành!',timeout:'Hết giờ!',wrong:'Kết thúc lượt chơi',quit:'Đã kết thúc lượt chơi'};
-    $('result-title').textContent=titles[round.outcome]||'Kết thúc lượt chơi';$('result-icon').textContent=completed?'★':'✓';
-    $('result-description').textContent=`Cấp độ đã đạt: ${levels[round.questions[round.index].difficulty]}`;
-    $('result-score').textContent=number.format(round.score);$('result-count').textContent=`${round.correctCount}/${round.questions.length} câu trả lời đúng`;show('result');
+    const won=round.outcome==='completed'||round.outcome==='cashedOut';
+    const titles={completed:'Chinh phục thành công!',cashedOut:'Bảo toàn điểm thành công!',timeout:'Hết giờ!',wrong:'Kết thúc lượt chơi',quit:'Đã thoát lượt chơi'};
+    $('result-title').textContent=titles[round.outcome]||'Kết thúc lượt chơi';
+    $('result-icon').textContent=won?'★':'×';
+    const level=levels[round.questions[round.index].difficulty];
+    $('result-description').textContent=won?'Cấp độ đã đạt: '+level:'Cấp độ dừng lại: '+level;
+    $('result-score').textContent=number.format(round.score);
+    $('result-count').textContent=`${round.correctCount}/${round.questions.length} câu trả lời đúng`;
+    const reward=won?E.rewardFor(round.score):null;
+    $('result-reward').hidden=!won;
+    $('result-reward-tier').textContent=reward?'Hạng phần thưởng: '+reward.tier:'Chưa đạt mốc quà';
+    $('result-reward-gift').textContent=reward?reward.gift:'Tối thiểu 500 điểm để đạt Bronze';
+    $('result-loss').hidden=won;
+    $('result-loss').textContent=round.lostScore>0?'Bạn đã mất '+number.format(round.lostScore)+' điểm tích lũy.':'Bạn không có điểm để bảo toàn.';
+    show('result');
   }
-  function requestExit(){if(currentScreen!=='game'){round=null;stopTimer();show('home');return;}const dialog=$('exit-dialog');if(typeof dialog.showModal==='function')dialog.showModal();else if(window.confirm('Kết thúc lượt chơi?'))quit();}
-  function quit(){if(currentScreen!=='game'||!round)return;stopTimer();round.phase='finished';round.outcome='quit';displayResult();}
+  function requestExit(){
+    if(currentScreen!=='game'){round=null;stopTimer();show('home');return;}
+    if(!round)return;
+    if(round.phase==='feedback'){E.advance(round);displayResult();return;}
+    if(round.phase==='decision'){
+      $('exit-title').textContent='Dừng và bảo toàn điểm?';
+      $('exit-description').textContent='Bạn sẽ kết thúc lượt chơi với '+number.format(round.score)+' điểm.';
+      $('exit-cancel').textContent='Quay lại lựa chọn';
+      $('exit-confirm').textContent='Dừng & nhận điểm';
+    }else{
+      $('exit-title').textContent='Kết thúc lượt chơi?';
+      $('exit-description').textContent='Thoát khi đang trả lời sẽ mất toàn bộ '+number.format(round.score)+' điểm. Đồng hồ vẫn chạy.';
+      $('exit-cancel').textContent='Tiếp tục';
+      $('exit-confirm').textContent='Thoát game';
+    }
+    const dialog=$('exit-dialog');
+    if(dialog.open)return;
+    if(typeof dialog.showModal==='function')dialog.showModal();
+    else if(window.confirm($('exit-description').textContent))quit();
+  }
+  function quit(){
+    if(currentScreen!=='game'||!round)return;
+    stopTimer();
+    if(E.quit(round))displayResult();
+  }
   $('home-brand').addEventListener('click',requestExit);
   $('home-start').addEventListener('click',begin);
   $('home-rules').addEventListener('click',()=>show('rules'));
   $('rules-back').addEventListener('click',()=>show('home'));
   $('rules-start').addEventListener('click',begin);
   $('commit').addEventListener('click',commit);
+  $('risk-continue').addEventListener('click',continueRound);
+  $('risk-stop').addEventListener('click',stopRound);
   $('quit-game').addEventListener('click',requestExit);
   $('exit-cancel').addEventListener('click',()=>$('exit-dialog').close());
   $('exit-confirm').addEventListener('click',quit);
   $('play-again').addEventListener('click',begin);
   $('result-home').addEventListener('click',()=>{round=null;show('home');});
-  document.addEventListener('keydown',event=>{if(currentScreen!=='game'||!round||$('exit-dialog').open)return;if(round.phase==='question'&&['1','2','3','4'].includes(event.key)){event.preventDefault();pick(E.LETTERS[Number(event.key)-1]);}if(event.key==='Enter'&&(event.target.tagName!=='BUTTON'||event.target.classList.contains('answer-button'))&&!$('commit').disabled){event.preventDefault();commit();}});
+  document.addEventListener('keydown',event=>{if(currentScreen!=='game'||!round||$('exit-dialog').open)return;if(round.phase==='question'&&['1','2','3','4'].includes(event.key)){event.preventDefault();pick(E.LETTERS[Number(event.key)-1]);}if((round.phase==='question'||round.phase==='feedback')&&event.key==='Enter'&&(event.target.tagName!=='BUTTON'||event.target.classList.contains('answer-button'))&&!$('commit').disabled){event.preventDefault();commit();}});
   configureQR();loadBank();
 })();

@@ -3,3 +3,45 @@
 @media(max-width:780px){.header-inner{min-height:62px;padding:0 22px}.app-main{padding:25px 22px 35px;align-items:flex-start}.screen{padding:0;min-height:450px}.home-content{min-height:auto;grid-template-columns:1fr;gap:22px}.home-hero{padding:26px 0 0}.qr-panel{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}.header-caption{font-size:12px}.level-grid{gap:10px;margin-top:25px}.level-card{min-height:175px;padding:18px 8px;border-radius:13px}.level-card>span:last-child{font-size:13px}.game-status{margin-bottom:9px}.question-title{margin-bottom:18px}.answer-button{font-size:15px;padding:12px 13px;min-height:71px}.rules-list li{font-size:17px}.result-content{min-height:420px}}
 @media(max-width:480px){.header-inner{padding:0 18px}.wordmark{font-size:23px}.header-caption{display:none}.app-main{padding:24px 16px 30px}.screen{min-height:0}.home-hero{padding-top:12px}.question-mark{margin-bottom:24px}.lead{font-size:17px;margin-bottom:26px}.qr-panel{padding-top:20px}.qr-wrap canvas{width:142px;height:142px}.center-content{padding:0 0 10px}.back-button{margin-bottom:20px}.level-grid{grid-template-columns:1fr;margin:23px 0 14px;gap:10px}.level-card{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;align-content:center;align-items:center;text-align:left;gap:1px 15px;min-height:90px;padding:14px 17px}.level-bars{grid-row:1/3;height:34px;align-self:center;gap:3px}.level-bars i{width:8px;height:12px;border-radius:2px}.level-bars i:nth-child(2){height:22px}.level-bars i:nth-child(3){height:32px}.level-card strong{font-size:22px}.level-card>span:last-child{font-size:13px}.rules-list{gap:12px;margin:18px 0 26px}.rule-index{flex-basis:34px;height:34px}.rules-list li{font-size:15px;gap:11px}.answer-grid{grid-template-columns:1fr;gap:8px}.answer-button{min-height:54px;font-size:15px;padding:10px 12px}.game-status{grid-template-columns:1fr 54px 1fr;gap:8px}.timer{width:52px;height:52px;font-size:17px}.question-counter,.score-display{font-size:13px}.score-display strong{font-size:17px}.question-title{font-size:24px;line-height:1.3;margin:12px 0 16px}.keyboard-hint{display:none}.game-actions{margin:16px 0 0}.btn{font-size:16px;min-height:50px}.result-content{min-height:430px}.result-actions{gap:8px}.result-actions .btn{padding:10px 12px}.result-count{font-size:17px}.app-footer{padding:11px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Risk & Reward: a decision state within Gameplay, preserving the four screens. */
+.score-display{grid-column:3}
+.risk-panel{max-width:820px;margin:18px auto 0;text-align:center;animation:screen-in .2s ease-out}
+.risk-success{margin:0 0 8px;color:var(--green);font-size:15px;font-weight:700}
+.risk-panel h2{margin:0 0 8px;font-size:clamp(26px,3.4vw,37px);line-height:1.2;color:#242624;letter-spacing:-.6px}
+.risk-panel h2:focus{outline:none}
+.risk-current-label{margin:0;color:var(--muted);font-size:15px}
+.risk-current-score{font-size:clamp(42px,6vw,64px);font-weight:800;color:var(--red);letter-spacing:-1.5px;line-height:1.12;margin:4px 0 24px;font-variant-numeric:tabular-nums}
+.risk-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.risk-card{border:1px solid #aeb7ba;border-radius:14px;padding:21px 20px 18px;display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.risk-card-continue{border-color:var(--red);background:#fff5f6}
+.risk-card-symbol{display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--ink);font-size:24px;font-weight:800;line-height:1;width:38px;height:38px;margin-bottom:6px}
+.risk-card-continue .risk-card-symbol{background:var(--pink);color:var(--red)}
+.risk-card h3{font-size:23px;margin:0 0 12px;line-height:1.2}
+.risk-card-continue h3,.risk-card-continue .risk-target{color:var(--red-dark)}
+.risk-label{font-size:13px;color:var(--muted);margin:0 0 4px}
+.risk-target{font-size:28px;line-height:1.1;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.risk-reward{margin:9px 0 12px;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.risk-warning,.risk-safe{font-size:13px;margin:auto 0 14px;min-height:39px;display:flex;align-items:center}
+.risk-warning{color:#9b1421}
+.risk-safe{color:var(--green)}
+.risk-card .btn{width:100%;font-size:16px;min-height:48px;padding:11px 10px}
+.reward-notice{font-size:12px;color:var(--muted);text-align:center;margin:13px 0 0}
+.screen-rules .reward-notice{margin:0 0 20px}
+.result-reward{width:min(100%,440px);border:1px solid var(--line);border-radius:12px;padding:15px;margin:-12px 0 24px;background:var(--soft);text-align:center}
+.result-reward p{margin:0 0 5px;font-size:15px;font-weight:700;color:var(--red-dark)}
+.result-reward strong{display:block;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.result-reward small{display:block;color:var(--muted);font-size:12px;margin:8px 0 0}
+.result-loss{font-size:15px;color:#9b1421;margin:-10px 0 24px}
+@media(max-width:560px){
+  .risk-panel{margin:10px auto 0}
+  .risk-current-score{margin-bottom:16px}
+  .risk-options{grid-template-columns:1fr;gap:10px}
+  .risk-card{padding:14px 16px 12px}
+  .risk-card-symbol{display:none}
+  .risk-card h3{font-size:20px;margin-bottom:6px}
+  .risk-target{font-size:25px}
+  .risk-reward{margin:6px 0}
+  .risk-warning,.risk-safe{min-height:0;margin:0 0 10px}
+  .risk-card .btn{min-height:44px}
+}
