@@ -5,7 +5,8 @@
   else root.PruEngine = api;
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
-  const LEVELS = Object.freeze(['Easy', 'Medium', 'Hard']);
+  const LEVELS = Object.freeze(['VeryEasy', 'Easy', 'Medium', 'Hard', 'VeryHard']);
+  const LEGACY_LEVELS = Object.freeze(['Easy','Medium','Hard']);
   const LETTERS = Object.freeze(['A', 'B', 'C', 'D']);
   const CONFIG = Object.freeze({ questionsPerGame: 15, secondsPerQuestion: 30, pointsPerCorrect: 100 });
   function validateBank(bank) {
@@ -25,16 +26,20 @@
     }
     return result;
   }
-  function makeRound(bank, level, count = CONFIG.questionsPerGame, random = Math.random) {
+  function makeProgressiveRound(bank, random = Math.random) {
     validateBank(bank);
-    if (!LEVELS.includes(level)) throw Error('Độ khó không hợp lệ.');
-    const eligible = bank.filter(q => q.difficulty === level);
-    if (eligible.length === 0) throw Error('Không có câu hỏi ở độ khó này.');
-    return shuffle(eligible, random).slice(0, Math.min(count, eligible.length));
+    /* Old 3-level banks remain usable; 5-level banks use three questions per stage. */
+    const stages = bank.some(q=>q.difficulty==='VeryEasy'||q.difficulty==='VeryHard') ? LEVELS : LEGACY_LEVELS;
+    const perStage = CONFIG.questionsPerGame / stages.length;
+    return stages.flatMap(level => {
+      const eligible=bank.filter(q=>q.difficulty===level);
+      if(eligible.length<perStage)throw Error('Chưa đủ câu hỏi tại mức '+level+' (cần ít nhất '+perStage+').');
+      return shuffle(eligible,random).slice(0,perStage);
+    });
   }
-  function startRound(questions, level, now = Date.now()) {
+  function startRound(questions, now = Date.now()) {
     if (!questions.length) throw Error('Không thể bắt đầu lượt chơi trống.');
-    return {questions, level, index:0, score:0, correctCount:0, currentChoice:null, phase:'question', outcome:null, deadline:now + CONFIG.secondsPerQuestion*1000};
+    return {questions, index:0, score:0, correctCount:0, currentChoice:null, phase:'question', outcome:null, deadline:now + CONFIG.secondsPerQuestion*1000};
   }
   function remainingSeconds(round, now = Date.now()) {
     return Math.max(0, Math.ceil((round.deadline-now)/1000));
@@ -65,5 +70,5 @@
     round.index++; round.currentChoice=null; round.outcome=null; round.phase='question'; round.deadline=now+CONFIG.secondsPerQuestion*1000;
     return true;
   }
-  return {LEVELS,LETTERS,CONFIG,validateBank,shuffle,makeRound,startRound,remainingSeconds,choose,evaluate,advance};
+  return {LEVELS,LETTERS,CONFIG,validateBank,shuffle,makeProgressiveRound,startRound,remainingSeconds,choose,evaluate,advance};
 });

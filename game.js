@@ -3,9 +3,9 @@
   const E=window.PruEngine;
   const $=id=>document.getElementById(id);
   const screens=[...document.querySelectorAll('.screen')];
-  const levels={Easy:'Dễ',Medium:'Trung bình',Hard:'Khó'};
+  const levels={VeryEasy:'Siêu dễ',Easy:'Dễ',Medium:'Trung bình',Hard:'Khó',VeryHard:'Siêu khó'};
   const number=new Intl.NumberFormat('vi-VN');
-  let bank=[], selectedLevel=null, round=null, interval=null, currentScreen='home', difficultyOrigin='home';
+  let bank=[], round=null, interval=null, currentScreen='home';
   let buttons=[];
   function show(id){
     for(const screen of screens){const current=screen.id===id;screen.hidden=!current;screen.classList.toggle('active',current);}
@@ -18,8 +18,8 @@
   async function loadBank(){try{
     if(Array.isArray(window.__PRU_QUESTIONS__))bank=window.__PRU_QUESTIONS__;
     else {const response=await fetch('./questions.json',{cache:'no-store'});if(!response.ok)throw Error('Không thể tải dữ liệu câu hỏi.');bank=await response.json();}
-    E.validateBank(bank);if(!bank.length)throw Error('Ngân hàng câu hỏi đang trống.');setLoadState(true,'');
-  }catch(err){setLoadState(false,'Không thể tải câu hỏi. Hãy mở bản Preview hoặc chạy website qua HTTP.');console.error(err);}}
+    E.validateBank(bank);E.makeProgressiveRound(bank);setLoadState(true,'');
+  }catch(err){setLoadState(false,'Không thể tải đủ câu hỏi: '+err.message);console.error(err);}}
   function configureQR(){
     if(!/^https?:$/.test(location.protocol))return;
     const url=new URL(location.href);url.hash='';url.search='';
@@ -28,22 +28,15 @@
     catch(err){$('qr-description').textContent='Không thể tạo QR cho đường dẫn này. Bạn có thể sao chép URL.';}
     $('copy-url').addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url.href);}else{const input=document.createElement('textarea');input.value=url.href;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();const ok=document.execCommand('copy');input.remove();if(!ok)throw Error('Clipboard unavailable');}$('copy-message').textContent='Đã sao chép đường dẫn.';}catch{$('copy-message').textContent='Sao chép từ thanh địa chỉ của trình duyệt.';}});
   }
-  function openDifficulty(from){if(!bank.length)return;difficultyOrigin=from;selectedLevel=null;updateLevelUI();show('difficulty');}
-  function updateLevelUI(){
-    document.querySelectorAll('.level-card').forEach(b=>{b.setAttribute('aria-checked',String(b.dataset.level===selectedLevel));b.disabled=!bank.some(q=>q.difficulty===b.dataset.level);});
-    $('difficulty-start').disabled=!selectedLevel;
-    const count=selectedLevel?Math.min(E.CONFIG.questionsPerGame,bank.filter(q=>q.difficulty===selectedLevel).length):0;
-    $('level-hint').textContent=selectedLevel?`${count} câu hỏi · ${E.CONFIG.secondsPerQuestion} giây mỗi câu`:'Chọn mức độ phù hợp để bắt đầu.';
-  }
   const stopTimer=()=>{if(interval!==null){clearInterval(interval);interval=null;}};
   function begin(){
-    if(!selectedLevel)return;
-    try{stopTimer();round=E.startRound(E.makeRound(bank,selectedLevel),selectedLevel);show('game');renderQuestion();}
-    catch(err){$('level-hint').textContent=err.message;}
+    if(!bank.length)return;
+    try{stopTimer();round=E.startRound(E.makeProgressiveRound(bank));show('game');renderQuestion();}
+    catch(err){show('home');setLoadState(false,err.message);}
   }
   function renderQuestion(){
     const q=round.questions[round.index];
-    $('game-level').textContent=levels[round.level];$('question-title').textContent=q.question;$('question-title').focus({preventScroll:true});
+    $('game-level').textContent=levels[q.difficulty];$('question-title').textContent=q.question;$('question-title').focus({preventScroll:true});
     $('question-counter').textContent=`Câu ${round.index+1}/${round.questions.length}`;
     $('progress-fill').style.width=`${(round.index+1)/round.questions.length*100}%`;
     $('progress-track').setAttribute('aria-valuemax',String(round.questions.length));$('progress-track').setAttribute('aria-valuenow',String(round.index+1));
@@ -77,24 +70,21 @@
     stopTimer();if($('exit-dialog').open)$('exit-dialog').close();
     const completed=round.outcome==='completed';const titles={completed:'Hoàn thành!',timeout:'Hết giờ!',wrong:'Kết thúc lượt chơi',quit:'Đã kết thúc lượt chơi'};
     $('result-title').textContent=titles[round.outcome]||'Kết thúc lượt chơi';$('result-icon').textContent=completed?'★':'✓';
-    $('result-description').textContent=`Độ khó: ${levels[round.level]}`;
+    $('result-description').textContent=`Cấp độ đã đạt: ${levels[round.questions[round.index].difficulty]}`;
     $('result-score').textContent=number.format(round.score);$('result-count').textContent=`${round.correctCount}/${round.questions.length} câu trả lời đúng`;show('result');
   }
   function requestExit(){if(currentScreen!=='game'){round=null;stopTimer();show('home');return;}const dialog=$('exit-dialog');if(typeof dialog.showModal==='function')dialog.showModal();else if(window.confirm('Kết thúc lượt chơi?'))quit();}
   function quit(){if(currentScreen!=='game'||!round)return;stopTimer();round.phase='finished';round.outcome='quit';displayResult();}
   $('home-brand').addEventListener('click',requestExit);
-  $('home-start').addEventListener('click',()=>openDifficulty('home'));
+  $('home-start').addEventListener('click',begin);
   $('home-rules').addEventListener('click',()=>show('rules'));
   $('rules-back').addEventListener('click',()=>show('home'));
-  $('rules-start').addEventListener('click',()=>openDifficulty('rules'));
-  $('difficulty-back').addEventListener('click',()=>show(difficultyOrigin));
-  document.querySelectorAll('.level-card').forEach(b=>b.addEventListener('click',()=>{selectedLevel=b.dataset.level;updateLevelUI();}));
-  $('difficulty-start').addEventListener('click',begin);
+  $('rules-start').addEventListener('click',begin);
   $('commit').addEventListener('click',commit);
   $('quit-game').addEventListener('click',requestExit);
   $('exit-cancel').addEventListener('click',()=>$('exit-dialog').close());
   $('exit-confirm').addEventListener('click',quit);
-  $('play-again').addEventListener('click',()=>{round=null;openDifficulty('home');});
+  $('play-again').addEventListener('click',begin);
   $('result-home').addEventListener('click',()=>{round=null;show('home');});
   document.addEventListener('keydown',event=>{if(currentScreen!=='game'||!round||$('exit-dialog').open)return;if(round.phase==='question'&&['1','2','3','4'].includes(event.key)){event.preventDefault();pick(E.LETTERS[Number(event.key)-1]);}if(event.key==='Enter'&&(event.target.tagName!=='BUTTON'||event.target.classList.contains('answer-button'))&&!$('commit').disabled){event.preventDefault();commit();}});
   configureQR();loadBank();

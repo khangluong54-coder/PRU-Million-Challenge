@@ -28,8 +28,9 @@ for row in rows:
     qid = int(raw_id)
     if qid < 1 or qid in seen or float(raw_id) != qid:
         raise ValueError(f'Invalid or duplicate question ID: {raw_id}')
-    correct, difficulty = str(correct).strip().upper(), str(difficulty).strip().capitalize()
-    if correct not in ('A', 'B', 'C', 'D') or difficulty not in ('Easy', 'Medium', 'Hard'):
+    correct = str(correct).strip().upper()
+    difficulty = {'veryeasy':'VeryEasy','easy':'Easy','medium':'Medium','hard':'Hard','veryhard':'VeryHard'}.get(str(difficulty).strip().lower())
+    if correct not in ('A', 'B', 'C', 'D') or difficulty is None:
         raise ValueError(f'Invalid answer/difficulty: {qid}')
     seen.add(qid)
     questions.append({'id': qid, 'question': str(question).strip(), 'answers': [str(v).strip() for v in (a,b,c,d)], 'correct': correct, 'difficulty': difficulty})
@@ -37,5 +38,5 @@ if not questions:
     raise ValueError('No questions found.')
 args.output.write_text(json.dumps(questions, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f'Saved {len(questions)} questions to {args.output}')
-for level in ('Easy', 'Medium', 'Hard'):
+for level in ('VeryEasy','Easy','Medium','Hard','VeryHard'):
     print(level, sum(q['difficulty'] == level for q in questions))

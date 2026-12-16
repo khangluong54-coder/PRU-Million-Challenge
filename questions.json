@@ -9,7 +9,7 @@
       "Loại bỏ mọi rủi ro"
     ],
     "correct": "B",
-    "difficulty": "Easy"
+    "difficulty": "VeryEasy"
   },
   {
     "id": 2,
@@ -21,7 +21,7 @@
       "Người quản lý bệnh viện"
     ],
     "correct": "A",
-    "difficulty": "Easy"
+    "difficulty": "VeryEasy"
   },
   {
     "id": 3,
@@ -33,7 +33,7 @@
       "Người có tính mạng hoặc sức khỏe được bảo hiểm"
     ],
     "correct": "D",
-    "difficulty": "Easy"
+    "difficulty": "VeryEasy"
   },
   {
     "id": 4,
@@ -45,7 +45,7 @@
       "Thu phí bảo hiểm"
     ],
     "correct": "C",
-    "difficulty": "Easy"
+    "difficulty": "VeryEasy"
   },
   {
     "id": 5,
@@ -57,7 +57,7 @@
       "Tiền bồi thường thiệt hại"
     ],
     "correct": "B",
-    "difficulty": "Easy"
+    "difficulty": "VeryEasy"
   },
   {
     "id": 6,
@@ -69,7 +69,7 @@
       "Bảo hiểm nhân thọ"
     ],
     "correct": "D",
-    "difficulty": "Easy"
+    "difficulty": "VeryEasy"
   },
   {
     "id": 7,
@@ -93,7 +93,7 @@
       "Theo thông tin của người khác"
     ],
     "correct": "C",
-    "difficulty": "Easy"
+    "difficulty": "VeryEasy"
   },
   {
     "id": 9,
@@ -105,7 +105,7 @@
       "Điều trị y tế"
     ],
     "correct": "D",
-    "difficulty": "Easy"
+    "difficulty": "VeryEasy"
   },
   {
     "id": 10,
@@ -153,7 +153,7 @@
       "Rủi ro tài chính"
     ],
     "correct": "D",
-    "difficulty": "Easy"
+    "difficulty": "VeryEasy"
   },
   {
     "id": 14,
@@ -177,7 +177,7 @@
       "Bất kỳ người nào trên mạng"
     ],
     "correct": "A",
-    "difficulty": "Easy"
+    "difficulty": "VeryEasy"
   },
   {
     "id": 16,
@@ -225,7 +225,7 @@
       "Lịch đóng phí"
     ],
     "correct": "C",
-    "difficulty": "Medium"
+    "difficulty": "Easy"
   },
   {
     "id": 20,
@@ -273,7 +273,7 @@
       "Chuyển hợp đồng cho người khác"
     ],
     "correct": "A",
-    "difficulty": "Medium"
+    "difficulty": "Easy"
   },
   {
     "id": 24,
@@ -309,7 +309,7 @@
       "Không, phụ thuộc sản phẩm và điều khoản"
     ],
     "correct": "D",
-    "difficulty": "Medium"
+    "difficulty": "Hard"
   },
   {
     "id": 27,
@@ -345,7 +345,7 @@
       "Vay vốn và mua bất động sản"
     ],
     "correct": "A",
-    "difficulty": "Medium"
+    "difficulty": "Hard"
   },
   {
     "id": 30,
@@ -357,7 +357,7 @@
       "Biến động giá trị các quỹ đầu tư"
     ],
     "correct": "D",
-    "difficulty": "Medium"
+    "difficulty": "Hard"
   },
   {
     "id": 31,
@@ -393,7 +393,7 @@
       "Địa chỉ và số điện thoại"
     ],
     "correct": "A",
-    "difficulty": "Medium"
+    "difficulty": "Hard"
   },
   {
     "id": 34,
@@ -405,7 +405,7 @@
       "Có, nếu cùng độ tuổi"
     ],
     "correct": "C",
-    "difficulty": "Medium"
+    "difficulty": "Easy"
   },
   {
     "id": 35,
@@ -465,7 +465,7 @@
       "44 triệu đồng"
     ],
     "correct": "D",
-    "difficulty": "Hard"
+    "difficulty": "VeryHard"
   },
   {
     "id": 40,
@@ -477,7 +477,7 @@
       "8 triệu đồng"
     ],
     "correct": "A",
-    "difficulty": "Hard"
+    "difficulty": "VeryHard"
   },
   {
     "id": 41,
@@ -489,16 +489,16 @@
       "450 và 150 triệu đồng"
     ],
     "correct": "B",
-    "difficulty": "Hard"
+    "difficulty": "VeryHard"
   },
   {
     "id": 42,
-    "question": "Nếu mỗi lượt chơi gồm 15 câu hỏi và cần có đủ câu cho cả ba độ khó, ngân hàng câu hỏi tối thiểu cần bao nhiêu câu?",
+    "question": "Trong ví dụ giả định, bên mua đóng phí 12 triệu đồng mỗi năm trong 5 năm. Tổng phí đã đóng là bao nhiêu?",
     "answers": [
-      "15 câu",
-      "30 câu",
-      "45 câu",
-      "50 câu"
+      "48 triệu đồng",
+      "50 triệu đồng",
+      "60 triệu đồng",
+      "72 triệu đồng"
     ],
     "correct": "C",
     "difficulty": "Hard"
@@ -513,7 +513,7 @@
       "Xem xét chấp nhận có điều kiện hoặc không chấp nhận"
     ],
     "correct": "D",
-    "difficulty": "Hard"
+    "difficulty": "VeryHard"
   },
   {
     "id": 44,
@@ -525,7 +525,7 @@
       "Lợi nhuận đầu tư luôn tăng"
     ],
     "correct": "B",
-    "difficulty": "Hard"
+    "difficulty": "VeryHard"
   },
   {
     "id": 45,
@@ -537,7 +537,7 @@
       "110 triệu đồng"
     ],
     "correct": "A",
-    "difficulty": "Hard"
+    "difficulty": "VeryHard"
   },
   {
     "id": 46,
@@ -561,7 +561,7 @@
       "1 triệu đồng"
     ],
     "correct": "B",
-    "difficulty": "Hard"
+    "difficulty": "VeryHard"
   },
   {
     "id": 48,
@@ -573,7 +573,7 @@
       "Doanh nghiệp luôn chi trả một nửa"
     ],
     "correct": "C",
-    "difficulty": "Hard"
+    "difficulty": "VeryHard"
   },
   {
     "id": 49,
@@ -585,7 +585,7 @@
       "1,2 tỷ đồng"
     ],
     "correct": "A",
-    "difficulty": "Hard"
+    "difficulty": "VeryHard"
   },
   {
     "id": 50,
@@ -597,6 +597,6 @@
       "Thời gian chờ không ảnh hưởng đến quyền lợi"
     ],
     "correct": "C",
-    "difficulty": "Hard"
+    "difficulty": "VeryHard"
   }
 ]
