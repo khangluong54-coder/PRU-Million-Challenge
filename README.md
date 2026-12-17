@@ -1,8 +1,8 @@
-# Cho mỗi cuộc sống, cho mỗi tương lai — V1.4.1 — Toàn bộ 51 câu
+# Cho mỗi cuộc sống, cho mỗi tương lai — V1.4.2 — Toàn bộ 51 câu
 
 Phiên bản thử nghiệm trò chơi onboarding Prudential.
 
-## Tài nguyên hình ảnh V1.4.1
+## Tài nguyên hình ảnh V1.4.2
 
 - Desktop: `assets/images/kv-desktop-v141.png` — ảnh gia đình trên tàu đã bổ sung dải lụa đỏ toàn chiều ngang, theo hình người dùng chọn. Nền bao phủ màn hình; có thể cắt ở cạnh theo tỷ lệ trình duyệt.
 - Mobile dọc: `assets/images/kv-mobile.png` — ảnh cabin tàu dọc do người dùng gửi, nguyên file.
@@ -17,13 +17,13 @@ Giữ nguyên Risk & Reward, luật 30 giây/câu, các mức điểm/huy hiệu
 
 ## Cập nhật từ repo V1.3 hiện tại
 
-Giải nén ZIP cập nhật, tải **các file và thư mục bên trong ZIP** vào thư mục gốc repo đang có. Commit trực tiếp vào main. Không xóa file cũ. `questions.json` giữ nguyên, không cần upload lại: bản V1.4.1 dùng toàn bộ dữ liệu 51 câu hiện có. Các font, huy hiệu, hình nền mobile và QR đang có không cần upload lại. `assets/images/kv-desktop-v141.png` là file hình mới (file cũ được giữ để có thể khôi phục).
+Giải nén ZIP cập nhật, tải **các file và thư mục bên trong ZIP** vào thư mục gốc repo đang có. Commit trực tiếp vào main. Không xóa file cũ. `questions.json` giữ nguyên, không cần upload lại: bản V1.4.2 dùng toàn bộ dữ liệu 51 câu hiện có. Các font, huy hiệu, hình nền mobile và QR đang có không cần upload lại. `assets/images/kv-desktop-v141.png` là file hình mới (file cũ được giữ để có thể khôi phục).
 
 **Đã tích hợp MP3**: bản nhạc “Corporate Motivational Inspiring Pop (Full)” do bạn gửi, giữ toàn bộ thời lượng ~2 phút 25 giây, nén MP3 128 kbps để tải nhanh trên mobile. File nhạc nằm ở `assets/audio/welcome.mp3`. Vui lòng kiểm tra giấy phép cho phép xuất bản file âm thanh trên repository GitHub công khai trước khi upload. 
 
 ## 1. Chơi thử trên máy tính
 
-- Có thể tạo file **PRU_Visual_Preview_v1.4.1.html** bằng lệnh `python3 scripts/build_preview.py` từ bản nguồn đầy đủ (không cần Internet để chơi preview).
+- Có thể tạo file **PRU_Visual_Preview_v1.4.2.html** bằng lệnh `python3 scripts/build_preview.py` từ bản nguồn đầy đủ (không cần Internet để chơi preview).
 - Hoặc giải nén source code, mở Terminal trong thư mục chứa `index.html`, chạy `python3 -m http.server 8000`, rồi mở `http://localhost:8000/`.
 - `index.html` cần HTTP để tải `questions.json`; không mở bằng cách nhấp đúp trực tiếp vào file này.
 
@@ -61,6 +61,9 @@ Cách chia bộ 30 và 16 theo độ khó là phân loại kỹ thuật đề xu
 
 ## 3. Đưa lên GitHub Pages
 
+**Bản cập nhật V1.4.2 từ V1.4.1:** ZIP chỉ chứa index.html, style.css, music.js và tài liệu/script/test đã đồng bộ. Không cần tải lại MP3, ảnh, ngân hàng câu hỏi hoặc engine.js/game.js.
+
+
 1. Mở repository `PRU-Million-Challenge` hiện có. GitHub Pages công khai không phải nơi lưu nội dung đào tạo mật; chỉ dùng bộ câu hỏi được phép công khai.
 2. Chọn **Add file → Upload files**. Giải nén ZIP. Sau khi xác nhận quyền sử dụng các tài nguyên, kéo **nội dung ZIP đã giải nén** vào repository (không upload nguyên ZIP hay cả thư mục bao ngoài). Đảm bảo `index.html`, `style.css`, `game.js` nằm ở gốc, các thư mục assets giữ đúng cấu trúc. Có thể ghi đè các file cùng tên; không cần xoá repo cũ. Nếu không có quyền webfont, áp dụng phương án dùng Arial ở trên trước khi upload. Giữ nguyên repository `PRU-Million-Challenge` và URL cũ để QR và các link đã chia sẻ vẫn hoạt động.
 3. Commit thay đổi vào `main`. Không cần chỉnh Settings → Pages nếu đã bật. Đợi GitHub tự triển khai.
@@ -92,7 +95,7 @@ PRU-Visual/
   style.css          Giao diện responsive
   engine.js          Logic chơi và chấm điểm
   game.js            Tương tác trình duyệt
-  music.js           Logic nhạc nền tùy chọn
+  music.js           Logic nhạc nền xuyên suốt
   questions.json     51 câu Acumen L1
   assets/qr.js       Tạo QR cục bộ
   assets/images/     Desktop, Mobile, dải lụa
@@ -110,13 +113,14 @@ PRU-Visual/
 Kiểm thử logic: `node tests/engine.test.js`.
 
 
-## 6. Nhạc nền trang chủ
+## 6. Nhạc nền xuyên suốt
 
-File `assets/audio/welcome.mp3` được tích hợp sẵn. Trình duyệt có thể chặn autoplay có tiếng; khi đó phát sau lần tương tác đầu tiên trên trang chủ hoặc luật chơi, hoặc khi nhấn nút Bật nhạc. Nhạc lặp tại màn hình chủ/luật, tăng âm lượng nhẹ khi bắt đầu, giảm âm lượng rồi tắt khi chuyển vào game. Người chơi có thể tắt nhạc và lựa chọn được lưu cục bộ nếu trình duyệt hỗ trợ. Mức âm lượng mặc định là 32% khi trình duyệt cho phép chỉnh âm lượng bằng JavaScript. Một số trình duyệt mobile dùng âm lượng hệ thống và có thể không hỗ trợ fade mượt. 
+File `assets/audio/welcome.mp3` được tích hợp sẵn. Game thử tự động phát nhạc có tiếng ngay khi mở; nếu trình duyệt chặn autoplay, nhạc bắt đầu ở lần bấm/chạm/phím đầu tiên, kể cả nút Bắt đầu. Cùng một audio player phát lặp liên tục qua trang chủ, luật chơi, câu hỏi, lựa chọn tiếp tục/dừng, kết quả và chơi lại. Không có nút bật/tắt nhạc trên giao diện, không dừng hoặc reset audio khi đổi màn hình; không dùng lại thiết lập tắt nhạc của bản cũ. Âm lượng là 32% trên trình duyệt hỗ trợ chỉnh âm lượng qua JavaScript. Người dùng vẫn có thể tắt tiếng bằng trình duyệt/thiết bị; hệ điều hành hoặc trình duyệt có thể tạm ngưng nhạc nếu tab chạy nền.
+
 Nếu giấy phép nhạc không cho phép đăng công khai file MP3, không upload file âm thanh và đổi `data-track="assets/audio/welcome.mp3"` thành `data-track=""` trong `index.html`; game vẫn chạy bình thường.
 
 
-## 7. Kiểm tra V1.4.1
+## 7. Kiểm tra V1.4.2
 
 Kiểm thử: `node tests/engine.test.js`, `node tests/ui.test.cjs`, `node tests/music.test.cjs`. Đã thử mô phỏng đến câu 51, dừng ở 50 vị trí, sai/hết giờ/thoát tại từng câu, huy hiệu, nhạc có/không có tệp và xử lý autoplay bị chặn. Đã kiểm tra tệp MP3 với FFmpeg, thời lượng được giữ nguyên; điều khiển âm thanh được thử bằng mô phỏng. Chưa kiểm tra phát nhạc hoặc giao diện trực tiếp trên trình duyệt thực do môi trường thiếu Chromium binary. Kiểm tra lại trên PC và điện thoại sau khi triển khai.
 
