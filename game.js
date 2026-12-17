@@ -21,7 +21,11 @@
     E.validateBank(bank);
     $('home-subtitle').textContent=bank.length+' câu hỏi · Độ khó tăng dần';
     $('rule-question-count').textContent=bank.length+' câu hỏi, tự động tăng độ khó từ siêu dễ đến siêu khó.';
-    $('rule-final').textContent='Chơi tiếp mà trả lời sai hoặc hết giờ: mất toàn bộ điểm. Hoàn thành câu cuối sẽ tự động bảo toàn điểm.';
+    const ladder=E.makeScoreLadder(E.makeProgressiveRound(bank));
+    const maxBonus=Math.max(...ladder.map((points,index)=>points-(ladder[index-1]||0)));
+    const baseMax=ladder[ladder.length-1];
+    $('rule-score').textContent='Điểm cơ bản tối đa '+number.format(baseMax)+'; nhân đôi một câu có thể nâng tổng tối đa lên '+number.format(baseMax+maxBonus)+' điểm. Mốc huy hiệu giữ nguyên.';
+    $('rule-final').textContent='Trả lời sai hoặc hết giờ: mất toàn bộ điểm, trừ khi có cơ hội trả lời lại đã kích hoạt và còn thời gian. Hoàn thành câu cuối tự động bảo toàn điểm.';
     $('question-counter').textContent='Câu 1/'+bank.length;
     $('progress-track').setAttribute('aria-valuemax',String(bank.length));
     setLoadState(true,'');
@@ -42,7 +46,7 @@
   }
   function renderQuestion(){
     document.body.classList.remove('decision-state');
-    $('risk-panel').hidden=true;$('question-area').hidden=false;$('timer').hidden=false;
+    $('risk-panel').hidden=true;$('question-area').hidden=false;$('timer').hidden=false;$('help-panel').hidden=false;$('help-note').textContent='';
     const q=round.questions[round.index];
     $('game-level').textContent=levels[q.difficulty];$('question-title').textContent=q.question;$('question-title').focus({preventScroll:true});
     $('question-counter').textContent=`Câu ${round.index+1}/${round.questions.length}`;
@@ -57,11 +61,55 @@
     });
     $('feedback').hidden=true;$('feedback').className='answer-feedback';$('feedback').textContent='';
     $('commit').textContent='Chốt đáp án';$('commit').disabled=true;
-    stopTimer();tick();interval=setInterval(tick,100);
+    updateHelps();stopTimer();tick();interval=setInterval(tick,100);
   }
-  function updateTimer(n){$('timer-number').textContent=String(n);$('timer').style.setProperty('--timer-value',`${n/E.CONFIG.secondsPerQuestion*100}%`);$('timer').classList.toggle('urgent',n<=5);}
+  function updateTimer(n){$('timer-number').textContent=String(n);$('timer').style.setProperty('--timer-value',`${Math.min(100,n/(round?.questionSeconds||E.CONFIG.secondsPerQuestion)*100)}%`);$('timer').classList.toggle('urgent',n<=5);}
   function tick(){if(!round||round.phase!=='question')return;const n=E.remainingSeconds(round);updateTimer(n);if(n===0)commit();}
-  function pick(letter){if(!round||!E.choose(round,letter)){tick();return;}buttons.forEach(b=>{const chosen=b.dataset.letter===letter;b.classList.toggle('selected',chosen);b.setAttribute('aria-checked',String(chosen));});$('commit').disabled=false;}
+  function applyAnswerState(){
+    buttons.forEach(b=>{
+      const excluded=round.excluded.includes(b.dataset.letter);
+      const chosen=!excluded&&b.dataset.letter===round.currentChoice;
+      b.disabled=excluded;
+      b.classList.toggle('eliminated',excluded);
+      b.classList.toggle('selected',chosen);
+      b.setAttribute('aria-checked',String(chosen));
+    });
+    $('commit').disabled=!round.currentChoice;
+  }
+  function pick(letter){if(!round||!E.choose(round,letter)){tick();return;}applyAnswerState();}
+  function updateHelps(){
+    const remaining=E.HELPS.filter(id=>!round.usedHelps[id]).length;
+    $('help-count').textContent='Còn '+remaining+'/5';
+    E.HELPS.forEach(id=>{
+      const button=$('help-'+id), state=$('help-'+id+'-state');
+      const armed=(id==='double'&&round.doubleActive)||(id==='retry'&&round.retryActive);
+      const used=round.usedHelps[id];
+      button.disabled=!E.canUseHelp(round,id);
+      button.classList.toggle('armed',armed);
+      state.textContent=armed?'Đang bật':used?'Đã dùng':'1 lần';
+    });
+  }
+  function useHelp(id){
+    if(!round||currentScreen!=='game'||$('exit-dialog').open)return;
+    const result=E.useHelp(round,id);
+    if(!result){tick();return;}
+    if(id==='skip'){
+      stopTimer();
+      if(result.finished){displayResult();return;}
+      renderQuestion();
+      $('help-note').textContent='Đã bỏ qua câu '+result.skipped+' · Giữ nguyên '+number.format(round.score)+' điểm.';
+      window.scrollTo({top:0,behavior:'auto'});
+      return;
+    }
+    if(id==='double')$('help-note').textContent='Nhân đôi điểm đã bật: trả lời đúng câu này nhận '+number.format(result.points)+' điểm.';
+    if(id==='time')$('help-note').textContent='Đã cộng thêm 10 giây.';
+    if(id==='fifty'){
+      applyAnswerState();
+      $('help-note').textContent='Đã loại 2 đáp án sai.';
+    }
+    if(id==='retry')$('help-note').textContent='Cơ hội trả lời lại đã bật cho câu này; nếu sai được chọn lại khi còn thời gian.';
+    updateHelps();tick();
+  }
   // Decorative badge assets mirror the existing reward engine; no score or rule changes.
   function renderBadge(id,score,fallbackId){
     const reward=E.rewardFor(score), img=$(id);
@@ -76,14 +124,14 @@
     const reward=E.rewardFor(score);
     return reward ? reward.tier+' · '+reward.gift : 'Chưa đạt mốc quà (500 điểm)';
   }
-  function showDecision(gained){
+  function showDecision(gained,bonus=0){
     stopTimer();
     $('question-area').hidden=true;$('timer').hidden=true;
-    $('risk-success').textContent='Chính xác! +'+number.format(gained)+' điểm';
+    $('risk-success').textContent='Chính xác! +'+number.format(gained)+' điểm'+(bonus?' (nhân đôi)':'');
     $('risk-current-score').textContent=number.format(round.score);
     $('risk-stop-score').textContent=number.format(round.score)+' điểm';
     $('risk-stop-reward').textContent=rewardLabel(round.score);
-    const next=round.scoreLadder[round.index+1];
+    const next=round.score+E.basePoints(round,round.index+1);
     $('risk-next-score').textContent=number.format(next)+' điểm';
     $('risk-next-reward').textContent=rewardLabel(next);
     renderBadge('risk-stop-badge',round.score,'risk-stop-symbol');
@@ -107,30 +155,38 @@
     if(!round)return;
     if(round.phase==='feedback'){E.advance(round);displayResult();return;}
     if(round.phase!=='question')return;
-    const outcome=E.evaluate(round);if(!outcome)return;stopTimer();
+    const outcome=E.evaluate(round);if(!outcome)return;
+    if(outcome.outcome==='retry'){
+      applyAnswerState();updateHelps();
+      const feedback=$('feedback');feedback.hidden=false;feedback.className='answer-feedback retry';
+      feedback.textContent='Chưa chính xác. Bạn có thêm một lần chọn đáp án khác. Đồng hồ vẫn chạy!';
+      $('help-note').textContent='Cơ hội thứ hai đã được sử dụng.';
+      return;
+    }
+    stopTimer();$('help-panel').hidden=true;
     if(outcome.outcome==='timeout'){updateTimer(0);if($('exit-dialog').open)$('exit-dialog').close();}
     buttons.forEach(b=>{b.disabled=true;b.classList.toggle('correct',b.dataset.letter===outcome.correct);b.classList.toggle('wrong',outcome.outcome==='wrong'&&b.dataset.letter===round.currentChoice);b.classList.toggle('dimmed',b.dataset.letter!==outcome.correct&&b.dataset.letter!==round.currentChoice);});
     $('score').textContent=number.format(round.score);
     renderBadge('game-badge',round.score);
-    const feedback=$('feedback');feedback.hidden=false;const correctAnswer=round.questions[round.index].answers[E.LETTERS.indexOf(outcome.correct)];
-    if(outcome.outcome==='correct'){feedback.textContent='Chính xác! +'+number.format(outcome.gained)+' điểm';feedback.classList.add('success');}
+    const feedback=$('feedback');feedback.hidden=false;feedback.className='answer-feedback';const correctAnswer=round.questions[round.index].answers[E.LETTERS.indexOf(outcome.correct)];
+    if(outcome.outcome==='correct'){feedback.textContent='Chính xác! +'+number.format(outcome.gained)+' điểm'+(outcome.bonus?' (nhân đôi)':'');feedback.classList.add('success');}
     else if(outcome.outcome==='wrong'){feedback.textContent=`Chưa chính xác. Đáp án đúng: ${outcome.correct}. ${correctAnswer}. Bạn mất toàn bộ điểm.`;feedback.classList.add('failure');}
     else{feedback.textContent=`Hết giờ! Đáp án đúng: ${outcome.correct}. ${correctAnswer}. Bạn mất toàn bộ điểm.`;feedback.classList.add('failure');}
     if(round.phase==='decision'){
-      $('commit').disabled=true;showDecision(outcome.gained);return;
+      $('commit').disabled=true;showDecision(outcome.gained,outcome.bonus);return;
     }
     $('commit').disabled=false;$('commit').textContent='Xem kết quả';$('commit').focus({preventScroll:true});
   }
   function displayResult(){
     stopTimer();if($('exit-dialog').open)$('exit-dialog').close();
     const won=round.outcome==='completed'||round.outcome==='cashedOut';
-    const titles={completed:'Chinh phục thành công!',cashedOut:'Bảo toàn điểm thành công!',timeout:'Hết giờ!',wrong:'Kết thúc lượt chơi',quit:'Đã thoát lượt chơi'};
+    const titles={completed:round.skippedCount?'Hoàn thành hành trình!':'Chinh phục thành công!',cashedOut:'Bảo toàn điểm thành công!',timeout:'Hết giờ!',wrong:'Kết thúc lượt chơi',quit:'Đã thoát lượt chơi'};
     $('result-title').textContent=titles[round.outcome]||'Kết thúc lượt chơi';
     $('result-icon').textContent=won?'★':'×';
     const level=levels[round.questions[round.index].difficulty];
     $('result-description').textContent=won?'Cấp độ đã đạt: '+level:'Cấp độ dừng lại: '+level;
     $('result-score').textContent=number.format(round.score);
-    $('result-count').textContent=`${round.correctCount}/${round.questions.length} câu trả lời đúng`;
+    $('result-count').textContent=`${round.correctCount}/${round.questions.length} câu trả lời đúng`+(round.skippedCount?' · Bỏ qua '+round.skippedCount+' câu':'')+(won&&round.bonusPoints?' · Thưởng '+number.format(round.bonusPoints)+' điểm':'');
     const reward=won?E.rewardFor(round.score):null;
     renderBadge('result-badge',won?round.score:0,'result-icon');
     $('result-reward').hidden=!won;
@@ -170,6 +226,7 @@
   $('home-rules').addEventListener('click',()=>show('rules'));
   $('rules-back').addEventListener('click',()=>show('home'));
   $('rules-start').addEventListener('click',begin);
+  E.HELPS.forEach(id=>$('help-'+id).addEventListener('click',()=>useHelp(id)));
   $('commit').addEventListener('click',commit);
   $('risk-continue').addEventListener('click',continueRound);
   $('risk-stop').addEventListener('click',stopRound);

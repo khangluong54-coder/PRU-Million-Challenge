@@ -16,7 +16,8 @@
     Object.freeze({min:8000, tier:'Platinum', gift:'Bình giữ nhiệt'}),
     Object.freeze({min:15000, tier:'Diamond', gift:'Bộ quà tặng cao cấp'})
   ]);
-  const CONFIG = Object.freeze({ secondsPerQuestion: 30 });
+  const CONFIG = Object.freeze({ secondsPerQuestion: 30, extraSeconds: 10 });
+  const HELPS = Object.freeze(['double','time','fifty','retry','skip']);
   function rewardFor(score) {
     return [...REWARDS].reverse().find(reward=>score>=reward.min)||null;
   }
@@ -57,16 +58,76 @@
     });
     return ladder;
   }
+  function basePoints(round, index = round.index) {
+    if (!round || index < 0 || index >= round.scoreLadder.length) return 0;
+    return round.scoreLadder[index] - (round.scoreLadder[index - 1] || 0);
+  }
+  function openQuestion(round, now) {
+    round.currentChoice = null;
+    round.outcome = null;
+    round.phase = 'question';
+    round.questionSeconds = CONFIG.secondsPerQuestion;
+    round.deadline = now + round.questionSeconds * 1000;
+    round.excluded = [];
+    round.doubleActive = false;
+    round.retryActive = false;
+    round.retryAttempted = false;
+  }
   function startRound(questions, now = Date.now()) {
     if (!questions.length) throw Error('Không thể bắt đầu lượt chơi trống.');
-    return {questions, scoreLadder:makeScoreLadder(questions), index:0, score:0, lostScore:0, correctCount:0, currentChoice:null, phase:'question', outcome:null, deadline:now + CONFIG.secondsPerQuestion*1000};
+    const round = {
+      questions, scoreLadder:makeScoreLadder(questions), index:0, score:0,
+      lostScore:0, correctCount:0, skippedCount:0, bonusPoints:0,
+      usedHelps:Object.fromEntries(HELPS.map(id=>[id,false]))
+    };
+    openQuestion(round, now);
+    return round;
   }
   function remainingSeconds(round, now = Date.now()) {
     return Math.max(0, Math.ceil((round.deadline-now)/1000));
   }
   function choose(round, choice, now = Date.now()) {
-    if (round.phase !== 'question' || now >= round.deadline || !LETTERS.includes(choice)) return false;
+    if (round.phase !== 'question' || now >= round.deadline || !LETTERS.includes(choice) || round.excluded.includes(choice)) return false;
     round.currentChoice=choice; return true;
+  }
+  function canUseHelp(round, id, now = Date.now()) {
+    return Boolean(round && HELPS.includes(id) && round.phase==='question' && now<round.deadline && !round.usedHelps[id]);
+  }
+  function useHelp(round, id, now = Date.now(), random = Math.random) {
+    if(!canUseHelp(round,id,now)) return null;
+    const q=round.questions[round.index];
+    round.usedHelps[id]=true;
+    switch(id) {
+      case 'double':
+        round.doubleActive=true;
+        return {id,points:basePoints(round)*2};
+      case 'time':
+        round.questionSeconds+=CONFIG.extraSeconds;
+        round.deadline+=CONFIG.extraSeconds*1000;
+        return {id,seconds:CONFIG.extraSeconds};
+      case 'fifty': {
+        // Leave two choices in total. A wrong choice already removed by retry
+        // counts toward the two wrong answers; never remove the correct answer.
+        const wrong=shuffle(LETTERS.filter(l=>l!==q.correct&&!round.excluded.includes(l)),random);
+        round.excluded.push(...wrong.slice(0,Math.max(0,2-round.excluded.length)));
+        if(round.excluded.includes(round.currentChoice)) round.currentChoice=null;
+        return {id,excluded:[...round.excluded]};
+      }
+      case 'retry':
+        round.retryActive=true;
+        return {id};
+      case 'skip': {
+        round.skippedCount++;
+        const skipped=round.index+1;
+        if(skipped===round.questions.length) {
+          round.phase='finished';round.outcome='completed';
+          return {id,finished:true,skipped};
+        }
+        round.index++;openQuestion(round,now);
+        return {id,finished:false,skipped};
+      }
+    }
+    return null;
   }
   function evaluate(round, now = Date.now()) {
     if (round.phase !== 'question') return null;
@@ -75,13 +136,22 @@
       round.phase='feedback'; round.outcome='timeout'; round.lostScore=round.score; round.score=0;
       return {outcome:'timeout',correct:q.correct};
     }
-    if (!round.currentChoice) return null;
+    if (!round.currentChoice || round.excluded.includes(round.currentChoice)) return null;
+    if (round.currentChoice!==q.correct && round.retryActive) {
+      const rejected=round.currentChoice;
+      if(!round.excluded.includes(rejected))round.excluded.push(rejected);
+      round.retryActive=false;round.retryAttempted=true;round.currentChoice=null;
+      // Do not reveal the answer, award/lose points, or reset the timer.
+      return {outcome:'retry',rejected};
+    }
     round.phase='feedback';
     if (round.currentChoice===q.correct) {
-      const previous=round.score;
-      round.score=round.scoreLadder[round.index]; round.correctCount++; round.outcome='correct';
+      const base=basePoints(round);
+      const bonus=round.doubleActive?base:0;
+      round.score+=base+bonus;round.bonusPoints+=bonus;
+      round.correctCount++; round.outcome='correct';
       if(round.index+1<round.questions.length) round.phase='decision';
-      return {outcome:'correct', correct:q.correct, gained:round.score-previous};
+      return {outcome:'correct',correct:q.correct,gained:base+bonus,bonus};
     }
     round.outcome='wrong'; round.lostScore=round.score; round.score=0;
     return {outcome:round.outcome,correct:q.correct};
@@ -89,8 +159,7 @@
   function advance(round, now = Date.now()) {
     // Only an explicit decision to risk the points can open the next question.
     if (round.phase==='decision' && round.outcome==='correct' && round.index+1<round.questions.length) {
-      round.index++; round.currentChoice=null; round.outcome=null; round.phase='question';
-      round.deadline=now+CONFIG.secondsPerQuestion*1000;
+      round.index++;openQuestion(round,now);
       return true;
     }
     if (round.phase==='feedback') {
@@ -110,5 +179,5 @@
     round.lostScore=round.score; round.score=0;
     round.phase='finished'; round.outcome='quit'; return true;
   }
-  return {LEVELS,LETTERS,CONFIG,STAGE_TARGETS,REWARDS,rewardFor,validateBank,shuffle,makeProgressiveRound,makeScoreLadder,startRound,remainingSeconds,choose,evaluate,advance,cashOut,quit};
+  return {LEVELS,LETTERS,CONFIG,HELPS,STAGE_TARGETS,REWARDS,rewardFor,validateBank,shuffle,makeProgressiveRound,makeScoreLadder,basePoints,startRound,remainingSeconds,choose,canUseHelp,useHelp,evaluate,advance,cashOut,quit};
 });

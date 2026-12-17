@@ -5,7 +5,7 @@ const html=fs.readFileSync(root+'/index.html','utf8');const els={};for(const mat
 const screens=['home','rules','game','result'].map(id=>els[id]);const levels=['Easy','Medium','Hard'].map(l=>{const b=new Element('', 'BUTTON','level-card');b.dataset.level=l;return b;});
 const DateMock=class extends Date{static now(){return now;}};
 const document={getElementById:id=>els[id],querySelectorAll:s=>s==='.screen'?screens:s==='.level-card'?levels:[],createElement:tag=>new Element('',tag.toUpperCase()),addEventListener(){},body:new Element('body')};
-const window={PruEngine:{...E,startRound:(qs)=>E.startRound(qs,now),choose:(r,l)=>E.choose(r,l,now),evaluate:r=>E.evaluate(r,now),remainingSeconds:r=>E.remainingSeconds(r,now),advance:r=>E.advance(r,now)},PruQR:Q,__PRU_QUESTIONS__:bank,scrollTo(){},confirm(){return true;}};
+const window={PruEngine:{...E,startRound:(qs)=>E.startRound(qs,now),choose:(r,l)=>E.choose(r,l,now),evaluate:r=>E.evaluate(r,now),remainingSeconds:r=>E.remainingSeconds(r,now),advance:r=>E.advance(r,now),canUseHelp:(r,id)=>E.canUseHelp(r,id,now),useHelp:(r,id)=>E.useHelp(r,id,now,()=>0)},PruQR:Q,__PRU_QUESTIONS__:bank,scrollTo(){},confirm(){return true;}};
 vm.runInNewContext(fs.readFileSync(root+'/game.js','utf8'),{window,document,location:{protocol:'file:'},URL,Intl,Date:DateMock,console,setInterval:fn=>{timer=fn;return 1;},clearInterval:()=>{timer=null;}});
 
 const click=id=>els[id].click(), val=id=>els[id].textContent;
@@ -47,3 +47,28 @@ assert.equal(val('result-count'),'51/51 câu trả lời đúng');
 click('result-home');assert(!els.home.hidden);
 click('home-start');solve();click('risk-continue');click('quit-game');assert(els['exit-dialog'].open);now+=31000;timer();assert(!els['exit-dialog'].open);click('commit');assert.equal(val('result-score'),'0');
 console.log('PASS simulated UI: 4 screens, timed questions, unlimited decision, score preservation, total loss, 51-question completion, exit, replay, timeout while exiting, no duplicate continue.');
+
+// V1.5 UI: new buttons, state and engine integration.
+click('play-again');
+assert.equal(val('help-count'),'Còn 5/5');
+click('help-double');assert.equal(val('help-double-state'),'Đang bật');
+assert(els['help-double'].disabled);assert.match(val('help-note'),/200 điểm/);
+click('help-time');assert.equal(val('timer-number'),'40');assert(els['help-time'].disabled);
+click('help-fifty');assert.equal(els['answer-grid'].children.filter(x=>x.disabled).length,2);
+assert.equal(val('help-count'),'Còn 2/5');
+click('help-retry');assert(els['help-retry'].disabled);assert.equal(val('help-retry-state'),'Đang bật');
+const q1=bank.find(q=>q.question===val('question-title'));
+const wrong=els['answer-grid'].children.find(b=>!b.disabled&&b.dataset.letter!==q1.correct);
+wrong.click();click('commit');assert.match(val('feedback'),/Chưa chính xác.*một lần/);
+assert(!els['question-area'].hidden);assert(els['risk-panel'].hidden);assert.equal(val('score'),'0');
+assert(wrong.disabled);assert(els['commit'].disabled);assert(timer);
+solve();assert.match(val('risk-success'),/200 điểm.*nhân đôi/);assert.equal(val('risk-next-score'),'300 điểm');
+click('risk-continue');assert.equal(val('help-double-state'),'Đã dùng');assert.equal(val('timer-number'),'30');
+click('help-skip');assert.equal(val('question-counter'),'Câu 3/51');assert.equal(val('score'),'200');assert.equal(val('help-count'),'Còn 0/5');
+assert(E.HELPS.every(id=>els['help-'+id].disabled));
+solve();assert.equal(val('risk-current-score'),'300');click('risk-stop');
+assert.match(val('result-count'),/2\/51.*Bỏ qua 1 câu.*Thưởng 100 điểm/);
+assert.equal(val('result-score'),'300');
+click('play-again');assert.equal(val('help-count'),'Còn 5/5');assert(E.HELPS.every(id=>!els['help-'+id].disabled));
+click('help-retry');solve(false);now+=31000;timer();assert.match(val('feedback'),/Hết giờ/);click('commit');assert.equal(val('result-score'),'0');
+console.log('PASS UI: 5 lifeline buttons, one-time disabled states, exact timer, retry, skip, additive risk prediction, reset after replay.');

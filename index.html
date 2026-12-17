@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ED1B2E">
   <meta name="description" content="Cho mỗi cuộc sống, cho mỗi tương lai — Thử thách kiến thức Insurance Acumen L1.">
   <title>Cho mỗi cuộc sống, cho mỗi tương lai | Insurance Acumen L1</title>
-  <link rel="stylesheet" href="style.css?v=1.4.2">
+  <link rel="stylesheet" href="style.css?v=1.5">
 </head>
 <body data-screen="home">
   <div class="scene" aria-hidden="true"></div>
@@ -50,11 +50,12 @@
         <ol class="rules-list">
           <li><span class="rule-index">1</span><span>Chọn 1 trong 4 đáp án và chốt câu trả lời.</span></li>
           <li><span class="rule-index">2</span><span id="rule-question-count">51 câu hỏi, tự động tăng độ khó từ siêu dễ đến siêu khó.</span></li>
-          <li><span class="rule-index">3</span><span>30 giây cho mỗi câu hỏi.</span></li>
-          <li><span class="rule-index">4</span><span>Trả lời đúng: điểm tăng dần, tối đa 15.000 điểm.</span></li>
+          <li><span class="rule-index">3</span><span>30 giây cho mỗi câu hỏi (có quyền thêm 10 giây).</span></li>
+          <li><span class="rule-index">4</span><span id="rule-score">Trả lời đúng: điểm tăng dần, tối đa 15.000 điểm cơ bản; có thể nhận thêm điểm khi dùng nhân đôi.</span></li>
           <li><span class="rule-index">5</span><span>Sau mỗi câu đúng, chọn chơi tiếp hoặc dừng để bảo toàn điểm và nhận hạng quà tương ứng.</span></li>
-          <li><span class="rule-index">6</span><span id="rule-final">Chơi tiếp mà trả lời sai hoặc hết giờ: mất toàn bộ điểm. Hoàn thành câu cuối sẽ tự động bảo toàn điểm.</span></li>
+          <li><span class="rule-index">6</span><span id="rule-final">Trả lời sai hoặc hết giờ: mất toàn bộ điểm, trừ khi có cơ hội trả lời lại đã kích hoạt và còn thời gian. Hoàn thành câu cuối sẽ tự động bảo toàn điểm.</span></li>
         </ol>
+        <div class="help-rules"><h2>5 quyền trợ giúp</h2><p>Mỗi quyền dùng một lần trong mỗi lượt chơi. Nhấn để kích hoạt ngay; có thể kết hợp các quyền. Làm mới khi chơi lại.</p><ul><li><img src="assets/lifelines/double.png" alt="" width="44" height="44"><div><strong>Nhân đôi điểm</strong><span>Nhân đôi điểm của câu đang chơi nếu trả lời đúng.</span></div></li><li><img src="assets/lifelines/time.png" alt="" width="44" height="44"><div><strong>Thêm 10 giây</strong><span>Cộng 10 giây vào thời gian còn lại.</span></div></li><li><img src="assets/lifelines/fifty.png" alt="" width="44" height="44"><div><strong>Loại 2 đáp án sai</strong><span>Loại hai đáp án sai, giữ lại hai lựa chọn.</span></div></li><li><img src="assets/lifelines/retry.png" alt="" width="44" height="44"><div><strong>Cơ hội trả lời lại</strong><span>Kích hoạt trước khi chốt: nếu sai được chọn lại một lần trong thời gian còn lại.</span></div></li><li><img src="assets/lifelines/skip.png" alt="" width="44" height="44"><div><strong>Bỏ qua câu hỏi</strong><span>Giữ điểm hiện tại, không cộng điểm và chuyển sang câu kế tiếp; ở câu cuối sẽ kết thúc.</span></div></li></ul></div>
         <div class="milestones">
           <h2>Mốc huy hiệu</h2>
           <ul class="badge-ladder" aria-label="Năm mốc phần thưởng"><li><img src="assets/badges/badge-bronze.png" alt="" width="72" height="72"><strong>Bronze</strong><span>500 điểm</span></li><li><img src="assets/badges/badge-silver.png" alt="" width="72" height="72"><strong>Silver</strong><span>1.500 điểm</span></li><li><img src="assets/badges/badge-gold.png" alt="" width="72" height="72"><strong>Gold</strong><span>3.000 điểm</span></li><li><img src="assets/badges/badge-platinum.png" alt="" width="72" height="72"><strong>Platinum</strong><span>8.000 điểm</span></li><li><img src="assets/badges/badge-diamond.png" alt="" width="72" height="72"><strong>Diamond</strong><span>15.000 điểm</span></li></ul>
@@ -76,6 +77,7 @@
         <div class="score-display"><img id="game-badge" class="game-badge" alt="" hidden><div><strong id="score">0</strong><span> điểm</span></div></div>
       </div>
       <div id="question-area">
+      <div class="help-panel" id="help-panel"><div class="help-heading"><h2>Quyền trợ giúp</h2><span id="help-count">Còn 5/5</span></div><div class="help-grid" role="group" aria-label="5 quyền trợ giúp, mỗi quyền dùng một lần"><button class="help-button" id="help-double" type="button" aria-describedby="help-double-state" title="Nhân đôi điểm của câu đang chơi nếu trả lời đúng." aria-label="Nhân đôi điểm: Nhân đôi điểm của câu đang chơi nếu trả lời đúng."><span class="help-icon"><img src="assets/lifelines/double.png" alt=""></span><span class="help-name">Nhân đôi điểm</span><span class="help-short">×2 điểm</span><span class="help-state" id="help-double-state">1 lần</span></button><button class="help-button" id="help-time" type="button" aria-describedby="help-time-state" title="Cộng 10 giây vào thời gian còn lại." aria-label="Thêm 10 giây: Cộng 10 giây vào thời gian còn lại."><span class="help-icon"><img src="assets/lifelines/time.png" alt=""></span><span class="help-name">Thêm 10 giây</span><span class="help-short">+10 giây</span><span class="help-state" id="help-time-state">1 lần</span></button><button class="help-button" id="help-fifty" type="button" aria-describedby="help-fifty-state" title="Loại hai đáp án sai, giữ lại hai lựa chọn." aria-label="Loại 2 đáp án sai: Loại hai đáp án sai, giữ lại hai lựa chọn."><span class="help-icon"><img src="assets/lifelines/fifty.png" alt=""></span><span class="help-name">Loại 2 đáp án sai</span><span class="help-short">50:50</span><span class="help-state" id="help-fifty-state">1 lần</span></button><button class="help-button" id="help-retry" type="button" aria-describedby="help-retry-state" title="Kích hoạt trước khi chốt: nếu sai được chọn lại một lần trong thời gian còn lại." aria-label="Cơ hội trả lời lại: Kích hoạt trước khi chốt: nếu sai được chọn lại một lần trong thời gian còn lại."><span class="help-icon"><img src="assets/lifelines/retry.png" alt=""></span><span class="help-name">Cơ hội trả lời lại</span><span class="help-short">Thử lại</span><span class="help-state" id="help-retry-state">1 lần</span></button><button class="help-button" id="help-skip" type="button" aria-describedby="help-skip-state" title="Giữ điểm hiện tại, không cộng điểm và chuyển sang câu kế tiếp; ở câu cuối sẽ kết thúc." aria-label="Bỏ qua câu hỏi: Giữ điểm hiện tại, không cộng điểm và chuyển sang câu kế tiếp; ở câu cuối sẽ kết thúc."><span class="help-icon"><img src="assets/lifelines/skip.png" alt=""></span><span class="help-name">Bỏ qua câu hỏi</span><span class="help-short">Bỏ qua</span><span class="help-state" id="help-skip-state">1 lần</span></button></div><p class="help-note" id="help-note" role="status" aria-live="polite"></p></div>
       <h1 id="question-title" class="question-title" tabindex="-1"></h1>
       <div id="answer-grid" class="answer-grid" role="radiogroup" aria-label="Chọn đáp án"></div>
       <div class="answer-feedback" id="feedback" role="status" aria-live="polite" hidden></div>
@@ -94,7 +96,7 @@
             <p class="risk-label">Nếu trả lời đúng câu tiếp theo</p>
             <strong class="risk-target" id="risk-next-score"></strong>
             <p class="risk-reward" id="risk-next-reward"></p>
-            <p class="risk-warning">Nếu sai hoặc hết giờ: mất toàn bộ điểm.</p>
+            <p class="risk-warning">Nếu sai hoặc hết giờ: mất toàn bộ điểm (trừ trường hợp dùng quyền trợ giúp phù hợp).</p>
             <button id="risk-continue" class="btn primary" type="button">Chấp nhận thử thách</button>
           </div>
           <div class="risk-card risk-card-stop">
@@ -128,14 +130,14 @@
       </div>
     </section>
   </main>
-  <footer class="app-footer">Phiên bản thử nghiệm <span aria-hidden="true">·</span> V1.4.2</footer>
+  <footer class="app-footer">Phiên bản thử nghiệm <span aria-hidden="true">·</span> V1.5</footer>
   <dialog id="exit-dialog" aria-labelledby="exit-title">
     <h2 id="exit-title">Kết thúc lượt chơi?</h2><p id="exit-description">Thoát khi đang trả lời sẽ mất toàn bộ điểm.</p>
     <div class="dialog-actions"><button class="btn secondary" id="exit-cancel" type="button">Tiếp tục</button><button class="btn primary" id="exit-confirm" type="button">Thoát game</button></div>
   </dialog>
-  <script src="engine.js?v=1.4.1" defer></script>
+  <script src="engine.js?v=1.5" defer></script>
   <script src="assets/qr.js" defer></script>
   <script src="music.js?v=1.4.2" defer></script>
-  <script src="game.js?v=1.4.1" defer></script>
+  <script src="game.js?v=1.5" defer></script>
 </body>
 </html>

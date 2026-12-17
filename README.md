@@ -1,8 +1,8 @@
-# Cho mỗi cuộc sống, cho mỗi tương lai — V1.4.2 — Toàn bộ 51 câu
+# Cho mỗi cuộc sống, cho mỗi tương lai — V1.5 — Toàn bộ 51 câu
 
 Phiên bản thử nghiệm trò chơi onboarding Prudential.
 
-## Tài nguyên hình ảnh V1.4.2
+## Tài nguyên hình ảnh V1.5
 
 - Desktop: `assets/images/kv-desktop-v141.png` — ảnh gia đình trên tàu đã bổ sung dải lụa đỏ toàn chiều ngang, theo hình người dùng chọn. Nền bao phủ màn hình; có thể cắt ở cạnh theo tỷ lệ trình duyệt.
 - Mobile dọc: `assets/images/kv-mobile.png` — ảnh cabin tàu dọc do người dùng gửi, nguyên file.
@@ -15,22 +15,35 @@ Phiên bản thử nghiệm trò chơi onboarding Prudential.
 
 Giữ nguyên Risk & Reward, luật 30 giây/câu, các mức điểm/huy hiệu và dữ liệu; mở toàn bộ ngân hàng trong một lượt. Ngân hàng 51 câu Insurance Acumen L1 lấy từ ba tài liệu Word do người dùng cung cấp, giữ nguyên nội dung, thứ tự A–D và đáp án in đậm. Chưa thẩm định độc lập các số liệu, nội dung pháp luật hoặc đáp án.
 
-## Cập nhật từ repo V1.3 hiện tại
+## Cập nhật từ repo V1.4.2 hiện tại
 
-Giải nén ZIP cập nhật, tải **các file và thư mục bên trong ZIP** vào thư mục gốc repo đang có. Commit trực tiếp vào main. Không xóa file cũ. `questions.json` giữ nguyên, không cần upload lại: bản V1.4.2 dùng toàn bộ dữ liệu 51 câu hiện có. Các font, huy hiệu, hình nền mobile và QR đang có không cần upload lại. `assets/images/kv-desktop-v141.png` là file hình mới (file cũ được giữ để có thể khôi phục).
+Giải nén ZIP V1.5 và tải các file/thư mục bên trong vào gốc repo. Các file index.html, style.css, engine.js và game.js được cập nhật; thư mục assets/lifelines chứa đúng 5 icon người dùng cung cấp. Không cần upload lại questions.json, music.js, nhạc MP3, ảnh nền, fonts hoặc huy hiệu. Giữ nguyên URL và cấu hình GitHub Pages. Commit trực tiếp vào main.
 
-**Đã tích hợp MP3**: bản nhạc “Corporate Motivational Inspiring Pop (Full)” do bạn gửi, giữ toàn bộ thời lượng ~2 phút 25 giây, nén MP3 128 kbps để tải nhanh trên mobile. File nhạc nằm ở `assets/audio/welcome.mp3`. Vui lòng kiểm tra giấy phép cho phép xuất bản file âm thanh trên repository GitHub công khai trước khi upload. 
+**Đã tích hợp MP3**: bản nhạc “Corporate Motivational Inspiring Pop (Full)” do bạn gửi, giữ toàn bộ thời lượng ~2 phút 25 giây, nén MP3 128 kbps để tải nhanh trên mobile. File nhạc nằm ở `assets/audio/welcome.mp3`. Vui lòng kiểm tra giấy phép cho phép xuất bản file âm thanh trên repository GitHub công khai trước khi upload nếu cần cập nhật âm thanh. 
 
 ## 1. Chơi thử trên máy tính
 
-- Có thể tạo file **PRU_Visual_Preview_v1.4.2.html** bằng lệnh `python3 scripts/build_preview.py` từ bản nguồn đầy đủ (không cần Internet để chơi preview).
+- Có thể tạo file **PRU_Visual_Preview_v1.5.html** bằng lệnh `python3 scripts/build_preview.py` từ bản nguồn đầy đủ (không cần Internet để chơi preview).
 - Hoặc giải nén source code, mở Terminal trong thư mục chứa `index.html`, chạy `python3 -m http.server 8000`, rồi mở `http://localhost:8000/`.
 - `index.html` cần HTTP để tải `questions.json`; không mở bằng cách nhấp đúp trực tiếp vào file này.
 
 ## 2. Luật chơi
 
 Home → (Instructions) → Gameplay → Result.
-Mỗi lượt dùng **toàn bộ 51 câu** không trùng: Siêu dễ (1–5), Dễ (6–20), Trung bình (21–35), Khó (36–43), Siêu khó (44–51). Câu hỏi xáo trộn trong từng cấp độ, giữ nguyên thứ tự đáp án A–D. 30 giây/câu; chọn đúng mới tiến tiếp. Điểm tích lũy tăng theo câu đúng và đạt 500, 1.500, 3.000, 8.000, 15.000 điểm ở cuối 5 cấp độ. Sau mỗi câu đúng từ 1 đến 50, người chơi được chọn Risk & Reward, không giới hạn thời gian quyết định. Sai, hết giờ hoặc thoát khi đang trả lời: mất toàn bộ điểm. Hoàn thành câu 51 đúng sẽ tự động bảo toàn 15.000 điểm; không có mốc bảo hiểm tự động. Nếu dừng ở lựa chọn Risk & Reward, điểm được giữ nguyên. Tối đa 25 phút 30 giây trả lời (chưa gồm thời gian quyết định).
+Mỗi lượt dùng **toàn bộ 51 câu** không trùng: Siêu dễ (1–5), Dễ (6–20), Trung bình (21–35), Khó (36–43), Siêu khó (44–51). Câu hỏi xáo trộn trong từng cấp độ, giữ nguyên thứ tự đáp án A–D. Mỗi câu có 30 giây. Tổng điểm cơ bản nếu trả lời đúng toàn bộ là 15.000; khi dùng nhân đôi đúng câu có điểm cơ bản lớn nhất, tổng có thể đạt 15.900. Mốc huy hiệu vẫn giữ nguyên. Sau mỗi câu đúng từ 1 đến 50, người chơi được chọn Risk & Reward, không giới hạn thời gian quyết định. Sai, hết giờ hoặc thoát khi đang trả lời: mất toàn bộ điểm, trừ lần sai đầu khi đã kích hoạt quyền trả lời lại và vẫn còn thời gian. Câu cuối trả lời đúng hoặc bỏ qua sẽ tự động bảo toàn điểm thực tế; không có mốc bảo hiểm tự động. Nếu dừng ở lựa chọn Risk & Reward, điểm được giữ nguyên.
+
+### 5 quyền trợ giúp (mỗi quyền một lần mỗi lượt)
+
+| Quyền | Cách hoạt động |
+|---|---|
+| Nhân đôi điểm | Kích hoạt trước khi chốt; nếu câu hiện tại đúng thì cộng 2 lần điểm cơ bản của câu đó, không nhân điểm đã tích lũy. |
+| Thêm 10 giây | Cộng đúng 10 giây vào thời gian còn lại. Vòng đếm hiển thị thời lượng đã mở rộng. |
+| Loại bỏ 2 đáp án sai | Để lại 2 lựa chọn, trong đó có đáp án đúng; đáp án đã loại không thể chọn bằng chuột hay bàn phím. Nếu đã thử lại và một đáp án sai được loại, quyền này loại thêm đủ để còn 2 lựa chọn. |
+| Cơ hội trả lời lại | Kích hoạt trước khi chốt. Nếu sai lần đầu, loại đáp án vừa chọn, không hiện đáp án đúng, giữ điểm và cho chọn lại trong thời gian còn lại. Sai lần hai hoặc hết giờ vẫn mất điểm. |
+| Bỏ qua câu hỏi | Giữ nguyên điểm, không cộng điểm, không tính là trả lời đúng; chuyển thẳng sang câu tiếp theo. Dùng ở câu cuối sẽ kết thúc và bảo toàn điểm hiện có. |
+
+Các quyền được đánh dấu đã dùng ngay khi kích hoạt, kể cả khi không tận dụng quyền nhân đôi hoặc quyền trả lời lại. Có thể kết hợp quyền trên cùng câu; các hiệu ứng riêng từng câu không chuyển sang câu sau. Không thể dùng quyền khi đang quyết định Risk & Reward, đã hết giờ hoặc đã kết thúc. Chơi lại cấp lại đủ 5 quyền. Điểm dự kiến ở Risk & Reward dựa trên điểm thực tế đang tích lũy, không phải điểm cơ bản giả định. 
+
 
 Thang điểm được tính theo số câu ngân hàng và 5 cấp độ hiện có. Nếu cập nhật dữ liệu, giao diện tự hiển thị số câu mới.
 
@@ -61,7 +74,7 @@ Cách chia bộ 30 và 16 theo độ khó là phân loại kỹ thuật đề xu
 
 ## 3. Đưa lên GitHub Pages
 
-**Bản cập nhật V1.4.2 từ V1.4.1:** ZIP chỉ chứa index.html, style.css, music.js và tài liệu/script/test đã đồng bộ. Không cần tải lại MP3, ảnh, ngân hàng câu hỏi hoặc engine.js/game.js.
+**Bản cập nhật V1.5 từ V1.4.2:** ZIP gồm index.html, style.css, engine.js, game.js, 5 icon trong assets/lifelines, README, script preview và các bài kiểm thử. Không cần tải lại nhạc, ảnh nền, huy hiệu hoặc ngân hàng câu hỏi.
 
 
 1. Mở repository `PRU-Million-Challenge` hiện có. GitHub Pages công khai không phải nơi lưu nội dung đào tạo mật; chỉ dùng bộ câu hỏi được phép công khai.
@@ -100,6 +113,7 @@ PRU-Visual/
   assets/qr.js       Tạo QR cục bộ
   assets/images/     Desktop, Mobile, dải lụa
   assets/audio/      Nhạc nền welcome.mp3
+  assets/lifelines/  5 icon quyền trợ giúp
   assets/badges/     5 huy hiệu
   assets/fonts/      Font cung cấp (kiểm tra quyền web trước khi đăng)
   scripts/build_preview.py  Tạo HTML chơi thử độc lập
@@ -120,8 +134,8 @@ File `assets/audio/welcome.mp3` được tích hợp sẵn. Game thử tự đ�
 Nếu giấy phép nhạc không cho phép đăng công khai file MP3, không upload file âm thanh và đổi `data-track="assets/audio/welcome.mp3"` thành `data-track=""` trong `index.html`; game vẫn chạy bình thường.
 
 
-## 7. Kiểm tra V1.4.2
+## 7. Kiểm tra V1.5
 
-Kiểm thử: `node tests/engine.test.js`, `node tests/ui.test.cjs`, `node tests/music.test.cjs`. Đã thử mô phỏng đến câu 51, dừng ở 50 vị trí, sai/hết giờ/thoát tại từng câu, huy hiệu, nhạc có/không có tệp và xử lý autoplay bị chặn. Đã kiểm tra tệp MP3 với FFmpeg, thời lượng được giữ nguyên; điều khiển âm thanh được thử bằng mô phỏng. Chưa kiểm tra phát nhạc hoặc giao diện trực tiếp trên trình duyệt thực do môi trường thiếu Chromium binary. Kiểm tra lại trên PC và điện thoại sau khi triển khai.
+Kiểm thử: `node tests/engine.test.js`, `node tests/lifelines.test.cjs`, `node tests/ui.test.cjs`, `node tests/music.test.cjs`. Đã kiểm tra cả 5 quyền dùng một lần, phối hợp quyền, giới hạn thời gian, nhánh câu cuối, điểm dự báo và cấp lại quyền khi chơi lại. Đã thử mô phỏng đến câu 51, dừng ở 50 vị trí, sai/hết giờ/thoát tại từng câu, huy hiệu, nhạc có/không có tệp và xử lý autoplay bị chặn. Đã kiểm tra tệp MP3 với FFmpeg, thời lượng được giữ nguyên; điều khiển âm thanh được thử bằng mô phỏng. Chưa kiểm tra phát nhạc hoặc giao diện trực tiếp trên trình duyệt thực do môi trường thiếu Chromium binary. Kiểm tra lại trên PC và điện thoại sau khi triển khai.
 
 Tạo lại preview: `python3 scripts/build_preview.py`.
