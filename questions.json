@@ -1,602 +1,716 @@
 [
   {
-    "id": 1,
-    "question": "Mục đích chính của bảo hiểm nhân thọ là gì?",
+    "question": "Vì sao bảo hiểm ra đời?",
     "answers": [
-      "Tăng thu nhập ngay lập tức",
-      "Bảo vệ tài chính trước rủi ro",
-      "Thay thế hoàn toàn tiền tiết kiệm",
-      "Loại bỏ mọi rủi ro"
+      "Vì con người muốn thử vận may mỗi ngày.",
+      "Vì con người cần được bảo vệ tài chính trước những rủi ro trong cuộc sống.",
+      "Vì ai cũng muốn có thêm một cuốn sổ để cất trong tủ.",
+      "Vì cuộc sống quá bình yên nên cần thêm chút kịch tính."
     ],
     "correct": "B",
-    "difficulty": "VeryEasy"
+    "sourceGroup": "warmup",
+    "sourceNumber": 1,
+    "difficulty": "VeryEasy",
+    "id": 1
   },
   {
-    "id": 2,
-    "question": "Bên mua bảo hiểm là ai?",
+    "question": "Tập đoàn Prudential được thành lập vào năm nào?",
     "answers": [
-      "Người giao kết hợp đồng và đóng phí",
-      "Người khám sức khỏe",
-      "Người làm chứng",
-      "Người quản lý bệnh viện"
+      "Năm 2026, vừa kịp tham gia lớp học  hôm nay.",
+      "Năm 2000, đúng dịp cả thế giới đón thiên niên kỷ mới.",
+      "Năm 1848, với lịch sử phát triển hơn 178 năm.",
+      "Năm 3026, Prudential đến từ tương lai."
     ],
-    "correct": "A",
-    "difficulty": "VeryEasy"
+    "correct": "C",
+    "sourceGroup": "warmup",
+    "sourceNumber": 2,
+    "difficulty": "VeryEasy",
+    "id": 2
   },
   {
-    "id": 3,
-    "question": "Người được bảo hiểm là ai?",
+    "question": "Ai là người có trách nhiệm đóng phí bảo hiểm theo hợp đồng?",
     "answers": [
-      "Tư vấn viên bảo hiểm",
-      "Nhân viên ngân hàng",
-      "Người thu phí",
-      "Người có tính mạng hoặc sức khỏe được bảo hiểm"
+      "Người thụ hưởng, vì được nhận tiền thì phải đóng trước.",
+      "Tư vấn viên, vì đã giới thiệu sản phẩm thì phải có trách nhiệm đến cùng.",
+      "Người hàng xóm, nếu hôm đó tâm trạng đang vui.",
+      "Bên mua bảo hiểm, theo thỏa thuận trong hợp đồng."
     ],
     "correct": "D",
-    "difficulty": "VeryEasy"
+    "sourceGroup": "warmup",
+    "sourceNumber": 3,
+    "difficulty": "VeryEasy",
+    "id": 3
   },
   {
-    "id": 4,
-    "question": "Người thụ hưởng có vai trò gì?",
+    "question": "Bảo hiểm nhân thọ có thể mang lại giá trị gì cho khách hàng?",
     "answers": [
-      "Thẩm định sức khỏe",
-      "Thiết kế sản phẩm",
-      "Nhận quyền lợi bảo hiểm theo hợp đồng",
-      "Thu phí bảo hiểm"
-    ],
-    "correct": "C",
-    "difficulty": "VeryEasy"
-  },
-  {
-    "id": 5,
-    "question": "Phí bảo hiểm là gì?",
-    "answers": [
-      "Tiền thưởng của tư vấn viên",
-      "Khoản tiền bên mua đóng theo hợp đồng",
-      "Tiền lãi ngân hàng",
-      "Tiền bồi thường thiệt hại"
-    ],
-    "correct": "B",
-    "difficulty": "VeryEasy"
-  },
-  {
-    "id": 6,
-    "question": "Loại bảo hiểm nào chủ yếu bảo vệ tính mạng con người?",
-    "answers": [
-      "Bảo hiểm hàng hóa",
-      "Bảo hiểm xe cơ giới",
-      "Bảo hiểm tài sản",
-      "Bảo hiểm nhân thọ"
-    ],
-    "correct": "D",
-    "difficulty": "VeryEasy"
-  },
-  {
-    "id": 7,
-    "question": "Hợp đồng bảo hiểm quy định nội dung nào?",
-    "answers": [
-      "Quyền và nghĩa vụ của các bên",
-      "Giá cổ phiếu trên thị trường",
-      "Lương của tư vấn viên",
-      "Thuế thu nhập của khách hàng"
+      "Giúp khách hàng có giải pháp bảo vệ tài chính trước những rủi ro trong cuộc sống.",
+      "Giúp khách hàng không bao giờ bị ốm, dù thức khuya liên tục.",
+      "Giúp khách hàng trẻ mãi không già, bất chấp thời gian.",
+      "Giúp khách hàng dự đoán chính xác ngày mai trời mưa hay nắng."
     ],
     "correct": "A",
-    "difficulty": "Easy"
+    "sourceGroup": "warmup",
+    "sourceNumber": 4,
+    "difficulty": "VeryEasy",
+    "id": 4
   },
   {
-    "id": 8,
-    "question": "Khi tham gia bảo hiểm, khách hàng cần kê khai thông tin như thế nào?",
+    "question": "Khi khách hàng tham gia bảo hiểm nhân thọ, điều gì KHÔNG được bảo đảm?",
     "answers": [
-      "Chỉ kê khai thông tin có lợi",
-      "Không cần kê khai",
-      "Trung thực và đầy đủ",
-      "Theo thông tin của người khác"
+      "Khách hàng có thể được bảo vệ tài chính trước những rủi ro thuộc phạm vi bảo hiểm.",
+      "Khách hàng có thể nhận quyền lợi bảo hiểm theo điều khoản hợp đồng.",
+      "Khách hàng sẽ không bao giờ bị bệnh, gặp tai nạn hoặc già đi.",
+      "Khách hàng có thể chủ động chuẩn bị giải pháp tài chính trước những biến cố trong cuộc sống."
     ],
     "correct": "C",
-    "difficulty": "VeryEasy"
+    "sourceGroup": "warmup",
+    "sourceNumber": 5,
+    "difficulty": "VeryEasy",
+    "id": 5
   },
   {
-    "id": 9,
-    "question": "Bảo hiểm sức khỏe có thể hỗ trợ chi phí nào theo hợp đồng?",
+    "question": "Mục tiêu của cá nhân khi tham gia bảo hiểm nhân thọ:",
     "answers": [
-      "Mua nhà",
-      "Mua xe",
-      "Du lịch",
-      "Điều trị y tế"
+      "Hỗ trợ người thân, người phụ thuộc khi bản thân (là người được bảo hiểm) xảy ra rủi ro.",
+      "Tiết kiệm để đáp ứng các kế hoạch tài chính cá nhân, đầu tư nguồn vốn nhàn rỗi.",
+      "Chi trả cho các khoản nợ và chi phí tài chính khi không may xảy ra rủi ro.",
+      "A, B, C đúng."
     ],
     "correct": "D",
-    "difficulty": "VeryEasy"
+    "sourceGroup": "official",
+    "sourceNumber": 1,
+    "difficulty": "Easy",
+    "id": 6
   },
   {
-    "id": 10,
-    "question": "Sự kiện bảo hiểm là gì?",
+    "question": "Bảo hiểm là phương thức quản lý rủi ro nào sau đây:",
     "answers": [
-      "Ngày nhận lương",
-      "Sự kiện được xác định trong hợp đồng làm phát sinh nghĩa vụ chi trả",
-      "Ngày sinh nhật tư vấn viên",
-      "Mọi sự kiện xảy ra trong cuộc sống"
+      "Né tránh rủi ro.",
+      "Chuyển giao rủi ro.",
+      "Chấp nhận rủi ro.",
+      "Kiểm soát rủi ro."
     ],
     "correct": "B",
-    "difficulty": "Easy"
+    "sourceGroup": "official",
+    "sourceNumber": 2,
+    "difficulty": "Easy",
+    "id": 7
   },
   {
-    "id": 11,
-    "question": "Tài liệu nào cần đọc để hiểu phạm vi bảo hiểm?",
+    "question": "Phát biểu nào sau đây là đúng nhất về rủi ro loại trừ bảo hiểm:",
     "answers": [
-      "Quảng cáo trên mạng",
-      "Danh thiếp tư vấn viên",
-      "Quy tắc và điều khoản bảo hiểm",
-      "Hóa đơn mua hàng"
+      "Là những rủi ro hoặc trường hợp xảy ra sự kiện bảo hiểm mà doanh nghiệp bảo hiểm không có trách nhiệm bồi thường",
+      "Là những rủi ro hoặc trường hợp xảy ra sự kiện bảo hiểm mà doanh nghiệp bảo hiểm sẽ trả tiền bảo hiểm theo các điều khoản loại trừ được quy định trong hợp đồng bảo hiểm.",
+      "A, B đúng.",
+      "A, B sai."
     ],
     "correct": "C",
-    "difficulty": "Easy"
+    "sourceGroup": "official",
+    "sourceNumber": 3,
+    "difficulty": "Medium",
+    "id": 8
   },
   {
-    "id": 12,
-    "question": "Thời hạn bảo hiểm là gì?",
+    "question": "Tiêu chí nào sau đây là tiêu chí đánh giá rủi ro:",
     "answers": [
-      "Khoảng thời gian được bảo hiểm theo hợp đồng",
-      "Thời gian đi làm",
-      "Thời gian khám bệnh",
-      "Thời gian tư vấn"
+      "Mức độ rủi ro và kiểm soát rủi ro.",
+      "Tần suất xảy ra rủi ro và mức độ nghiêm trọng của rủi ro.",
+      "Nguy cơ rủi ro và kiểm soát rủi ro.",
+      "A, B, C đúng."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 4,
+    "difficulty": "Medium",
+    "id": 9
+  },
+  {
+    "question": "Loại hình bảo hiểm cho trường hợp người được bảo hiểm sống hoặc chết là:",
+    "answers": [
+      "Bảo hiểm nhân thọ",
+      "Bảo hiểm phi nhân thọ",
+      "Bảo hiểm sức khỏe",
+      "Bảo hiểm y tế"
     ],
     "correct": "A",
-    "difficulty": "Easy"
+    "sourceGroup": "official",
+    "sourceNumber": 5,
+    "difficulty": "Easy",
+    "id": 10
   },
   {
-    "id": 13,
-    "question": "Bảo hiểm giúp gia đình chủ yếu quản lý điều gì?",
+    "question": "Theo Luật Kinh doanh bảo hiểm, các loại hình bảo hiểm được chia thành:",
     "answers": [
-      "Thời gian giải trí",
-      "Lịch làm việc",
-      "Phương tiện đi lại",
-      "Rủi ro tài chính"
+      "Bảo hiểm con người, bảo hiểm tài sản, bảo hiểm trách nhiệm dân sự.",
+      "Bảo hiểm nhân thọ, bảo hiểm phi nhân thọ, bảo hiểm sức khỏe.",
+      "Bảo hiểm ngắn hạn, bảo hiểm dài hạn.",
+      "Bảo hiểm cá nhân, bảo hiểm nhóm."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 6,
+    "difficulty": "Easy",
+    "id": 11
+  },
+  {
+    "question": "Theo Luật Kinh doanh bảo hiểm, chọn phương án đúng nhất về sự kiện bảo hiểm:",
+    "answers": [
+      "Là sự kiện chủ quan do các bên thỏa thuận mà khi sự kiện đó xảy ra thì doanh nghiệp bảo hiểm phải trả tiền bảo hiểm cho người thụ hưởng hoặc bồi thường cho người được bảo hiểm.",
+      "Là sự kiện khách quan do các bên thỏa thuận hoặc pháp luật quy định mà khi sự kiện đó xảy ra thì doanh nghiệp bảo hiểm phải bồi thường, trả tiền bảo hiểm theo thỏa thuận trong hợp đồng bảo hiểm.",
+      "Là sự kiện khách quan do pháp luật quy định mà khi sự kiện đó xảy ra thì doanh nghiệp bảo hiểm phải trả tiền bảo hiểm cho người thụ hưởng hoặc bồi thường cho người được bảo hiểm.",
+      "Là sự kiện chủ quan do pháp luật quy định mà khi sự kiện đó xảy ra thì doanh nghiệp bảo hiểm phải trả tiền bảo hiểm cho người thụ hưởng hoặc bồi thường cho người được bảo hiểm."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 7,
+    "difficulty": "Medium",
+    "id": 12
+  },
+  {
+    "question": "Chọn nội dung đúng nhất về hoạt động đánh giá rủi ro bảo hiểm",
+    "answers": [
+      "Là hoạt động cung cấp dịch vụ tư vấn về chương trình bảo hiểm, sản phẩm bảo hiểm, quản trị rủi ro bảo hiểm, đề phòng, hạn chế tổn thất bảo hiểm",
+      "Là hoạt động cung cấp dịch vụ Tư vấn sản phẩm bảo hiểm",
+      "Là hoạt động nhận diện, phân loại, đánh giá tính chất và mức độ rủi ro, đánh giá việc quản trị rủi ro về con người, tài sản, trách nhiệm dân sự làm cơ sở tham gia bảo hiểm, tái bảo hiểm",
+      "Là hoạt động xác định hiện trạng, nguyên nhân, mức độ tổn thất và tính toán phân bổ trách nhiệm bồi thường tổn thất làm cơ sở giải quyết bồi thường bảo hiểm"
+    ],
+    "correct": "C",
+    "sourceGroup": "official",
+    "sourceNumber": 8,
+    "difficulty": "Medium",
+    "id": 13
+  },
+  {
+    "question": "Theo Luật Kinh doanh bảo hiểm, bên mua bảo hiểm là:",
+    "answers": [
+      "Tổ chức, cá nhân giao kết hợp đồng bảo hiểm với doanh nghiệp bảo hiểm và đóng phí bảo hiểm.",
+      "Tổ chức, cá nhân giao kết hợp đồng bảo hiểm với đại lý bảo hiểm và đóng phí bảo hiểm.",
+      "Tổ chức, cá nhân giao kết hợp đồng bảo hiểm với doanh nghiệp môi giới bảo hiểm và đóng phí bảo hiểm.",
+      "Tổ chức, cá nhân giao kết hợp đồng bảo hiểm với doanh nghiệp tái bảo hiểm và đóng phí bảo hiểm."
+    ],
+    "correct": "A",
+    "sourceGroup": "official",
+    "sourceNumber": 9,
+    "difficulty": "Easy",
+    "id": 14
+  },
+  {
+    "question": "Tổ chức, cá nhân được bên mua bảo hiểm hoặc người được bảo hiểm chỉ định để nhận tiền bảo hiểm theo thỏa thuận trong hợp đồng bảo hiểm là:",
+    "answers": [
+      "Người được bảo hiểm.",
+      "Người thụ hưởng.",
+      "Người bảo hiểm.",
+      "Chủ hợp đồng."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 10,
+    "difficulty": "Easy",
+    "id": 15
+  },
+  {
+    "question": "Theo Luật Kinh doanh bảo hiểm, tổ chức, cá nhân giao kết hợp đồng bảo hiểm với doanh nghiệp bảo hiểm và đóng phí bảo hiểm được gọi là:",
+    "answers": [
+      "Người được bảo hiểm.",
+      "Bên mua bảo hiểm.",
+      "Đại lý bảo hiểm.",
+      "Người thụ hưởng."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 11,
+    "difficulty": "Easy",
+    "id": 16
+  },
+  {
+    "question": "Điền vào chỗ trống trong câu sau:\nSự kiện bảo hiểm là ____ do các bên thỏa thuận hoặc pháp luật quy định mà khi sự kiện đó xảy ra thì doanh nghiệp bảo hiểm phải bồi thường, trả tiền bảo hiểm theo thỏa thuận trong hợp đồng bảo hiểm",
+    "answers": [
+      "Sự kiện",
+      "Sự kiện khách quan",
+      "Sự kiện chủ quan",
+      "Sự kiện khách quan hoặc chủ quan"
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 12,
+    "difficulty": "Medium",
+    "id": 17
+  },
+  {
+    "question": "Chọn phương án đúng về giá trị hoàn lại trong hợp đồng bảo hiểm nhân thọ:",
+    "answers": [
+      "Số tiền bên mua bảo hiểm sẽ nhận được khi bên mua bảo hiểm chấm dứt hợp đồng trước thời hạn.",
+      "Số tiền bên mua bảo hiểm sẽ nhận được khi hết thời hạn bảo hiểm.",
+      "Số tiền doanh nghiệp bảo hiểm trả cho các chủ hợp đồng tham gia chia lãi trong trường hợp việc kinh doanh sản phẩm bảo hiểm mang lại lợi nhuận.",
+      "Số tiền doanh nghiệp bảo hiểm trả lại cho bên mua bảo hiểm nếu sự kiện bảo hiểm không xảy ra trong thời hạn bảo hiểm."
+    ],
+    "correct": "A",
+    "sourceGroup": "official",
+    "sourceNumber": 13,
+    "difficulty": "Easy",
+    "id": 18
+  },
+  {
+    "question": "Nếu tính theo đối tượng bảo hiểm, bảo hiểm được phân thành những loại nào?",
+    "answers": [
+      "Bảo hiểm nhân thọ, bảo hiểm tài sản và bảo hiểm trách nhiệm.",
+      "Bảo hiểm con người (tuổi thọ, tính mạng, sức khỏe)- Bảo hiểm tài sản và bảo hiểm thiệt hại- BH trách nhiệm",
+      "Bảo hiểm sức khỏe, bảo hiểm tài sản và bảo hiểm thiệt hại.",
+      "Bảo hiểm nhân thọ, bảo hiểm sức khỏe và bảo hiểm trách nhiệm."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 14,
+    "difficulty": "Easy",
+    "id": 19
+  },
+  {
+    "question": "Nếu tính theo loại hình bảo hiểm, bảo hiểm được phân thành những loại nào?",
+    "answers": [
+      "Bảo hiểm nhân thọ; bảo hiểm sức khỏe; bảo hiểm phi nhân thọ.",
+      "Bảo hiểm nhân thọ và bảo hiểm sức khỏe; bảo hiểm tài sản và bảo hiểm thiệt hại; bảo hiểm trách nhiệm.",
+      "Bảo hiểm nhân thọ; bảo hiểm tài sản; bảo hiểm phi nhân thọ.",
+      "Bảo hiểm sức khỏe; bảo hiểm thiệt hại; bảo hiểm phi nhân thọ."
+    ],
+    "correct": "A",
+    "sourceGroup": "official",
+    "sourceNumber": 15,
+    "difficulty": "Easy",
+    "id": 20
+  },
+  {
+    "question": "Khoản tiền mà bên mua bảo hiểm đóng cho doanh nghiệp bảo hiểm theo thỏa thuận trong hợp đồng bảo hiểm là:",
+    "answers": [
+      "Số tiền bảo hiểm.",
+      "Phí bảo hiểm.",
+      "Giá trị bảo hiểm.",
+      "Số tiền bồi thường."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 16,
+    "difficulty": "Easy",
+    "id": 21
+  },
+  {
+    "question": "Theo Luật Kinh doanh bảo hiểm, bên nhận phí bảo hiểm để bồi thường, trả tiền bảo hiểm khi xảy ra sự kiện bảo hiểm theo thỏa thuận trong hợp đồng bảo hiểm là:",
+    "answers": [
+      "Doanh nghiệp môi giới bảo hiểm",
+      "Đại lý bảo hiểm.",
+      "Doanh nghiệp bảo hiểm.",
+      "A, B, C đúng"
+    ],
+    "correct": "C",
+    "sourceGroup": "official",
+    "sourceNumber": 17,
+    "difficulty": "Easy",
+    "id": 22
+  },
+  {
+    "question": "Những yếu tố nào được xác định là cơ hội thúc đẩy sự phát triển của ngành bảo hiểm nhân thọ Việt Nam?",
+    "answers": [
+      "Gia tăng số lượng doanh nghiệp bảo hiểm, mở rộng mạng lưới phân phối và giảm phí bảo hiểm.",
+      "Nâng cao nhận thức về BHNT, cải thiện chất lượng tư vấn, củng cố niềm tin, ứng dụng công nghệ mới và cải tiến sản phẩm BHNT.",
+      "Tăng trưởng GDP, mở rộng đầu tư nước ngoài và gia tăng số lượng hợp đồng bảo hiểm.",
+      "Tập trung phát triển sản phẩm đầu tư, mở rộng thị trường quốc tế và tăng doanh thu phí bảo hiểm."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 18,
+    "difficulty": "Easy",
+    "id": 23
+  },
+  {
+    "question": "Trong hợp đồng bảo hiểm nhân thọ, bên mua bảo hiểm có vai trò gì?",
+    "answers": [
+      "Giao kết hợp đồng bảo hiểm với doanh nghiệp bảo hiểm và đóng phí bảo hiểm",
+      "Là người được bảo hiểm, là cơ sở để xác định rủi ro.",
+      "Người nhận quyền lợi khi điều kiện chi trả được đáp ứng.",
+      "Chỉ nhận quyền lợi khi có sự kiện rủi ro xảy ra"
+    ],
+    "correct": "A",
+    "sourceGroup": "official",
+    "sourceNumber": 19,
+    "difficulty": "Easy",
+    "id": 24
+  },
+  {
+    "question": "Ai là người thụ hưởng quyền lợi bảo hiểm theo thỏa thuận trong hợp đồng bảo hiểm?",
+    "answers": [
+      "là tổ chức, cá nhân sở hữu hợp đồng và thực hiện quyền/nghĩa vụ theo hợp đồng.",
+      "là người được bảo hiểm, là cơ sở để xác định rủi ro.",
+      "là tổ chức, cá nhân được bên mua bảo hiểm hoặc người được bảo hiểm chỉ định để nhận tiền bảo hiểm",
+      "là tổ chức, cá nhân đóng phí để duy trì quyền lợi theo điều khoản."
+    ],
+    "correct": "C",
+    "sourceGroup": "official",
+    "sourceNumber": 20,
+    "difficulty": "Easy",
+    "id": 25
+  },
+  {
+    "question": "Theo kết quả kinh doanh bán niên 2026, tổng tài sản của Prudential Việt Nam đạt mức bao nhiêu?",
+    "answers": [
+      "179.933 tỷ đồng, tăng 3,4%.",
+      "196.755 tỷ đồng, tăng 3,4%.",
+      "196.755 tỷ đồng, tăng 2,2%.",
+      "92.281 tỷ đồng, tăng 2,2%."
+    ],
+    "correct": "C",
+    "sourceGroup": "official",
+    "sourceNumber": 21,
+    "difficulty": "Medium",
+    "id": 26
+  },
+  {
+    "question": "Hoạt động cộng đồng của Prudential Việt Nam giai đoạn 2024–2026 đạt những kết quả nổi bật nào?",
+    "answers": [
+      "Đầu tư hơn 22 tỷ đồng cho các sáng kiến hỗ trợ cộng đồng và hỗ trợ hơn 50.000 người.",
+      "Đầu tư hơn 32 tỷ đồng cho các sáng kiến hỗ trợ cộng đồng và hỗ trợ hơn 100.000 người.",
+      "Đầu tư hơn 20 tỷ đồng cho các sáng kiến hỗ trợ cộng đồng và hỗ trợ hơn 100.000 người.",
+      "Đầu tư hơn 15 tỷ đồng cho các sáng kiến hỗ trợ cộng đồng và hỗ trợ hơn 200.000 người."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 22,
+    "difficulty": "Medium",
+    "id": 27
+  },
+  {
+    "question": "Theo tổng hợp từ các bản tin thị trường bảo hiểm từ Cục Quản lý, Giám sát Bảo hiểm - Bộ Tài chính, tỷ lệ người dân Việt Nam tham gia bảo hiểm nhân thọ đến nay là bao nhiêu?",
+    "answers": [
+      "20%",
+      "11%",
+      "50%",
+      "70%"
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 23,
+    "difficulty": "Medium",
+    "id": 28
+  },
+  {
+    "question": "Theo Tổng hợp từ Swiss Re Institute - World Insurance Report và các công ty BHNT, nhận định nào sau đây phản ánh đúng nhất mức phí bảo hiểm nhân thọ bình quân đầu người tại Việt Nam so với các quốc gia và vùng lãnh thổ được so sánh?",
+    "answers": [
+      "Việt Nam đạt 225 USD/người/năm, thấp hơn Singapore.",
+      "Việt Nam đạt 75 USD/người/năm, cao hơn Malaysia.",
+      "Việt Nam đạt 75 USD/người/năm, thấp nhất trong các quốc gia và vùng lãnh thổ được so sánh gồm Malaysia, Singapore, Hàn Quốc, Nhật Bản, Hongkong",
+      "Việt Nam đạt 650 USD/người/năm, tương đương Singapore."
+    ],
+    "correct": "C",
+    "sourceGroup": "official",
+    "sourceNumber": 24,
+    "difficulty": "Medium",
+    "id": 29
+  },
+  {
+    "question": "Mục tiêu phát triển ngành bảo hiểm nhân thọ Việt Nam đến năm 2030 là gì?",
+    "answers": [
+      "Đạt GDP bình quân đầu người khoảng 5.000 USD và tỷ lệ thâm nhập bảo hiểm 10%.",
+      "Đạt tỷ lệ thâm nhập bảo hiểm 18% và mở rộng phạm vi bảo vệ cho số lượng khách hàng từ 10 triệu lên 18 triệu người.",
+      "Đạt tỷ lệ thâm nhập bảo hiểm 20% và mở rộng phạm vi bảo vệ khách hàng lên 10 triệu người.",
+      "Đạt tỷ lệ thâm nhập bảo hiểm 18% và mở rộng phạm vi bảo vệ khách hàng lên 20 triệu người."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 25,
+    "difficulty": "Medium",
+    "id": 30
+  },
+  {
+    "question": "Nhận định nào sau đây mô tả đúng lịch sử phát triển của Tập đoàn Prudential?",
+    "answers": [
+      "Thành lập năm 1923, đặt trụ sở chính tại Hong Kong và phục vụ 17 triệu khách hàng.",
+      "Thành lập năm 1848, hoạt động tại châu Á từ năm 1923 và phục vụ 17 triệu khách hàng tại 20 thị trường ở châu Á và châu Phi.",
+      "Thành lập năm 1848, bắt đầu hoạt động tại châu Á từ năm 1923 và phục vụ 20 triệu khách hàng tại 17 thị trường.",
+      "Thành lập năm 1923, hoạt động tại 20 thị trường ở châu Á và châu Phi, với trụ sở chính tại Hong Kong."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 26,
+    "difficulty": "Medium",
+    "id": 31
+  },
+  {
+    "question": "Theo số liệu tính đến tháng 6/2026, nhận định nào sau đây mô tả đúng về Prudential Việt Nam?",
+    "answers": [
+      "Hoạt động từ năm 1999 tại Việt Nam, có 7 ngân hàng đối tác và bảo vệ khoảng 2 triệu người.",
+      "Hoạt động từ năm 1999 tại Việt Nam, có 7 ngân hàng đối tác, khoảng 200 văn phòng và trung tâm phục vụ khách hàng, bảo vệ 2.300.000 người.",
+      "Hoạt động 26 năm tại Việt Nam, có 8 ngân hàng đối tác, khoảng 300 văn phòng và trung tâm phục vụ khách hàng, bảo vệ 3.200.000 người.",
+      "Hoạt động 25 năm tại Việt Nam, có 10 ngân hàng đối tác, khoảng 200 văn phòng và trung tâm phục vụ khách hàng, bảo vệ 2.300.000 người."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 27,
+    "difficulty": "Medium",
+    "id": 32
+  },
+  {
+    "question": "Nhận định nào sau đây phản ánh đúng những thành tựu nổi bật gần đây của Prudential Việt Nam?",
+    "answers": [
+      "Năm 2023, Prudential Việt Nam đạt Top 10 MDRT toàn cầu và năm 2025 được vinh danh Top 10 Công ty BHNT uy tín lần thứ 10 liên tiếp.",
+      "Năm 2023, Prudential Việt Nam là doanh nghiệp bảo hiểm Việt Nam duy nhất đạt Top 6 MDRT toàn cầu; năm 2025 đánh dấu 3 năm liên tiếp Top 1 MDRT tại thị trường Việt Nam.",
+      "Năm 2024, Prudential Việt Nam ra mắt Quỹ PRUlink Tương lai xanh và năm 2025 đạt Top 6 MDRT toàn cầu.",
+      "Năm 2025, Prudential Việt Nam đạt Top 1 MDRT toàn cầu và năm 2026 được vinh danh Top 10 Công ty BHNT uy tín lần thứ 6 liên tiếp."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 28,
+    "difficulty": "Medium",
+    "id": 33
+  },
+  {
+    "question": "Theo kết quả kinh doanh bán niên 2026, chi phí bồi thường và chi trả quyền lợi bảo hiểm khác của Prudential Việt Nam đạt mức bao nhiêu?",
+    "answers": [
+      "2.430 tỷ đồng, tăng 199,4%.",
+      "8.368 tỷ đồng, tăng 13%.",
+      "8.368 tỷ đồng, tăng 3,4%.",
+      "92.281 tỷ đồng, tăng 13%."
+    ],
+    "correct": "B",
+    "sourceGroup": "official",
+    "sourceNumber": 29,
+    "difficulty": "Medium",
+    "id": 34
+  },
+  {
+    "question": "Theo thông tin tính đến tháng 9/2026, nhận định nào sau đây phản ánh đúng những giải thưởng nổi bật của Prudential Việt Nam?",
+    "answers": [
+      "Đạt giải “Sản phẩm bảo hiểm mới của năm” lần thứ 4, “Công ty bảo hiểm nhân thọ quốc tế của năm” lần thứ 7 và nằm trong Top 10 Công ty bảo hiểm nhân thọ uy tín 10 năm liên tiếp.",
+      "Đạt giải “Sản phẩm bảo hiểm mới của năm” lần thứ 7 và “Công ty bảo hiểm nhân thọ quốc tế của năm” lần thứ 4.",
+      "Đạt giải “Công ty bảo hiểm nhân thọ quốc tế của năm” lần thứ 10 và nằm trong Top 50 Doanh nghiệp phát triển bền vững tiêu biểu Việt Nam 2026.",
+      "Đạt giải “Sản phẩm bảo hiểm mới của năm” lần thứ 4 và nằm trong Top 10 Công ty bảo hiểm nhân thọ uy tín 7 năm liên tiếp."
+    ],
+    "correct": "A",
+    "sourceGroup": "official",
+    "sourceNumber": 30,
+    "difficulty": "Medium",
+    "id": 35
+  },
+  {
+    "question": "Việc xây dựng kho thóc lúa dự trữ chung trong xã hội cổ đại phản ánh rõ nhất nguyên lý nào đặt nền móng cho ngành bảo hiểm?",
+    "answers": [
+      "Chuyển giao toàn bộ rủi ro từ cá nhân sang một tổ chức chuyên nghiệp.",
+      "Huy động nguồn lực chung để hỗ trợ các thành viên khi xảy ra biến cố bất lợi.",
+      "Phân bổ lợi nhuận giữa các thành viên dựa trên mức độ đóng góp.",
+      "Tích lũy tài sản cá nhân nhằm bảo đảm khả năng tự khắc phục tổn thất."
+    ],
+    "correct": "B",
+    "sourceGroup": "advanced",
+    "sourceNumber": 1,
+    "difficulty": "Hard",
+    "id": 36
+  },
+  {
+    "question": "Trong hoạt động thương mại hàng hải, yếu tố nào góp phần thúc đẩy sự phát triển của bảo hiểm hàng hải vào khoảng thế kỷ XV?",
+    "answers": [
+      "Sự xuất hiện của các công ty bảo hiểm cổ phần chuyên nghiệp tại châu Âu.",
+      "Sự phát triển của các phương pháp thống kê để tính toán chính xác mọi rủi ro.",
+      "Sự mở rộng giao thương giữa các châu lục làm gia tăng nhu cầu chia sẻ những tổn thất có thể xảy ra trong các chuyến đi biển.",
+      "Sự ra đời của các quy định bắt buộc chủ tàu phải tham gia bảo hiểm trước mỗi chuyến đi."
+    ],
+    "correct": "C",
+    "sourceGroup": "advanced",
+    "sourceNumber": 2,
+    "difficulty": "Hard",
+    "id": 37
+  },
+  {
+    "question": "Trong giai đoạn đầu của hoạt động bảo hiểm hàng hải, người nhận quyền lợi bảo hiểm có thể phải bán tài sản hoặc rút tiền ngân hàng khi tổn thất xảy ra. Thực tế này phản ánh hạn chế chủ yếu nào?",
+    "answers": [
+      "Người nhận bảo hiểm chưa có khả năng xác định nguyên nhân gây ra tổn thất.",
+      "Nguồn lực tài chính để thực hiện cam kết bồi thường còn phụ thuộc nhiều vào khả năng tài chính của từng cá nhân nhận quyền lợi bảo hiểm.",
+      "Người được bảo hiểm chưa thực hiện nghĩa vụ đóng phí trước khi xảy ra tổn thất.",
+      "Các rủi ro hàng hải chưa được xác định trong thỏa thuận giữa các bên."
+    ],
+    "correct": "B",
+    "sourceGroup": "advanced",
+    "sourceNumber": 3,
+    "difficulty": "VeryHard",
+    "id": 38
+  },
+  {
+    "question": "Nhận định nào phản ánh chính xác nhất bản chất của nguyên tắc “số đông bù số ít” trong bảo hiểm?",
+    "answers": [
+      "Tất cả người tham gia đều được nhận khoản bồi thường tương ứng với số phí đã đóng.",
+      "Nguồn đóng góp của nhiều người tham gia được sử dụng để chi trả cho những trường hợp gặp rủi ro thuộc phạm vi bảo hiểm.",
+      "Người không gặp rủi ro có trách nhiệm trực tiếp bồi thường cho người gặp rủi ro.",
+      "Mọi tổn thất phát sinh trong cộng đồng đều được quỹ bảo hiểm thanh toán."
+    ],
+    "correct": "B",
+    "sourceGroup": "advanced",
+    "sourceNumber": 4,
+    "difficulty": "Hard",
+    "id": 39
+  },
+  {
+    "question": "Điểm khác biệt nổi bật giữa quan điểm của Dennis Kessler và Monique Gaullier về bảo hiểm là gì?",
+    "answers": [
+      "Dennis Kessler nhấn mạnh cơ chế chuyển giao rủi ro, còn Monique Gaullier chỉ đề cập đến việc hình thành quỹ chung.",
+      "Dennis Kessler nhấn mạnh sự đóng góp của số đông cho tổn thất của số ít, còn Monique Gaullier mô tả quan hệ giữa các bên và trách nhiệm đền bù dựa trên phương pháp thống kê.",
+      "Dennis Kessler xem bảo hiểm là hoạt động đầu tư, còn Monique Gaullier xem bảo hiểm là hoạt động tiết kiệm.",
+      "Dennis Kessler tập trung vào trách nhiệm của doanh nghiệp bảo hiểm, còn Monique Gaullier chỉ đề cập đến nghĩa vụ của người được bảo hiểm."
+    ],
+    "correct": "B",
+    "sourceGroup": "advanced",
+    "sourceNumber": 5,
+    "difficulty": "VeryHard",
+    "id": 40
+  },
+  {
+    "question": "Có người cho rằng: “Khi đã tham gia bảo hiểm, mọi tổn thất tài chính phát sinh đều phải được doanh nghiệp bảo hiểm chi trả.” Nhận định nào phản biện chính xác nhất quan điểm này?",
+    "answers": [
+      "Doanh nghiệp bảo hiểm chỉ có trách nhiệm chi trả khi người tham gia đã đóng phí trong thời gian dài.",
+      "Doanh nghiệp bảo hiểm chỉ chi trả những tổn thất có giá trị lớn, vượt quá khả năng tài chính của người tham gia.",
+      "Doanh nghiệp bảo hiểm có trách nhiệm chi trả mọi tổn thất bất ngờ, không phụ thuộc vào nguyên nhân phát sinh.",
+      "Doanh nghiệp bảo hiểm chỉ có trách nhiệm chi trả đối với những rủi ro, tổn thất thuộc phạm vi bảo hiểm theo thỏa thuận."
     ],
     "correct": "D",
-    "difficulty": "VeryEasy"
+    "sourceGroup": "advanced",
+    "sourceNumber": 6,
+    "difficulty": "Hard",
+    "id": 41
   },
   {
-    "id": 14,
-    "question": "Ai có trách nhiệm giải thích sản phẩm trong quá trình tư vấn?",
+    "question": "Phát biểu nào sau đây là SAI về bức tranh hiện tại và cơ hội phát triển của ngành bảo hiểm nhân thọ tại Việt Nam?",
     "answers": [
-      "Bác sĩ",
-      "Tư vấn viên bảo hiểm",
-      "Người giao hàng",
-      "Nhân viên bảo vệ"
-    ],
-    "correct": "B",
-    "difficulty": "Easy"
-  },
-  {
-    "id": 15,
-    "question": "Khi có câu hỏi về hợp đồng, khách hàng nên liên hệ với ai?",
-    "answers": [
-      "Doanh nghiệp bảo hiểm",
-      "Cửa hàng tiện lợi",
-      "Đơn vị vận chuyển",
-      "Bất kỳ người nào trên mạng"
-    ],
-    "correct": "A",
-    "difficulty": "VeryEasy"
-  },
-  {
-    "id": 16,
-    "question": "Quyền lợi bảo hiểm phụ thuộc chủ yếu vào yếu tố nào?",
-    "answers": [
-      "Số lượng bạn bè của khách hàng",
-      "Nghề nghiệp của tư vấn viên",
-      "Điều khoản hợp đồng",
-      "Mức độ nổi tiếng của doanh nghiệp"
+      "Nhận thức, chất lượng tư vấn và niềm tin vào bảo hiểm nhân thọ là những yếu tố quan trọng đối với sự phát triển của ngành.",
+      "Chuyển đổi số, ứng dụng công nghệ mới và cải tiến sản phẩm bảo hiểm nhân thọ là những yếu tố tạo cơ hội phát triển cho ngành.",
+      "Mục tiêu đến năm 2030, tỷ lệ thâm nhập bảo hiểm đạt 18%, đồng thời phạm vi bảo vệ khách hàng tăng từ 10 triệu lên 19 triệu người.",
+      "Việc hoàn thiện chính sách pháp luật theo hướng siết chặt hơn là một trong những yếu tố định hình sự phát triển của ngành bảo hiểm nhân thọ."
     ],
     "correct": "C",
-    "difficulty": "Easy"
+    "sourceGroup": "advanced",
+    "sourceNumber": 7,
+    "difficulty": "VeryHard",
+    "id": 42
   },
   {
-    "id": 17,
-    "question": "Khi nhận hợp đồng bảo hiểm, khách hàng nên làm gì?",
+    "question": "Phát biểu nào sau đây là SAI về lịch sử phát triển của Tập đoàn Prudential?",
     "answers": [
-      "Cất ngay mà không đọc",
-      "Kiểm tra thông tin và điều khoản",
-      "Chia sẻ thông tin cá nhân công khai",
-      "Bỏ qua các quyền lợi"
+      "Prudential được thành lập năm 1848 tại London, Anh.",
+      "Prudential bắt đầu hoạt động bảo hiểm nhân thọ tại châu Á vào năm 1923, tại Ấn Độ.",
+      "Prudential bắt đầu hoạt động bảo hiểm nhân thọ tại châu Á vào năm 1923, tại Hong Kong.",
+      "Prudential Corporation Asia được thành lập năm 1994."
     ],
-    "correct": "B",
-    "difficulty": "Easy"
+    "correct": "C",
+    "sourceGroup": "advanced",
+    "sourceNumber": 8,
+    "difficulty": "Hard",
+    "id": 43
   },
   {
-    "id": 18,
-    "question": "Thẩm định bảo hiểm nhằm mục đích gì?",
+    "question": "Phát biểu nào sau đây phản ánh KHÔNG chính xác về Tập đoàn Prudential?",
     "answers": [
-      "Tăng số lượng quảng cáo",
-      "Xác định tiền lương khách hàng",
-      "Tính doanh thu tư vấn viên",
-      "Đánh giá rủi ro để xem xét chấp nhận bảo hiểm"
+      "Prudential có lịch sử hoạt động từ năm 1848.",
+      "Prudential hiện tập trung kinh doanh tại châu Á và châu Phi.",
+      "Prudential có trụ sở chính tại Hong Kong.",
+      "Prudential được thành lập tại Hong Kong và sau đó mở rộng hoạt động sang Anh."
     ],
     "correct": "D",
-    "difficulty": "Medium"
+    "sourceGroup": "advanced",
+    "sourceNumber": 9,
+    "difficulty": "Hard",
+    "id": 44
   },
   {
-    "id": 19,
-    "question": "Điều khoản loại trừ bảo hiểm là gì?",
+    "question": "Nội dung nào KHÔNG thuộc ba trụ cột chiến lược của Tập đoàn Prudential?",
     "answers": [
-      "Danh sách quyền lợi bổ sung",
-      "Các khoản thưởng cuối năm",
-      "Những trường hợp không thuộc phạm vi chi trả theo điều khoản",
-      "Lịch đóng phí"
+      "Nâng cao trải nghiệm khách hàng.",
+      "Thúc đẩy hoạt động phân phối bằng công nghệ.",
+      "Mở rộng hoạt động kinh doanh bảo hiểm nhân thọ trở lại thị trường Anh và Mỹ.",
+      "Chuyển đổi mô hình kinh doanh bảo hiểm sức khỏe."
     ],
     "correct": "C",
-    "difficulty": "Easy"
+    "sourceGroup": "advanced",
+    "sourceNumber": 10,
+    "difficulty": "Hard",
+    "id": 45
   },
   {
-    "id": 20,
-    "question": "Thời hạn đóng phí và thời hạn bảo hiểm có nhất thiết giống nhau không?",
+    "question": "Phát biểu nào sau đây là SAI về những cột mốc đầu tiên của Prudential Việt Nam?",
     "answers": [
-      "Không, tùy thiết kế sản phẩm",
-      "Luôn giống nhau",
-      "Chỉ khác khi khách hàng lớn tuổi",
-      "Chỉ khác khi mua trực tuyến"
+      "Năm 1995, Prudential thành lập văn phòng đại diện tại Hà Nội, trước khi chính thức hoạt động kinh doanh bảo hiểm tại Việt Nam.",
+      "Năm 1999, Prudential Việt Nam chính thức hoạt động, đánh dấu sự hiện diện trong ngành bảo hiểm nhân thọ tại Việt Nam.",
+      "Năm 1995, Prudential Việt Nam chính thức triển khai kinh doanh bảo hiểm nhân thọ và đến năm 1999 đạt 100.000 hợp đồng.",
+      "Năm 2000, Prudential đạt 100.000 hợp đồng bảo hiểm chỉ sau một năm chính thức hoạt động."
     ],
-    "correct": "A",
-    "difficulty": "Medium"
+    "correct": "C",
+    "sourceGroup": "advanced",
+    "sourceNumber": 11,
+    "difficulty": "Hard",
+    "id": 46
   },
   {
-    "id": 21,
-    "question": "Sản phẩm bảo hiểm bổ trợ thường có chức năng gì?",
+    "question": "Cặp sự kiện và thời điểm nào sau đây KHÔNG chính xác?",
     "answers": [
-      "Thay thế mọi hợp đồng",
-      "Mở rộng quyền lợi bảo hiểm theo điều khoản",
-      "Xóa toàn bộ phí bảo hiểm",
-      "Đảm bảo lợi nhuận đầu tư"
-    ],
-    "correct": "B",
-    "difficulty": "Medium"
-  },
-  {
-    "id": 22,
-    "question": "Thời gian chờ trong bảo hiểm được hiểu như thế nào?",
-    "answers": [
-      "Thời gian gặp tư vấn viên",
-      "Thời gian đóng phí đầu tiên",
-      "Thời gian nhận hợp đồng",
-      "Khoảng thời gian một số quyền lợi chưa được áp dụng theo điều khoản"
+      "Năm 1995: Thành lập văn phòng đại diện Prudential tại Hà Nội.",
+      "Năm 2000: Đạt 100.000 hợp đồng bảo hiểm.",
+      "Năm 2002: Khách hàng thứ một triệu được bảo vệ bởi Prudential.",
+      "Năm 2003: Prudential chính thức được cấp phép kinh doanh bảo hiểm nhân thọ tại Việt Nam."
     ],
     "correct": "D",
-    "difficulty": "Medium"
+    "sourceGroup": "advanced",
+    "sourceNumber": 12,
+    "difficulty": "VeryHard",
+    "id": 47
   },
   {
-    "id": 23,
-    "question": "Khi muốn yêu cầu giải quyết quyền lợi bảo hiểm, khách hàng nên làm gì trước tiên?",
+    "question": "Phát biểu nào sau đây phản ánh chính xác sự phát triển của Prudential Việt Nam trong giai đoạn 2008–2009?",
     "answers": [
-      "Kiểm tra quyền lợi và chuẩn bị hồ sơ theo hướng dẫn",
-      "Hủy hợp đồng",
-      "Đóng thêm phí không có căn cứ",
-      "Chuyển hợp đồng cho người khác"
-    ],
-    "correct": "A",
-    "difficulty": "Easy"
-  },
-  {
-    "id": 24,
-    "question": "Yếu tố nào thường được xem xét khi thẩm định bảo hiểm nhân thọ?",
-    "answers": [
-      "Màu sắc yêu thích",
-      "Số lượt theo dõi mạng xã hội",
-      "Tuổi, sức khỏe và nghề nghiệp",
-      "Thương hiệu điện thoại"
-    ],
-    "correct": "C",
-    "difficulty": "Medium"
-  },
-  {
-    "id": 25,
-    "question": "Quyền lợi đáo hạn được hiểu là gì?",
-    "answers": [
-      "Khoản phí đầu tiên",
-      "Khoản quyền lợi khi hợp đồng đến hạn nếu đáp ứng điều kiện",
-      "Chi phí khám sức khỏe",
-      "Tiền thưởng cho tư vấn viên"
+      "Năm 2008, Prudential ra mắt quỹ PRUlink Tương Lai Xanh; năm 2009 bắt đầu triển khai bảo hiểm liên kết đơn vị.",
+      "Năm 2008, Prudential tiên phong ra mắt dòng bảo hiểm liên kết đơn vị; năm 2009 ghi dấu mốc phát triển mạng lưới dịch vụ phủ khắp 63 tỉnh thành.",
+      "Năm 2008, Prudential triển khai mô hình Văn phòng Tổng đại lý đầu tiên; năm 2009 ra mắt dòng bảo hiểm liên kết đơn vị.",
+      "Năm 2008, Prudential ra mắt bảo hiểm liên kết chung; năm 2009 đạt 100.000 hợp đồng bảo hiểm đầu tiên."
     ],
     "correct": "B",
-    "difficulty": "Medium"
+    "sourceGroup": "advanced",
+    "sourceNumber": 13,
+    "difficulty": "VeryHard",
+    "id": 48
   },
   {
-    "id": 26,
-    "question": "Giá trị hoàn lại của hợp đồng có phải luôn bằng tổng phí đã đóng không?",
+    "question": "Phát biểu nào sau đây là SAI về các cột mốc ghi nhận thành tựu của Prudential Việt Nam?",
     "answers": [
-      "Luôn bằng",
-      "Luôn cao hơn",
-      "Luôn bằng một nửa",
-      "Không, phụ thuộc sản phẩm và điều khoản"
-    ],
-    "correct": "D",
-    "difficulty": "Hard"
-  },
-  {
-    "id": 27,
-    "question": "Hợp đồng bảo hiểm có thể mất hiệu lực trong trường hợp nào?",
-    "answers": [
-      "Khách hàng đổi điện thoại",
-      "Khách hàng thay địa chỉ email",
-      "Không đáp ứng điều kiện duy trì hiệu lực theo hợp đồng",
-      "Khách hàng đi du lịch"
+      "Năm 2011, Prudential được trao tặng Huân chương Lao động hạng Ba.",
+      "Năm 2014, Prudential được trao tặng Huân chương Lao động hạng Nhì.",
+      "Năm 2011, Prudential nhận Huân chương Lao động hạng Nhì và đến năm 2014 nhận Huân chương Lao động hạng Ba.",
+      "Hai cột mốc năm 2011 và 2014 đều gắn với các danh hiệu Huân chương Lao động."
     ],
     "correct": "C",
-    "difficulty": "Medium"
+    "sourceGroup": "advanced",
+    "sourceNumber": 14,
+    "difficulty": "VeryHard",
+    "id": 49
   },
   {
-    "id": 28,
-    "question": "Nếu muốn thay đổi người thụ hưởng, khách hàng nên làm gì?",
+    "question": "Phát biểu nào sau đây là SAI về thành tựu MDRT của Prudential Việt Nam?",
     "answers": [
-      "Chỉ thông báo miệng cho người thân",
-      "Thực hiện thủ tục theo hợp đồng và quy định áp dụng",
-      "Viết lên mạng xã hội",
-      "Không cần thông báo doanh nghiệp"
+      "Năm 2023, Prudential Việt Nam đạt vị trí số 6 toàn cầu về số lượng MDRT.",
+      "Năm 2024, Prudential Việt Nam đứng đầu thị trường Việt Nam và thuộc Top 12 toàn cầu về số lượng MDRT.",
+      "Năm 2025, Prudential Việt Nam lần đầu tiên dẫn đầu thị trường Việt Nam về số lượng MDRT.",
+      "Năm 2025, Prudential Việt Nam ghi nhận ba năm liên tiếp dẫn đầu thị trường Việt Nam về số lượng MDRT."
+    ],
+    "correct": "C",
+    "sourceGroup": "advanced",
+    "sourceNumber": 15,
+    "difficulty": "VeryHard",
+    "id": 50
+  },
+  {
+    "question": "Cặp sự kiện nào sau đây phản ánh chính xác sự phát triển của Prudential Việt Nam từ năm 2019 đến năm 2020?",
+    "answers": [
+      "Năm 2019, Prudential đạt vị trí số 6 MDRT toàn cầu; năm 2020 ra mắt PRUlink Tương Lai Xanh.",
+      "Năm 2019, Prudential ra mắt cam kết thương hiệu “Lắng nghe. Thấu hiểu. Hành động”; năm 2020 ghi nhận điểm rNPS cao nhất thị trường.",
+      "Năm 2019, Prudential triển khai bảo hiểm liên kết đơn vị; năm 2020 đạt một triệu khách hàng được bảo vệ.",
+      "Năm 2019, Prudential nhận Huân chương Lao động hạng Nhì; năm 2020 dẫn đầu MDRT Việt Nam ba năm liên tiếp."
     ],
     "correct": "B",
-    "difficulty": "Medium"
-  },
-  {
-    "id": 29,
-    "question": "Bảo hiểm liên kết đơn vị kết hợp những yếu tố nào?",
-    "answers": [
-      "Bảo vệ bảo hiểm và đầu tư vào các quỹ liên kết",
-      "Tiền gửi ngân hàng và thẻ tín dụng",
-      "Bảo hiểm xe và bảo hiểm nhà",
-      "Vay vốn và mua bất động sản"
-    ],
-    "correct": "A",
-    "difficulty": "Hard"
-  },
-  {
-    "id": 30,
-    "question": "Giá trị đầu tư của sản phẩm liên kết đơn vị có thể thay đổi do yếu tố nào?",
-    "answers": [
-      "Màu sắc hợp đồng",
-      "Số điện thoại khách hàng",
-      "Vị trí văn phòng tư vấn",
-      "Biến động giá trị các quỹ đầu tư"
-    ],
-    "correct": "D",
-    "difficulty": "Hard"
-  },
-  {
-    "id": 31,
-    "question": "Khi tư vấn bảo hiểm, yếu tố nào cần được tìm hiểu để đánh giá nhu cầu khách hàng?",
-    "answers": [
-      "Thương hiệu quần áo",
-      "Thu nhập, nghĩa vụ tài chính và mục tiêu bảo vệ",
-      "Sở thích âm nhạc",
-      "Số lượng bạn bè"
-    ],
-    "correct": "B",
-    "difficulty": "Medium"
-  },
-  {
-    "id": 32,
-    "question": "Tại sao khách hàng cần lưu giữ hồ sơ y tế liên quan đến sự kiện bảo hiểm?",
-    "answers": [
-      "Để thay hợp đồng",
-      "Để quảng cáo sản phẩm",
-      "Để hỗ trợ việc xác minh và giải quyết quyền lợi",
-      "Để thay đổi phí tự động"
-    ],
-    "correct": "C",
-    "difficulty": "Medium"
-  },
-  {
-    "id": 33,
-    "question": "Khi xem bảng minh họa quyền lợi bảo hiểm, khách hàng cần phân biệt điều gì?",
-    "answers": [
-      "Giá trị được đảm bảo và không được đảm bảo",
-      "Số trang và màu giấy",
-      "Logo lớn và logo nhỏ",
-      "Địa chỉ và số điện thoại"
-    ],
-    "correct": "A",
-    "difficulty": "Hard"
-  },
-  {
-    "id": 34,
-    "question": "Mọi sản phẩm bảo hiểm nhân thọ có quyền lợi giống nhau không?",
-    "answers": [
-      "Có, nếu cùng doanh nghiệp",
-      "Có, nếu cùng mức phí",
-      "Không, tùy từng sản phẩm và điều khoản",
-      "Có, nếu cùng độ tuổi"
-    ],
-    "correct": "C",
-    "difficulty": "Easy"
-  },
-  {
-    "id": 35,
-    "question": "Trong hợp đồng giả định, quyền lợi được xác định là 500 triệu đồng và khoản khấu trừ là 20 triệu đồng. Số tiền chi trả còn lại là bao nhiêu?",
-    "answers": [
-      "500 triệu đồng",
-      "520 triệu đồng",
-      "450 triệu đồng",
-      "480 triệu đồng"
-    ],
-    "correct": "D",
-    "difficulty": "Hard"
-  },
-  {
-    "id": 36,
-    "question": "Nếu quyền lợi thương tật giả định bằng 60% số tiền bảo hiểm 800 triệu đồng, số tiền quyền lợi là bao nhiêu?",
-    "answers": [
-      "400 triệu đồng",
-      "480 triệu đồng",
-      "600 triệu đồng",
-      "800 triệu đồng"
-    ],
-    "correct": "B",
-    "difficulty": "Hard"
-  },
-  {
-    "id": 37,
-    "question": "Một hợp đồng có giá trị hoàn lại 75 triệu đồng và khoản nợ phải khấu trừ 5 triệu đồng. Giá trị còn lại theo giả định là bao nhiêu?",
-    "answers": [
-      "70 triệu đồng",
-      "75 triệu đồng",
-      "80 triệu đồng",
-      "65 triệu đồng"
-    ],
-    "correct": "A",
-    "difficulty": "Hard"
-  },
-  {
-    "id": 38,
-    "question": "Nếu phí quản lý hợp đồng giả định là 300.000 đồng mỗi tháng, tổng phí trong 12 tháng là bao nhiêu?",
-    "answers": [
-      "3 triệu đồng",
-      "3,3 triệu đồng",
-      "3,6 triệu đồng",
-      "4,2 triệu đồng"
-    ],
-    "correct": "C",
-    "difficulty": "Hard"
-  },
-  {
-    "id": 39,
-    "question": "Một tài khoản đầu tư có 2.000 đơn vị quỹ với giá 22.000 đồng mỗi đơn vị. Tổng giá trị là bao nhiêu?",
-    "answers": [
-      "22 triệu đồng",
-      "40 triệu đồng",
-      "48 triệu đồng",
-      "44 triệu đồng"
-    ],
-    "correct": "D",
-    "difficulty": "VeryHard"
-  },
-  {
-    "id": 40,
-    "question": "Trong ví dụ giả định, phí đóng 20 triệu đồng, phí bảo hiểm rủi ro 7 triệu đồng và chi phí khác 1 triệu đồng. Phần còn lại là bao nhiêu?",
-    "answers": [
-      "12 triệu đồng",
-      "13 triệu đồng",
-      "19 triệu đồng",
-      "8 triệu đồng"
-    ],
-    "correct": "A",
-    "difficulty": "VeryHard"
-  },
-  {
-    "id": 41,
-    "question": "Hai người thụ hưởng nhận quyền lợi 600 triệu đồng theo tỷ lệ 70% và 30%. Số tiền tương ứng là bao nhiêu?",
-    "answers": [
-      "300 và 300 triệu đồng",
-      "420 và 180 triệu đồng",
-      "400 và 200 triệu đồng",
-      "450 và 150 triệu đồng"
-    ],
-    "correct": "B",
-    "difficulty": "VeryHard"
-  },
-  {
-    "id": 42,
-    "question": "Trong ví dụ giả định, bên mua đóng phí 12 triệu đồng mỗi năm trong 5 năm. Tổng phí đã đóng là bao nhiêu?",
-    "answers": [
-      "48 triệu đồng",
-      "50 triệu đồng",
-      "60 triệu đồng",
-      "72 triệu đồng"
-    ],
-    "correct": "C",
-    "difficulty": "Hard"
-  },
-  {
-    "id": 43,
-    "question": "Khi thẩm định phát hiện rủi ro sức khỏe cao hơn dự kiến, doanh nghiệp bảo hiểm có thể làm gì tùy kết quả đánh giá?",
-    "answers": [
-      "Bắt buộc chấp nhận với điều kiện cũ",
-      "Bỏ qua thông tin sức khỏe",
-      "Đảm bảo mọi quyền lợi tự động",
-      "Xem xét chấp nhận có điều kiện hoặc không chấp nhận"
-    ],
-    "correct": "D",
-    "difficulty": "VeryHard"
-  },
-  {
-    "id": 44,
-    "question": "Trong bảo hiểm liên kết đầu tư, nếu giá trị tài khoản không đủ đáp ứng các khoản phí cần thiết thì điều gì có thể xảy ra?",
-    "answers": [
-      "Quyền lợi tự động tăng",
-      "Hợp đồng có nguy cơ mất hiệu lực theo điều khoản",
-      "Toàn bộ chi phí tự động được miễn",
-      "Lợi nhuận đầu tư luôn tăng"
-    ],
-    "correct": "B",
-    "difficulty": "VeryHard"
-  },
-  {
-    "id": 45,
-    "question": "Một giá trị đầu tư giả định ban đầu là 100 triệu đồng, sau đó giảm 10%. Giá trị còn lại trước các khoản phí là bao nhiêu?",
-    "answers": [
-      "90 triệu đồng",
-      "95 triệu đồng",
-      "100 triệu đồng",
-      "110 triệu đồng"
-    ],
-    "correct": "A",
-    "difficulty": "VeryHard"
-  },
-  {
-    "id": 46,
-    "question": "Hai sản phẩm có cùng số tiền bảo hiểm nhưng khác điều khoản loại trừ. Điều này có ý nghĩa gì?",
-    "answers": [
-      "Quyền lợi luôn hoàn toàn giống nhau",
-      "Mức phí bắt buộc phải bằng nhau",
-      "Sản phẩm có nhiều loại trừ luôn tốt hơn",
-      "Phạm vi được chi trả có thể khác nhau"
-    ],
-    "correct": "D",
-    "difficulty": "Hard"
-  },
-  {
-    "id": 47,
-    "question": "Phí đóng hằng năm giả định là 12 triệu đồng, trong khi đóng theo quý là 3,1 triệu đồng mỗi quý. Tổng phí đóng theo quý cao hơn bao nhiêu trong một năm?",
-    "answers": [
-      "200.000 đồng",
-      "400.000 đồng",
-      "600.000 đồng",
-      "1 triệu đồng"
-    ],
-    "correct": "B",
-    "difficulty": "VeryHard"
-  },
-  {
-    "id": 48,
-    "question": "Khách hàng có chi phí điều trị thực tế nhưng sự kiện không thuộc phạm vi bảo hiểm. Nhận định nào phù hợp nhất?",
-    "answers": [
-      "Chắc chắn được chi trả toàn bộ",
-      "Được chi trả nếu phí bảo hiểm cao",
-      "Việc chi trả phải căn cứ vào phạm vi và điều khoản hợp đồng",
-      "Doanh nghiệp luôn chi trả một nửa"
-    ],
-    "correct": "C",
-    "difficulty": "VeryHard"
-  },
-  {
-    "id": 49,
-    "question": "Trong hợp đồng giả định, quyền lợi bảo hiểm được tính bằng 1 tỷ đồng cộng với giá trị tài khoản 100 triệu đồng. Tổng quyền lợi là bao nhiêu?",
-    "answers": [
-      "1,1 tỷ đồng",
-      "900 triệu đồng",
-      "1 tỷ đồng",
-      "1,2 tỷ đồng"
-    ],
-    "correct": "A",
-    "difficulty": "VeryHard"
-  },
-  {
-    "id": 50,
-    "question": "Một quyền lợi giả định có thời gian chờ 90 ngày. Sự kiện xảy ra vào ngày thứ 60 kể từ ngày bắt đầu tính thời gian chờ. Nhận định nào đúng?",
-    "answers": [
-      "Quyền lợi đương nhiên được chi trả",
-      "Thời gian chờ đã kết thúc",
-      "Sự kiện vẫn nằm trong thời gian chờ",
-      "Thời gian chờ không ảnh hưởng đến quyền lợi"
-    ],
-    "correct": "C",
-    "difficulty": "VeryHard"
+    "sourceGroup": "advanced",
+    "sourceNumber": 16,
+    "difficulty": "VeryHard",
+    "id": 51
   }
 ]
