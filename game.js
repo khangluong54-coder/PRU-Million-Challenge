@@ -9,7 +9,7 @@
   let buttons=[];
   function show(id){
     for(const screen of screens){const current=screen.id===id;screen.hidden=!current;screen.classList.toggle('active',current);}
-    currentScreen=id;document.body.dataset.screen=id;document.body.classList.remove('decision-state');const heading=$(id).querySelector('h1');if(heading){heading.focus({preventScroll:true});}
+    currentScreen=id;document.body.dataset.screen=id;window.PruMusic?.setScreen(id);document.body.classList.remove('decision-state');const heading=$(id).querySelector('h1');if(heading){heading.focus({preventScroll:true});}
     window.scrollTo({top:0,behavior:'auto'});
   }
   function setLoadState(ok,msg=''){
@@ -18,7 +18,13 @@
   async function loadBank(){try{
     if(Array.isArray(window.__PRU_QUESTIONS__))bank=window.__PRU_QUESTIONS__;
     else {const response=await fetch('./questions.json',{cache:'no-store'});if(!response.ok)throw Error('Không thể tải dữ liệu câu hỏi.');bank=await response.json();}
-    E.validateBank(bank);E.makeProgressiveRound(bank);setLoadState(true,'');
+    E.validateBank(bank);
+    $('home-subtitle').textContent=bank.length+' câu hỏi · Độ khó tăng dần';
+    $('rule-question-count').textContent=bank.length+' câu hỏi, tự động tăng độ khó từ siêu dễ đến siêu khó.';
+    $('rule-final').textContent='Chơi tiếp mà trả lời sai hoặc hết giờ: mất toàn bộ điểm. Hoàn thành câu cuối sẽ tự động bảo toàn điểm.';
+    $('question-counter').textContent='Câu 1/'+bank.length;
+    $('progress-track').setAttribute('aria-valuemax',String(bank.length));
+    setLoadState(true,'');
   }catch(err){setLoadState(false,'Không thể tải đủ câu hỏi: '+err.message);console.error(err);}}
   function configureQR(){
     if(!/^https?:$/.test(location.protocol))return;
@@ -77,7 +83,7 @@
     $('risk-current-score').textContent=number.format(round.score);
     $('risk-stop-score').textContent=number.format(round.score)+' điểm';
     $('risk-stop-reward').textContent=rewardLabel(round.score);
-    const next=E.SCORE_LADDER[round.index+1];
+    const next=round.scoreLadder[round.index+1];
     $('risk-next-score').textContent=number.format(next)+' điểm';
     $('risk-next-reward').textContent=rewardLabel(next);
     renderBadge('risk-stop-badge',round.score,'risk-stop-symbol');

@@ -6,10 +6,9 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
   const LEVELS = Object.freeze(['VeryEasy', 'Easy', 'Medium', 'Hard', 'VeryHard']);
-  const LEGACY_LEVELS = Object.freeze(['Easy','Medium','Hard']);
   const LETTERS = Object.freeze(['A', 'B', 'C', 'D']);
-  // Total points reached at each successful question, not points added each time.
-  const SCORE_LADDER = Object.freeze([100,300,500,700,1000,1500,2000,2500,3000,4000,6000,8000,10000,12000,15000]);
+  // End-of-stage cumulative points; all existing reward thresholds are preserved.
+  const STAGE_TARGETS = Object.freeze([500,1500,3000,8000,15000]);
   const REWARDS = Object.freeze([
     Object.freeze({min:500, tier:'Bronze', gift:'Sticker Prudential'}),
     Object.freeze({min:1500, tier:'Silver', gift:'Bút và sổ tay'}),
@@ -17,12 +16,12 @@
     Object.freeze({min:8000, tier:'Platinum', gift:'Bình giữ nhiệt'}),
     Object.freeze({min:15000, tier:'Diamond', gift:'Bộ quà tặng cao cấp'})
   ]);
-  const CONFIG = Object.freeze({ questionsPerGame: 15, secondsPerQuestion: 30 });
+  const CONFIG = Object.freeze({ secondsPerQuestion: 30 });
   function rewardFor(score) {
     return [...REWARDS].reverse().find(reward=>score>=reward.min)||null;
   }
   function validateBank(bank) {
-    if (!Array.isArray(bank)) throw Error('Dữ liệu câu hỏi không hợp lệ.');
+    if (!Array.isArray(bank) || !bank.length) throw Error('Dữ liệu câu hỏi không hợp lệ.');
     const ids = new Set();
     for (const q of bank) {
       if (!q || !Number.isInteger(q.id) || q.id < 1 || ids.has(q.id) || typeof q.question !== 'string' || !q.question.trim() || !Array.isArray(q.answers) || q.answers.length !== 4 || q.answers.some(a => typeof a !== 'string' || !a.trim()) || !LETTERS.includes(q.correct) || !LEVELS.includes(q.difficulty)) throw Error('Câu hỏi không hợp lệ hoặc trùng ID: ' + (q && q.id));
@@ -40,18 +39,27 @@
   }
   function makeProgressiveRound(bank, random = Math.random) {
     validateBank(bank);
-    /* Old 3-level banks remain usable; 5-level banks use three questions per stage. */
-    const stages = bank.some(q=>q.difficulty==='VeryEasy'||q.difficulty==='VeryHard') ? LEVELS : LEGACY_LEVELS;
-    const perStage = CONFIG.questionsPerGame / stages.length;
-    return stages.flatMap(level => {
-      const eligible=bank.filter(q=>q.difficulty===level);
-      if(eligible.length<perStage)throw Error('Chưa đủ câu hỏi tại mức '+level+' (cần ít nhất '+perStage+').');
-      return shuffle(eligible,random).slice(0,perStage);
+    // Include every question exactly once; within a stage only, shuffle between plays.
+    return LEVELS.flatMap(level=>shuffle(bank.filter(q=>q.difficulty===level),random));
+  }
+  function makeScoreLadder(questions) {
+    const active=LEVELS.filter(level=>questions.some(q=>q.difficulty===level));
+    let previous=0;
+    const ladder=[];
+    active.forEach((level,i)=>{
+      const count=questions.filter(q=>q.difficulty===level).length;
+      const target=i===active.length-1?15000:STAGE_TARGETS[LEVELS.indexOf(level)];
+      const gap=target-previous;
+      // Use tidy 50-point increments for the current bank; fall back to integers for larger banks.
+      const unit=gap/count>=50?50:1;
+      for(let j=1;j<=count;j++)ladder.push(j===count?target:previous+Math.round(gap*j/count/unit)*unit);
+      previous=target;
     });
+    return ladder;
   }
   function startRound(questions, now = Date.now()) {
     if (!questions.length) throw Error('Không thể bắt đầu lượt chơi trống.');
-    return {questions, index:0, score:0, lostScore:0, correctCount:0, currentChoice:null, phase:'question', outcome:null, deadline:now + CONFIG.secondsPerQuestion*1000};
+    return {questions, scoreLadder:makeScoreLadder(questions), index:0, score:0, lostScore:0, correctCount:0, currentChoice:null, phase:'question', outcome:null, deadline:now + CONFIG.secondsPerQuestion*1000};
   }
   function remainingSeconds(round, now = Date.now()) {
     return Math.max(0, Math.ceil((round.deadline-now)/1000));
@@ -71,7 +79,7 @@
     round.phase='feedback';
     if (round.currentChoice===q.correct) {
       const previous=round.score;
-      round.score=SCORE_LADDER[round.index]; round.correctCount++; round.outcome='correct';
+      round.score=round.scoreLadder[round.index]; round.correctCount++; round.outcome='correct';
       if(round.index+1<round.questions.length) round.phase='decision';
       return {outcome:'correct', correct:q.correct, gained:round.score-previous};
     }
@@ -102,5 +110,5 @@
     round.lostScore=round.score; round.score=0;
     round.phase='finished'; round.outcome='quit'; return true;
   }
-  return {LEVELS,LETTERS,CONFIG,SCORE_LADDER,REWARDS,rewardFor,validateBank,shuffle,makeProgressiveRound,startRound,remainingSeconds,choose,evaluate,advance,cashOut,quit};
+  return {LEVELS,LETTERS,CONFIG,STAGE_TARGETS,REWARDS,rewardFor,validateBank,shuffle,makeProgressiveRound,makeScoreLadder,startRound,remainingSeconds,choose,evaluate,advance,cashOut,quit};
 });

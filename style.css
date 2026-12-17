@@ -1,4 +1,4 @@
-/* Visual system V1.3 — user-supplied campaign photography, ribbon and medals. */
+/* Visual system V1.4.1 — user-supplied campaign photography, ribbon and medals. */
 @font-face{font-family:'FS Albert Pro';src:url('assets/fonts/FS_Albert_Pro.otf') format('opentype');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:'FS Albert Pro';src:url('assets/fonts/FS_Albert_Pro-Bold.otf') format('opentype');font-style:normal;font-weight:700;font-display:swap}
 @font-face{font-family:'FS Albert Pro';src:url('assets/fonts/FS_Albert_Pro-ExtraBold.otf') format('opentype');font-style:normal;font-weight:800;font-display:swap}
@@ -11,7 +11,7 @@
 [hidden]{display:none!important}
 html{min-height:100%}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font-family:'FS Albert Pro',Arial,sans-serif;line-height:1.4;background:var(--navy-deep);isolation:isolate}
-.scene{position:fixed;inset:0;z-index:-2;background:var(--navy) url('assets/images/kv-desktop.png') center center/cover no-repeat;pointer-events:none}
+.scene{position:fixed;inset:0;z-index:-2;background:var(--navy) url('assets/images/kv-desktop-v141.png') center center/cover no-repeat;pointer-events:none}
 .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08182d80 0%,#08182d26 22%,#08182d25 67%,#08182db3 100%);transition:background .3s ease}
 body[data-screen=home] .scene::after{background:linear-gradient(180deg,#09192a88 0%,transparent 18%,transparent 65%,#08152889 100%),radial-gradient(ellipse at 49% 35%,#071a399c 0%,#0a1d3e4a 28%,transparent 54%)}
 body[data-screen=game] .scene::after,body[data-screen=rules] .scene::after{background:linear-gradient(135deg,#07162b70,#0a193852)}
@@ -24,9 +24,6 @@ h1,h2,h3,p{margin:0}h1:focus,h2:focus{outline:none}
 .app-header{color:#fff;position:relative}
 .header-inner{max-width:1400px;margin:auto;min-height:76px;padding:0 44px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff38}
 .wordmark{border:0;background:none;padding:0;color:#fff;font-size:28px;font-weight:800;letter-spacing:-.7px;text-shadow:0 2px 10px #0006;line-height:1}
-#home-brand {
-    visibility: hidden;
-}
 .header-caption{font-size:15px;font-weight:700;text-shadow:0 1px 7px #0009}
 .app-main{flex:1;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:center;padding:26px 32px 34px}
 .screen{width:100%;max-width:1050px;position:relative;padding:28px 36px;background:#fffdf8f5;border:1px solid #fff9;border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -236,3 +233,24 @@ dialog::backdrop{background:#09163099}dialog h2{font-size:24px;margin:0 0 8px}di
   .qr-wrap{flex-basis:70px}.qr-wrap canvas{width:68px;height:68px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* V1.4.1: keep previously hidden brand wordmark and avoid double ribbon on desktop. */
+#home-brand{visibility:hidden}
+.header-right{display:flex;align-items:center;gap:12px;min-width:0}
+.music-toggle{border:1px solid #ffffff70;background:#0b192e8c;color:white;border-radius:999px;padding:7px 12px;min-height:40px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;white-space:nowrap}
+.music-toggle:hover{background:#0b192ee6}
+.music-toggle[aria-pressed=true]{background:#ed1b2e;border-color:#ed1b2e}
+body:not([data-screen=home]):not([data-screen=rules]) .music-toggle{display:none}
+.hero-ribbon{display:none}
+.home-hero .lead{margin-top:22px}
+@media(max-width:880px) and (orientation:portrait){
+  .hero-ribbon{display:block}
+  .home-hero .lead{margin-top:0}
+}
+@media(max-width:540px){
+  .header-inner{padding:0 13px}
+  .header-right{gap:8px}
+  .music-toggle{padding:6px 8px;font-size:12px;min-height:36px}
+  #music-label{display:none}
+}

@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, json, re, mimetypes, sys
 root = Path(__file__).resolve().parent.parent
-target = Path(sys.argv[1]) if len(sys.argv)>1 else root.parent/'PRU_Visual_Preview_v1.3.html'
+target = Path(sys.argv[1]) if len(sys.argv)>1 else root.parent/'PRU_Visual_Preview_v1.4.1.html'
 def uri(relative):
     p=root/relative
     mime=mimetypes.guess_type(p.name)[0] or 'application/octet-stream'
@@ -15,8 +15,10 @@ html=re.sub(r'src="(assets/(?:images|badges)/[^"]+)"',lambda m:'src="'+uri(m.gro
 bank=json.loads((root/'questions.json').read_text())
 badges={tier:uri('assets/badges/badge-'+tier.lower()+'.png') for tier in ['Bronze','Silver','Gold','Platinum','Diamond']}
 data='<script>window.__PRU_QUESTIONS__='+json.dumps(bank,ensure_ascii=False).replace('</','<\\/')+';window.__PRU_BADGES__='+json.dumps(badges)+';</script>\n'
-html=html.replace('<script src="engine.js?v=1.3" defer></script>',data+'<script>\n'+(root/'engine.js').read_text()+'\n</script>')
+html=html.replace('<script src="engine.js?v=1.4.1" defer></script>',data+'<script>\n'+(root/'engine.js').read_text()+'\n</script>')
 html=html.replace('<script src="assets/qr.js" defer></script>','<script>\n'+(root/'assets/qr.js').read_text()+'\n</script>')
-html=html.replace('<script src="game.js?v=1.3" defer></script>','<script>\n'+(root/'game.js').read_text()+'\n</script>')
+html=html.replace('<script src="game.js?v=1.4.1" defer></script>','<script>\n'+(root/'game.js').read_text()+'\n</script>')
+html=html.replace('<script src="music.js?v=1.4.1" defer></script>','<script>\n'+(root/'music.js').read_text()+'\n</script>')
+html=re.sub(r'data-track="(assets/audio/[^"]+)"',lambda m:'data-track="'+uri(m.group(1))+'"',html)
 target.write_text(html)
 print(target,target.stat().st_size)
