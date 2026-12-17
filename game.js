@@ -9,7 +9,7 @@
   let buttons=[];
   function show(id){
     for(const screen of screens){const current=screen.id===id;screen.hidden=!current;screen.classList.toggle('active',current);}
-    currentScreen=id;const heading=$(id).querySelector('h1');if(heading){heading.focus({preventScroll:true});}
+    currentScreen=id;document.body.dataset.screen=id;document.body.classList.remove('decision-state');const heading=$(id).querySelector('h1');if(heading){heading.focus({preventScroll:true});}
     window.scrollTo({top:0,behavior:'auto'});
   }
   function setLoadState(ok,msg=''){
@@ -35,6 +35,7 @@
     catch(err){show('home');setLoadState(false,err.message);}
   }
   function renderQuestion(){
+    document.body.classList.remove('decision-state');
     $('risk-panel').hidden=true;$('question-area').hidden=false;$('timer').hidden=false;
     const q=round.questions[round.index];
     $('game-level').textContent=levels[q.difficulty];$('question-title').textContent=q.question;$('question-title').focus({preventScroll:true});
@@ -42,6 +43,7 @@
     $('progress-fill').style.width=`${(round.index+1)/round.questions.length*100}%`;
     $('progress-track').setAttribute('aria-valuemax',String(round.questions.length));$('progress-track').setAttribute('aria-valuenow',String(round.index+1));
     $('score').textContent=number.format(round.score);
+    renderBadge('game-badge',round.score);
     $('answer-grid').replaceChildren();buttons=q.answers.map((answer,i)=>{
       const b=document.createElement('button');b.type='button';b.className='answer-button';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.dataset.letter=E.LETTERS[i];
       const letter=document.createElement('span');letter.className='letter';letter.textContent=E.LETTERS[i]+'.';
@@ -54,6 +56,16 @@
   function updateTimer(n){$('timer-number').textContent=String(n);$('timer').style.setProperty('--timer-value',`${n/E.CONFIG.secondsPerQuestion*100}%`);$('timer').classList.toggle('urgent',n<=5);}
   function tick(){if(!round||round.phase!=='question')return;const n=E.remainingSeconds(round);updateTimer(n);if(n===0)commit();}
   function pick(letter){if(!round||!E.choose(round,letter)){tick();return;}buttons.forEach(b=>{const chosen=b.dataset.letter===letter;b.classList.toggle('selected',chosen);b.setAttribute('aria-checked',String(chosen));});$('commit').disabled=false;}
+  // Decorative badge assets mirror the existing reward engine; no score or rule changes.
+  function renderBadge(id,score,fallbackId){
+    const reward=E.rewardFor(score), img=$(id);
+    img.hidden=!reward;
+    if(reward){
+      img.src=window.__PRU_BADGES__?.[reward.tier] || 'assets/badges/badge-'+reward.tier.toLowerCase()+'.png';
+      img.alt='Huy hiệu '+reward.tier;
+    }else{img.removeAttribute('src');img.alt='';}
+    if(fallbackId)$(fallbackId).hidden=Boolean(reward);
+  }
   function rewardLabel(score){
     const reward=E.rewardFor(score);
     return reward ? reward.tier+' · '+reward.gift : 'Chưa đạt mốc quà (500 điểm)';
@@ -68,6 +80,9 @@
     const next=E.SCORE_LADDER[round.index+1];
     $('risk-next-score').textContent=number.format(next)+' điểm';
     $('risk-next-reward').textContent=rewardLabel(next);
+    renderBadge('risk-stop-badge',round.score,'risk-stop-symbol');
+    renderBadge('risk-next-badge',next,'risk-next-symbol');
+    document.body.classList.add('decision-state');
     $('risk-panel').hidden=false;
     $('risk-title').focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'auto'});
@@ -90,6 +105,7 @@
     if(outcome.outcome==='timeout'){updateTimer(0);if($('exit-dialog').open)$('exit-dialog').close();}
     buttons.forEach(b=>{b.disabled=true;b.classList.toggle('correct',b.dataset.letter===outcome.correct);b.classList.toggle('wrong',outcome.outcome==='wrong'&&b.dataset.letter===round.currentChoice);b.classList.toggle('dimmed',b.dataset.letter!==outcome.correct&&b.dataset.letter!==round.currentChoice);});
     $('score').textContent=number.format(round.score);
+    renderBadge('game-badge',round.score);
     const feedback=$('feedback');feedback.hidden=false;const correctAnswer=round.questions[round.index].answers[E.LETTERS.indexOf(outcome.correct)];
     if(outcome.outcome==='correct'){feedback.textContent='Chính xác! +'+number.format(outcome.gained)+' điểm';feedback.classList.add('success');}
     else if(outcome.outcome==='wrong'){feedback.textContent=`Chưa chính xác. Đáp án đúng: ${outcome.correct}. ${correctAnswer}. Bạn mất toàn bộ điểm.`;feedback.classList.add('failure');}
@@ -110,6 +126,7 @@
     $('result-score').textContent=number.format(round.score);
     $('result-count').textContent=`${round.correctCount}/${round.questions.length} câu trả lời đúng`;
     const reward=won?E.rewardFor(round.score):null;
+    renderBadge('result-badge',won?round.score:0,'result-icon');
     $('result-reward').hidden=!won;
     $('result-reward-tier').textContent=reward?'Hạng phần thưởng: '+reward.tier:'Chưa đạt mốc quà';
     $('result-reward-gift').textContent=reward?reward.gift:'Tối thiểu 500 điểm để đạt Bronze';

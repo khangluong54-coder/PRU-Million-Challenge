@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ED1B2E">
-  <meta name="description" content="PRU ASCEND — Every answer takes you higher. Thử thách kiến thức Insurance Acumen L1.">
-  <title>PRU ASCEND | Insurance Acumen L1</title>
-  <link rel="stylesheet" href="style.css?v=1.2">
+  <meta name="description" content="Cho mỗi cuộc sống, cho mỗi tương lai — Thử thách kiến thức Insurance Acumen L1.">
+  <title>Cho mỗi cuộc sống, cho mỗi tương lai | Insurance Acumen L1</title>
+  <link rel="stylesheet" href="style.css?v=1.3">
 </head>
-<body>
+<body data-screen="home">
+  <div class="scene" aria-hidden="true"></div>
   <header class="app-header">
     <div class="header-inner">
-      <button class="wordmark" id="home-brand" type="button" aria-label="PRU ASCEND, về trang chủ">PRU ASCEND</button>
+      <button class="wordmark" id="home-brand" type="button" aria-label="Prudential, về trang chủ">Prudential</button>
       <span class="header-caption" id="header-caption">Insurance Acumen L1</span>
     </div>
   </header>
@@ -19,9 +20,9 @@
     <section class="screen screen-home active" id="home" aria-labelledby="home-title">
       <div class="home-content">
         <div class="home-hero">
-          <div class="question-mark" aria-hidden="true">?</div>
-          <h1 id="home-title" tabindex="-1" style="color:var(--red)">PRU ASCEND</h1>
-          <p class="lead" id="home-subtitle"><strong lang="en" style="color:var(--ink)">Every answer takes you higher.</strong><br>15 câu hỏi · Độ khó tăng dần</p>
+          <h1 id="home-title" tabindex="-1">Cho mỗi cuộc sống,<br>cho mỗi tương lai</h1>
+          <div class="hero-ribbon" aria-hidden="true"><img src="assets/images/red-ribbon.png" alt=""></div>
+          <p class="lead" id="home-subtitle">15 câu hỏi · Độ khó tăng dần</p>
           <div class="home-actions">
             <button id="home-start" class="btn primary wide" type="button" disabled>Bắt đầu</button>
             <button id="home-rules" class="text-button" type="button">Luật chơi</button>
@@ -31,10 +32,12 @@
         <aside class="qr-panel" aria-labelledby="qr-title">
           <div class="qr-wrap" id="qr-wrap" hidden><canvas id="qr-canvas" aria-label="Mã QR dẫn đến website" width="180" height="180"></canvas></div>
           <div class="qr-placeholder" id="qr-placeholder" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-          <h2 id="qr-title">Chơi trên điện thoại</h2>
-          <p id="qr-description">Mã QR khả dụng khi website được triển khai.</p>
-          <button id="copy-url" class="text-button" type="button" hidden>Sao chép đường dẫn</button>
-          <p class="copy-message" id="copy-message" role="status"></p>
+          <div class="qr-copy">
+            <h2 id="qr-title">Chơi trên điện thoại</h2>
+            <p id="qr-description">Mã QR khả dụng khi website được triển khai.</p>
+            <button id="copy-url" class="text-button" type="button" hidden>Sao chép đường dẫn</button>
+            <p class="copy-message" id="copy-message" role="status"></p>
+          </div>
         </aside>
       </div>
     </section>
@@ -51,6 +54,10 @@
           <li><span class="rule-index">5</span><span>Sau mỗi câu đúng, chọn chơi tiếp hoặc dừng để bảo toàn điểm và nhận hạng quà tương ứng.</span></li>
           <li><span class="rule-index">6</span><span>Chơi tiếp mà trả lời sai hoặc hết giờ: mất toàn bộ điểm. Hoàn thành câu 15 sẽ tự động bảo toàn điểm.</span></li>
         </ol>
+        <div class="milestones">
+          <h2>Mốc huy hiệu</h2>
+          <ul class="badge-ladder" aria-label="Năm mốc phần thưởng"><li><img src="assets/badges/badge-bronze.png" alt="" width="72" height="72"><strong>Bronze</strong><span>500 điểm</span></li><li><img src="assets/badges/badge-silver.png" alt="" width="72" height="72"><strong>Silver</strong><span>1.500 điểm</span></li><li><img src="assets/badges/badge-gold.png" alt="" width="72" height="72"><strong>Gold</strong><span>3.000 điểm</span></li><li><img src="assets/badges/badge-platinum.png" alt="" width="72" height="72"><strong>Platinum</strong><span>8.000 điểm</span></li><li><img src="assets/badges/badge-diamond.png" alt="" width="72" height="72"><strong>Diamond</strong><span>15.000 điểm</span></li></ul>
+        </div>
         <p class="reward-notice">Hạng quà là minh họa trong bản thử nghiệm, chưa phải quà tặng thực tế.</p>
         <button id="rules-start" class="btn primary wide" type="button" disabled>Bắt đầu chơi</button>
       </div>
@@ -65,7 +72,7 @@
       <div class="game-status">
         <div class="question-counter" id="question-counter">Câu 1/15</div>
         <div class="timer" id="timer" aria-label="Thời gian còn lại"><span id="timer-number">30</span><small>s</small></div>
-        <div class="score-display"><strong id="score">0</strong><span> điểm</span></div>
+        <div class="score-display"><img id="game-badge" class="game-badge" alt="" hidden><div><strong id="score">0</strong><span> điểm</span></div></div>
       </div>
       <div id="question-area">
       <h1 id="question-title" class="question-title" tabindex="-1"></h1>
@@ -81,7 +88,7 @@
         <p class="risk-current-score" id="risk-current-score"></p>
         <div class="risk-options">
           <div class="risk-card risk-card-continue">
-            <span class="risk-card-symbol" aria-hidden="true">↑</span>
+            <div class="risk-medal"><img id="risk-next-badge" alt="" hidden><span id="risk-next-symbol" class="risk-card-symbol" aria-hidden="true">↑</span></div>
             <h3>Chơi tiếp</h3>
             <p class="risk-label">Nếu trả lời đúng câu tiếp theo</p>
             <strong class="risk-target" id="risk-next-score"></strong>
@@ -90,7 +97,7 @@
             <button id="risk-continue" class="btn primary" type="button">Chấp nhận thử thách</button>
           </div>
           <div class="risk-card risk-card-stop">
-            <span class="risk-card-symbol" aria-hidden="true">✓</span>
+            <div class="risk-medal"><img id="risk-stop-badge" alt="" hidden><span id="risk-stop-symbol" class="risk-card-symbol" aria-hidden="true">✓</span></div>
             <h3>Dừng lại</h3>
             <p class="risk-label">Bảo toàn điểm hiện tại</p>
             <strong class="risk-target" id="risk-stop-score"></strong>
@@ -105,7 +112,7 @@
 
     <section class="screen screen-result" id="result" hidden aria-labelledby="result-title">
       <div class="center-content result-content">
-        <div class="result-icon" id="result-icon" aria-hidden="true">★</div>
+        <div class="result-medal"><img id="result-badge" alt="" hidden><div class="result-icon" id="result-icon" aria-hidden="true">★</div></div>
         <h1 id="result-title" tabindex="-1">Hoàn thành!</h1>
         <p class="result-description" id="result-description"></p>
         <p class="result-score"><strong id="result-score">0</strong><span> điểm</span></p>
@@ -120,13 +127,13 @@
       </div>
     </section>
   </main>
-  <footer class="app-footer">PRU ASCEND <span aria-hidden="true">·</span> V1.2 · Phiên bản thử nghiệm</footer>
+  <footer class="app-footer">Phiên bản thử nghiệm <span aria-hidden="true">·</span> V1.3</footer>
   <dialog id="exit-dialog" aria-labelledby="exit-title">
     <h2 id="exit-title">Kết thúc lượt chơi?</h2><p id="exit-description">Thoát khi đang trả lời sẽ mất toàn bộ điểm.</p>
     <div class="dialog-actions"><button class="btn secondary" id="exit-cancel" type="button">Tiếp tục</button><button class="btn primary" id="exit-confirm" type="button">Thoát game</button></div>
   </dialog>
-  <script src="engine.js?v=1.2" defer></script>
+  <script src="engine.js?v=1.3" defer></script>
   <script src="assets/qr.js" defer></script>
-  <script src="game.js?v=1.2" defer></script>
+  <script src="game.js?v=1.3" defer></script>
 </body>
 </html>

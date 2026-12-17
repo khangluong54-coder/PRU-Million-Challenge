@@ -3,9 +3,21 @@ const E=require('../engine.js');
 const Q=require('../assets/qr.js');
 const bank=require('../questions.json');
 const ladder=[100,300,500,700,1000,1500,2000,2500,3000,4000,6000,8000,10000,12000,15000];
-assert.equal(bank.length,50);
+assert.equal(bank.length,51);
 assert(E.validateBank(bank));
-assert.deepEqual(E.LEVELS.map(l=>bank.filter(q=>q.difficulty===l).length),[10,10,10,10,10]);
+assert.deepEqual(E.LEVELS.map(l=>bank.filter(q=>q.difficulty===l).length),[5,15,15,8,8]);
+// Source order and answer letters reproduce the bold choices in the three Word documents.
+const expectedKeys={
+  warmup:'B C D A C',
+  official:'D B C B A B B C A B B B A B A B C B A C C B B C B B B B B A',
+  advanced:'B C B B B D C C D C C D B C C B'
+};
+for (const [group,key] of Object.entries(expectedKeys)){
+  const rows=bank.filter(q=>q.sourceGroup===group);
+  assert.equal(rows.map(q=>q.correct).join(' '),key);
+  assert.deepEqual(rows.map(q=>q.sourceNumber),rows.map((q,i)=>i+1));
+}
+assert.equal(new Set(bank.map(q=>q.question)).size,51);
 assert.deepEqual(E.SCORE_LADDER,ladder);
 assert.equal(E.rewardFor(0),null);
 assert.equal(E.rewardFor(499),null);
@@ -73,5 +85,14 @@ const legacy=bank.map(q=>({...q,difficulty:q.difficulty==='VeryEasy'?'Easy':q.di
 assert.deepEqual(E.makeProgressiveRound(legacy).map(q=>q.difficulty),['Easy','Medium','Hard'].flatMap(l=>Array(5).fill(l)));
 assert.throws(()=>E.validateBank([bank[0],bank[0]]));
 assert.throws(()=>E.makeProgressiveRound(bank.filter(q=>q.difficulty!=='VeryHard')));
+let seed=20261217;
+const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+const seen=new Set();
+for(let i=0;i<250;i++){
+  const qs=E.makeProgressiveRound(bank,random);
+  assert.equal(new Set(qs.map(q=>q.id)).size,15);
+  qs.forEach(q=>seen.add(q.id));
+}
+assert.equal(seen.size,51);
 const matrix=Q.makeMatrix('https://example.github.io/pru-quiz/');assert.equal(matrix.length,37);assert(matrix.every(r=>r.length===37&&r.every(v=>typeof v==='boolean')));assert.throws(()=>Q.makeMatrix('x'.repeat(107)));
 console.log('PASS: score ladder, all reward thresholds, 14 cashout positions, wrong/timeout/quit at every question, no duplicate advance, full completion, independent decision time, five progressive stages, bank and QR.');
