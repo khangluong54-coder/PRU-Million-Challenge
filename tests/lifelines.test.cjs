@@ -48,7 +48,7 @@ for(let i=0;i<n;i++){
   if(!doubled&&E.basePoints(r)===largest){E.useHelp(r,'double',r.deadline-2);doubled=true;}
   answerAndNext(r,r.deadline-1);
 }
-assert.equal(r.score,15000+largest);assert.equal(r.score,15900);assert.equal(E.rewardFor(r.score).tier,'Diamond');
+assert.equal(r.score,15000+largest);assert.equal(r.score,16400);assert.equal(E.rewardFor(r.score).tier,'Diamond');
 assert.equal(r.correctCount,n);assert.equal(r.outcome,'completed');
 
 // Skipped final question locks in the true earned score, not nominal cumulative total.

@@ -4,13 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ED1B2E">
-  <meta name="description" content="Cho mỗi cuộc sống, cho mỗi tương lai — Thử thách kiến thức Insurance Acumen L1.">
-  <title>Cho mỗi cuộc sống, cho mỗi tương lai | Insurance Acumen L1</title>
-  <link rel="stylesheet" href="style.css?v=1.5">
+  <meta name="description" content="Ai là PRU Biết Tuốt — Thử thách kiến thức Insurance Acumen L1.">
+  <title>Ai là PRU Biết Tuốt | Insurance Acumen L1</title>
+  <link rel="stylesheet" href="style.css?v=1.6">
 </head>
 <body data-screen="home">
   <div class="scene" aria-hidden="true"></div>
   <audio id="welcome-music" data-track="assets/audio/welcome.mp3" preload="auto" autoplay loop hidden></audio>
+  <audio id="correct-music" data-track="assets/audio/correct.mp3" preload="auto" hidden></audio>
+  <audio id="victory-music" data-track="assets/audio/victory.mp3" preload="none" hidden></audio>
+  <audio id="lose-music" data-track="assets/audio/lose.mp3" preload="none" hidden></audio>
   <header class="app-header">
     <div class="header-inner">
       <button class="wordmark" id="home-brand" type="button" aria-label="Prudential, về trang chủ">Prudential</button>
@@ -21,9 +24,9 @@
     <section class="screen screen-home active" id="home" aria-labelledby="home-title">
       <div class="home-content">
         <div class="home-hero">
-          <h1 id="home-title" tabindex="-1">Cho mỗi cuộc sống,<br>cho mỗi tương lai</h1>
+          <h1 id="home-title" tabindex="-1">Ai là PRU<br>Biết Tuốt</h1>
           <div class="hero-ribbon" aria-hidden="true"><img src="assets/images/red-ribbon.png" alt=""></div>
-          <p class="lead" id="home-subtitle">51 câu hỏi · Độ khó tăng dần</p>
+          <p class="lead" id="home-subtitle">30 câu hỏi · Độ khó tăng dần</p>
           <div class="home-actions">
             <button id="home-start" class="btn primary wide" type="button" disabled>Bắt đầu</button>
             <button id="home-rules" class="text-button" type="button">Luật chơi</button>
@@ -49,7 +52,7 @@
         <h1 id="rules-title" tabindex="-1">Luật chơi</h1>
         <ol class="rules-list">
           <li><span class="rule-index">1</span><span>Chọn 1 trong 4 đáp án và chốt câu trả lời.</span></li>
-          <li><span class="rule-index">2</span><span id="rule-question-count">51 câu hỏi, tự động tăng độ khó từ siêu dễ đến siêu khó.</span></li>
+          <li><span class="rule-index">2</span><span id="rule-question-count">30 câu hỏi, gồm 5 câu dễ, 20 câu trung bình và 5 câu khó.</span></li>
           <li><span class="rule-index">3</span><span>30 giây cho mỗi câu hỏi (có quyền thêm 10 giây).</span></li>
           <li><span class="rule-index">4</span><span id="rule-score">Trả lời đúng: điểm tăng dần, tối đa 15.000 điểm cơ bản; có thể nhận thêm điểm khi dùng nhân đôi.</span></li>
           <li><span class="rule-index">5</span><span>Sau mỗi câu đúng, chọn chơi tiếp hoặc dừng để bảo toàn điểm và nhận hạng quà tương ứng.</span></li>
@@ -70,9 +73,9 @@
         <span class="level-label" id="game-level"></span>
         <button class="text-button exit-button" id="quit-game" type="button">Thoát<span aria-hidden="true"> ×</span></button>
       </div>
-      <div class="progress-track" role="progressbar" aria-label="Tiến độ câu hỏi" aria-valuemin="0" aria-valuemax="51" aria-valuenow="0" id="progress-track"><span id="progress-fill"></span></div>
+      <div class="progress-track" role="progressbar" aria-label="Tiến độ câu hỏi" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progress-track"><span id="progress-fill"></span></div>
       <div class="game-status">
-        <div class="question-counter" id="question-counter">Câu 1/51</div>
+        <div class="question-counter" id="question-counter">Câu 1/30</div>
         <div class="timer" id="timer" aria-label="Thời gian còn lại"><span id="timer-number">30</span><small>s</small></div>
         <div class="score-display"><img id="game-badge" class="game-badge" alt="" hidden><div><strong id="score">0</strong><span> điểm</span></div></div>
       </div>
@@ -130,14 +133,14 @@
       </div>
     </section>
   </main>
-  <footer class="app-footer">Phiên bản thử nghiệm <span aria-hidden="true">·</span> V1.5</footer>
+  <footer class="app-footer">Phiên bản thử nghiệm <span aria-hidden="true">·</span> V1.6</footer>
   <dialog id="exit-dialog" aria-labelledby="exit-title">
     <h2 id="exit-title">Kết thúc lượt chơi?</h2><p id="exit-description">Thoát khi đang trả lời sẽ mất toàn bộ điểm.</p>
     <div class="dialog-actions"><button class="btn secondary" id="exit-cancel" type="button">Tiếp tục</button><button class="btn primary" id="exit-confirm" type="button">Thoát game</button></div>
   </dialog>
-  <script src="engine.js?v=1.5" defer></script>
+  <script src="engine.js?v=1.6" defer></script>
   <script src="assets/qr.js" defer></script>
-  <script src="music.js?v=1.4.2" defer></script>
-  <script src="game.js?v=1.5" defer></script>
+  <script src="music.js?v=1.6" defer></script>
+  <script src="game.js?v=1.6" defer></script>
 </body>
 </html>

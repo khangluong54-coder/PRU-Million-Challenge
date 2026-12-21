@@ -5,10 +5,10 @@
   else root.PruEngine = api;
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
-  const LEVELS = Object.freeze(['VeryEasy', 'Easy', 'Medium', 'Hard', 'VeryHard']);
+  const LEVELS = Object.freeze(['Easy', 'Medium', 'Hard']);
   const LETTERS = Object.freeze(['A', 'B', 'C', 'D']);
   // End-of-stage cumulative points; all existing reward thresholds are preserved.
-  const STAGE_TARGETS = Object.freeze([500,1500,3000,8000,15000]);
+  const STAGE_TARGETS = Object.freeze([500,8000,15000]);
   const REWARDS = Object.freeze([
     Object.freeze({min:500, tier:'Bronze', gift:'Sticker Prudential'}),
     Object.freeze({min:1500, tier:'Silver', gift:'Bút và sổ tay'}),

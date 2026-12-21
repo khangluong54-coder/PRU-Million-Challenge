@@ -10,7 +10,7 @@
     "correct": "B",
     "sourceGroup": "warmup",
     "sourceNumber": 1,
-    "difficulty": "VeryEasy",
+    "difficulty": "Easy",
     "id": 1
   },
   {
@@ -24,7 +24,7 @@
     "correct": "C",
     "sourceGroup": "warmup",
     "sourceNumber": 2,
-    "difficulty": "VeryEasy",
+    "difficulty": "Easy",
     "id": 2
   },
   {
@@ -38,7 +38,7 @@
     "correct": "D",
     "sourceGroup": "warmup",
     "sourceNumber": 3,
-    "difficulty": "VeryEasy",
+    "difficulty": "Easy",
     "id": 3
   },
   {
@@ -52,7 +52,7 @@
     "correct": "A",
     "sourceGroup": "warmup",
     "sourceNumber": 4,
-    "difficulty": "VeryEasy",
+    "difficulty": "Easy",
     "id": 4
   },
   {
@@ -66,7 +66,7 @@
     "correct": "C",
     "sourceGroup": "warmup",
     "sourceNumber": 5,
-    "difficulty": "VeryEasy",
+    "difficulty": "Easy",
     "id": 5
   },
   {
@@ -80,7 +80,7 @@
     "correct": "D",
     "sourceGroup": "official",
     "sourceNumber": 1,
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "id": 6
   },
   {
@@ -94,7 +94,7 @@
     "correct": "B",
     "sourceGroup": "official",
     "sourceNumber": 2,
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "id": 7
   },
   {
@@ -136,7 +136,7 @@
     "correct": "A",
     "sourceGroup": "official",
     "sourceNumber": 5,
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "id": 10
   },
   {
@@ -150,7 +150,7 @@
     "correct": "B",
     "sourceGroup": "official",
     "sourceNumber": 6,
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "id": 11
   },
   {
@@ -182,62 +182,6 @@
     "id": 13
   },
   {
-    "question": "Theo Luật Kinh doanh bảo hiểm, bên mua bảo hiểm là:",
-    "answers": [
-      "Tổ chức, cá nhân giao kết hợp đồng bảo hiểm với doanh nghiệp bảo hiểm và đóng phí bảo hiểm.",
-      "Tổ chức, cá nhân giao kết hợp đồng bảo hiểm với đại lý bảo hiểm và đóng phí bảo hiểm.",
-      "Tổ chức, cá nhân giao kết hợp đồng bảo hiểm với doanh nghiệp môi giới bảo hiểm và đóng phí bảo hiểm.",
-      "Tổ chức, cá nhân giao kết hợp đồng bảo hiểm với doanh nghiệp tái bảo hiểm và đóng phí bảo hiểm."
-    ],
-    "correct": "A",
-    "sourceGroup": "official",
-    "sourceNumber": 9,
-    "difficulty": "Easy",
-    "id": 14
-  },
-  {
-    "question": "Tổ chức, cá nhân được bên mua bảo hiểm hoặc người được bảo hiểm chỉ định để nhận tiền bảo hiểm theo thỏa thuận trong hợp đồng bảo hiểm là:",
-    "answers": [
-      "Người được bảo hiểm.",
-      "Người thụ hưởng.",
-      "Người bảo hiểm.",
-      "Chủ hợp đồng."
-    ],
-    "correct": "B",
-    "sourceGroup": "official",
-    "sourceNumber": 10,
-    "difficulty": "Easy",
-    "id": 15
-  },
-  {
-    "question": "Theo Luật Kinh doanh bảo hiểm, tổ chức, cá nhân giao kết hợp đồng bảo hiểm với doanh nghiệp bảo hiểm và đóng phí bảo hiểm được gọi là:",
-    "answers": [
-      "Người được bảo hiểm.",
-      "Bên mua bảo hiểm.",
-      "Đại lý bảo hiểm.",
-      "Người thụ hưởng."
-    ],
-    "correct": "B",
-    "sourceGroup": "official",
-    "sourceNumber": 11,
-    "difficulty": "Easy",
-    "id": 16
-  },
-  {
-    "question": "Điền vào chỗ trống trong câu sau:\nSự kiện bảo hiểm là ____ do các bên thỏa thuận hoặc pháp luật quy định mà khi sự kiện đó xảy ra thì doanh nghiệp bảo hiểm phải bồi thường, trả tiền bảo hiểm theo thỏa thuận trong hợp đồng bảo hiểm",
-    "answers": [
-      "Sự kiện",
-      "Sự kiện khách quan",
-      "Sự kiện chủ quan",
-      "Sự kiện khách quan hoặc chủ quan"
-    ],
-    "correct": "B",
-    "sourceGroup": "official",
-    "sourceNumber": 12,
-    "difficulty": "Medium",
-    "id": 17
-  },
-  {
     "question": "Chọn phương án đúng về giá trị hoàn lại trong hợp đồng bảo hiểm nhân thọ:",
     "answers": [
       "Số tiền bên mua bảo hiểm sẽ nhận được khi bên mua bảo hiểm chấm dứt hợp đồng trước thời hạn.",
@@ -248,64 +192,8 @@
     "correct": "A",
     "sourceGroup": "official",
     "sourceNumber": 13,
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "id": 18
-  },
-  {
-    "question": "Nếu tính theo đối tượng bảo hiểm, bảo hiểm được phân thành những loại nào?",
-    "answers": [
-      "Bảo hiểm nhân thọ, bảo hiểm tài sản và bảo hiểm trách nhiệm.",
-      "Bảo hiểm con người (tuổi thọ, tính mạng, sức khỏe)- Bảo hiểm tài sản và bảo hiểm thiệt hại- BH trách nhiệm",
-      "Bảo hiểm sức khỏe, bảo hiểm tài sản và bảo hiểm thiệt hại.",
-      "Bảo hiểm nhân thọ, bảo hiểm sức khỏe và bảo hiểm trách nhiệm."
-    ],
-    "correct": "B",
-    "sourceGroup": "official",
-    "sourceNumber": 14,
-    "difficulty": "Easy",
-    "id": 19
-  },
-  {
-    "question": "Nếu tính theo loại hình bảo hiểm, bảo hiểm được phân thành những loại nào?",
-    "answers": [
-      "Bảo hiểm nhân thọ; bảo hiểm sức khỏe; bảo hiểm phi nhân thọ.",
-      "Bảo hiểm nhân thọ và bảo hiểm sức khỏe; bảo hiểm tài sản và bảo hiểm thiệt hại; bảo hiểm trách nhiệm.",
-      "Bảo hiểm nhân thọ; bảo hiểm tài sản; bảo hiểm phi nhân thọ.",
-      "Bảo hiểm sức khỏe; bảo hiểm thiệt hại; bảo hiểm phi nhân thọ."
-    ],
-    "correct": "A",
-    "sourceGroup": "official",
-    "sourceNumber": 15,
-    "difficulty": "Easy",
-    "id": 20
-  },
-  {
-    "question": "Khoản tiền mà bên mua bảo hiểm đóng cho doanh nghiệp bảo hiểm theo thỏa thuận trong hợp đồng bảo hiểm là:",
-    "answers": [
-      "Số tiền bảo hiểm.",
-      "Phí bảo hiểm.",
-      "Giá trị bảo hiểm.",
-      "Số tiền bồi thường."
-    ],
-    "correct": "B",
-    "sourceGroup": "official",
-    "sourceNumber": 16,
-    "difficulty": "Easy",
-    "id": 21
-  },
-  {
-    "question": "Theo Luật Kinh doanh bảo hiểm, bên nhận phí bảo hiểm để bồi thường, trả tiền bảo hiểm khi xảy ra sự kiện bảo hiểm theo thỏa thuận trong hợp đồng bảo hiểm là:",
-    "answers": [
-      "Doanh nghiệp môi giới bảo hiểm",
-      "Đại lý bảo hiểm.",
-      "Doanh nghiệp bảo hiểm.",
-      "A, B, C đúng"
-    ],
-    "correct": "C",
-    "sourceGroup": "official",
-    "sourceNumber": 17,
-    "difficulty": "Easy",
-    "id": 22
   },
   {
     "question": "Những yếu tố nào được xác định là cơ hội thúc đẩy sự phát triển của ngành bảo hiểm nhân thọ Việt Nam?",
@@ -318,36 +206,8 @@
     "correct": "B",
     "sourceGroup": "official",
     "sourceNumber": 18,
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "id": 23
-  },
-  {
-    "question": "Trong hợp đồng bảo hiểm nhân thọ, bên mua bảo hiểm có vai trò gì?",
-    "answers": [
-      "Giao kết hợp đồng bảo hiểm với doanh nghiệp bảo hiểm và đóng phí bảo hiểm",
-      "Là người được bảo hiểm, là cơ sở để xác định rủi ro.",
-      "Người nhận quyền lợi khi điều kiện chi trả được đáp ứng.",
-      "Chỉ nhận quyền lợi khi có sự kiện rủi ro xảy ra"
-    ],
-    "correct": "A",
-    "sourceGroup": "official",
-    "sourceNumber": 19,
-    "difficulty": "Easy",
-    "id": 24
-  },
-  {
-    "question": "Ai là người thụ hưởng quyền lợi bảo hiểm theo thỏa thuận trong hợp đồng bảo hiểm?",
-    "answers": [
-      "là tổ chức, cá nhân sở hữu hợp đồng và thực hiện quyền/nghĩa vụ theo hợp đồng.",
-      "là người được bảo hiểm, là cơ sở để xác định rủi ro.",
-      "là tổ chức, cá nhân được bên mua bảo hiểm hoặc người được bảo hiểm chỉ định để nhận tiền bảo hiểm",
-      "là tổ chức, cá nhân đóng phí để duy trì quyền lợi theo điều khoản."
-    ],
-    "correct": "C",
-    "sourceGroup": "official",
-    "sourceNumber": 20,
-    "difficulty": "Easy",
-    "id": 25
   },
   {
     "question": "Theo kết quả kinh doanh bán niên 2026, tổng tài sản của Prudential Việt Nam đạt mức bao nhiêu?",
@@ -490,104 +350,6 @@
     "id": 35
   },
   {
-    "question": "Việc xây dựng kho thóc lúa dự trữ chung trong xã hội cổ đại phản ánh rõ nhất nguyên lý nào đặt nền móng cho ngành bảo hiểm?",
-    "answers": [
-      "Chuyển giao toàn bộ rủi ro từ cá nhân sang một tổ chức chuyên nghiệp.",
-      "Huy động nguồn lực chung để hỗ trợ các thành viên khi xảy ra biến cố bất lợi.",
-      "Phân bổ lợi nhuận giữa các thành viên dựa trên mức độ đóng góp.",
-      "Tích lũy tài sản cá nhân nhằm bảo đảm khả năng tự khắc phục tổn thất."
-    ],
-    "correct": "B",
-    "sourceGroup": "advanced",
-    "sourceNumber": 1,
-    "difficulty": "Hard",
-    "id": 36
-  },
-  {
-    "question": "Trong hoạt động thương mại hàng hải, yếu tố nào góp phần thúc đẩy sự phát triển của bảo hiểm hàng hải vào khoảng thế kỷ XV?",
-    "answers": [
-      "Sự xuất hiện của các công ty bảo hiểm cổ phần chuyên nghiệp tại châu Âu.",
-      "Sự phát triển của các phương pháp thống kê để tính toán chính xác mọi rủi ro.",
-      "Sự mở rộng giao thương giữa các châu lục làm gia tăng nhu cầu chia sẻ những tổn thất có thể xảy ra trong các chuyến đi biển.",
-      "Sự ra đời của các quy định bắt buộc chủ tàu phải tham gia bảo hiểm trước mỗi chuyến đi."
-    ],
-    "correct": "C",
-    "sourceGroup": "advanced",
-    "sourceNumber": 2,
-    "difficulty": "Hard",
-    "id": 37
-  },
-  {
-    "question": "Trong giai đoạn đầu của hoạt động bảo hiểm hàng hải, người nhận quyền lợi bảo hiểm có thể phải bán tài sản hoặc rút tiền ngân hàng khi tổn thất xảy ra. Thực tế này phản ánh hạn chế chủ yếu nào?",
-    "answers": [
-      "Người nhận bảo hiểm chưa có khả năng xác định nguyên nhân gây ra tổn thất.",
-      "Nguồn lực tài chính để thực hiện cam kết bồi thường còn phụ thuộc nhiều vào khả năng tài chính của từng cá nhân nhận quyền lợi bảo hiểm.",
-      "Người được bảo hiểm chưa thực hiện nghĩa vụ đóng phí trước khi xảy ra tổn thất.",
-      "Các rủi ro hàng hải chưa được xác định trong thỏa thuận giữa các bên."
-    ],
-    "correct": "B",
-    "sourceGroup": "advanced",
-    "sourceNumber": 3,
-    "difficulty": "VeryHard",
-    "id": 38
-  },
-  {
-    "question": "Nhận định nào phản ánh chính xác nhất bản chất của nguyên tắc “số đông bù số ít” trong bảo hiểm?",
-    "answers": [
-      "Tất cả người tham gia đều được nhận khoản bồi thường tương ứng với số phí đã đóng.",
-      "Nguồn đóng góp của nhiều người tham gia được sử dụng để chi trả cho những trường hợp gặp rủi ro thuộc phạm vi bảo hiểm.",
-      "Người không gặp rủi ro có trách nhiệm trực tiếp bồi thường cho người gặp rủi ro.",
-      "Mọi tổn thất phát sinh trong cộng đồng đều được quỹ bảo hiểm thanh toán."
-    ],
-    "correct": "B",
-    "sourceGroup": "advanced",
-    "sourceNumber": 4,
-    "difficulty": "Hard",
-    "id": 39
-  },
-  {
-    "question": "Điểm khác biệt nổi bật giữa quan điểm của Dennis Kessler và Monique Gaullier về bảo hiểm là gì?",
-    "answers": [
-      "Dennis Kessler nhấn mạnh cơ chế chuyển giao rủi ro, còn Monique Gaullier chỉ đề cập đến việc hình thành quỹ chung.",
-      "Dennis Kessler nhấn mạnh sự đóng góp của số đông cho tổn thất của số ít, còn Monique Gaullier mô tả quan hệ giữa các bên và trách nhiệm đền bù dựa trên phương pháp thống kê.",
-      "Dennis Kessler xem bảo hiểm là hoạt động đầu tư, còn Monique Gaullier xem bảo hiểm là hoạt động tiết kiệm.",
-      "Dennis Kessler tập trung vào trách nhiệm của doanh nghiệp bảo hiểm, còn Monique Gaullier chỉ đề cập đến nghĩa vụ của người được bảo hiểm."
-    ],
-    "correct": "B",
-    "sourceGroup": "advanced",
-    "sourceNumber": 5,
-    "difficulty": "VeryHard",
-    "id": 40
-  },
-  {
-    "question": "Có người cho rằng: “Khi đã tham gia bảo hiểm, mọi tổn thất tài chính phát sinh đều phải được doanh nghiệp bảo hiểm chi trả.” Nhận định nào phản biện chính xác nhất quan điểm này?",
-    "answers": [
-      "Doanh nghiệp bảo hiểm chỉ có trách nhiệm chi trả khi người tham gia đã đóng phí trong thời gian dài.",
-      "Doanh nghiệp bảo hiểm chỉ chi trả những tổn thất có giá trị lớn, vượt quá khả năng tài chính của người tham gia.",
-      "Doanh nghiệp bảo hiểm có trách nhiệm chi trả mọi tổn thất bất ngờ, không phụ thuộc vào nguyên nhân phát sinh.",
-      "Doanh nghiệp bảo hiểm chỉ có trách nhiệm chi trả đối với những rủi ro, tổn thất thuộc phạm vi bảo hiểm theo thỏa thuận."
-    ],
-    "correct": "D",
-    "sourceGroup": "advanced",
-    "sourceNumber": 6,
-    "difficulty": "Hard",
-    "id": 41
-  },
-  {
-    "question": "Phát biểu nào sau đây là SAI về bức tranh hiện tại và cơ hội phát triển của ngành bảo hiểm nhân thọ tại Việt Nam?",
-    "answers": [
-      "Nhận thức, chất lượng tư vấn và niềm tin vào bảo hiểm nhân thọ là những yếu tố quan trọng đối với sự phát triển của ngành.",
-      "Chuyển đổi số, ứng dụng công nghệ mới và cải tiến sản phẩm bảo hiểm nhân thọ là những yếu tố tạo cơ hội phát triển cho ngành.",
-      "Mục tiêu đến năm 2030, tỷ lệ thâm nhập bảo hiểm đạt 18%, đồng thời phạm vi bảo vệ khách hàng tăng từ 10 triệu lên 19 triệu người.",
-      "Việc hoàn thiện chính sách pháp luật theo hướng siết chặt hơn là một trong những yếu tố định hình sự phát triển của ngành bảo hiểm nhân thọ."
-    ],
-    "correct": "C",
-    "sourceGroup": "advanced",
-    "sourceNumber": 7,
-    "difficulty": "VeryHard",
-    "id": 42
-  },
-  {
     "question": "Phát biểu nào sau đây là SAI về lịch sử phát triển của Tập đoàn Prudential?",
     "answers": [
       "Prudential được thành lập năm 1848 tại London, Anh.",
@@ -600,20 +362,6 @@
     "sourceNumber": 8,
     "difficulty": "Hard",
     "id": 43
-  },
-  {
-    "question": "Phát biểu nào sau đây phản ánh KHÔNG chính xác về Tập đoàn Prudential?",
-    "answers": [
-      "Prudential có lịch sử hoạt động từ năm 1848.",
-      "Prudential hiện tập trung kinh doanh tại châu Á và châu Phi.",
-      "Prudential có trụ sở chính tại Hong Kong.",
-      "Prudential được thành lập tại Hong Kong và sau đó mở rộng hoạt động sang Anh."
-    ],
-    "correct": "D",
-    "sourceGroup": "advanced",
-    "sourceNumber": 9,
-    "difficulty": "Hard",
-    "id": 44
   },
   {
     "question": "Nội dung nào KHÔNG thuộc ba trụ cột chiến lược của Tập đoàn Prudential?",
@@ -644,34 +392,6 @@
     "id": 46
   },
   {
-    "question": "Cặp sự kiện và thời điểm nào sau đây KHÔNG chính xác?",
-    "answers": [
-      "Năm 1995: Thành lập văn phòng đại diện Prudential tại Hà Nội.",
-      "Năm 2000: Đạt 100.000 hợp đồng bảo hiểm.",
-      "Năm 2002: Khách hàng thứ một triệu được bảo vệ bởi Prudential.",
-      "Năm 2003: Prudential chính thức được cấp phép kinh doanh bảo hiểm nhân thọ tại Việt Nam."
-    ],
-    "correct": "D",
-    "sourceGroup": "advanced",
-    "sourceNumber": 12,
-    "difficulty": "VeryHard",
-    "id": 47
-  },
-  {
-    "question": "Phát biểu nào sau đây phản ánh chính xác sự phát triển của Prudential Việt Nam trong giai đoạn 2008–2009?",
-    "answers": [
-      "Năm 2008, Prudential ra mắt quỹ PRUlink Tương Lai Xanh; năm 2009 bắt đầu triển khai bảo hiểm liên kết đơn vị.",
-      "Năm 2008, Prudential tiên phong ra mắt dòng bảo hiểm liên kết đơn vị; năm 2009 ghi dấu mốc phát triển mạng lưới dịch vụ phủ khắp 63 tỉnh thành.",
-      "Năm 2008, Prudential triển khai mô hình Văn phòng Tổng đại lý đầu tiên; năm 2009 ra mắt dòng bảo hiểm liên kết đơn vị.",
-      "Năm 2008, Prudential ra mắt bảo hiểm liên kết chung; năm 2009 đạt 100.000 hợp đồng bảo hiểm đầu tiên."
-    ],
-    "correct": "B",
-    "sourceGroup": "advanced",
-    "sourceNumber": 13,
-    "difficulty": "VeryHard",
-    "id": 48
-  },
-  {
     "question": "Phát biểu nào sau đây là SAI về các cột mốc ghi nhận thành tựu của Prudential Việt Nam?",
     "answers": [
       "Năm 2011, Prudential được trao tặng Huân chương Lao động hạng Ba.",
@@ -682,22 +402,8 @@
     "correct": "C",
     "sourceGroup": "advanced",
     "sourceNumber": 14,
-    "difficulty": "VeryHard",
+    "difficulty": "Hard",
     "id": 49
-  },
-  {
-    "question": "Phát biểu nào sau đây là SAI về thành tựu MDRT của Prudential Việt Nam?",
-    "answers": [
-      "Năm 2023, Prudential Việt Nam đạt vị trí số 6 toàn cầu về số lượng MDRT.",
-      "Năm 2024, Prudential Việt Nam đứng đầu thị trường Việt Nam và thuộc Top 12 toàn cầu về số lượng MDRT.",
-      "Năm 2025, Prudential Việt Nam lần đầu tiên dẫn đầu thị trường Việt Nam về số lượng MDRT.",
-      "Năm 2025, Prudential Việt Nam ghi nhận ba năm liên tiếp dẫn đầu thị trường Việt Nam về số lượng MDRT."
-    ],
-    "correct": "C",
-    "sourceGroup": "advanced",
-    "sourceNumber": 15,
-    "difficulty": "VeryHard",
-    "id": 50
   },
   {
     "question": "Cặp sự kiện nào sau đây phản ánh chính xác sự phát triển của Prudential Việt Nam từ năm 2019 đến năm 2020?",
@@ -710,7 +416,7 @@
     "correct": "B",
     "sourceGroup": "advanced",
     "sourceNumber": 16,
-    "difficulty": "VeryHard",
+    "difficulty": "Hard",
     "id": 51
   }
 ]

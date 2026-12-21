@@ -3,7 +3,7 @@
   const E=window.PruEngine;
   const $=id=>document.getElementById(id);
   const screens=[...document.querySelectorAll('.screen')];
-  const levels={VeryEasy:'Siêu dễ',Easy:'Dễ',Medium:'Trung bình',Hard:'Khó',VeryHard:'Siêu khó'};
+  const levels={Easy:'Dễ',Medium:'Trung bình',Hard:'Khó'};
   const number=new Intl.NumberFormat('vi-VN');
   let bank=[], round=null, interval=null, currentScreen='home';
   let buttons=[];
@@ -17,10 +17,10 @@
   }
   async function loadBank(){try{
     if(Array.isArray(window.__PRU_QUESTIONS__))bank=window.__PRU_QUESTIONS__;
-    else {const response=await fetch('./questions.json',{cache:'no-store'});if(!response.ok)throw Error('Không thể tải dữ liệu câu hỏi.');bank=await response.json();}
+    else {const response=await fetch('./questions.json?v=1.6',{cache:'no-store'});if(!response.ok)throw Error('Không thể tải dữ liệu câu hỏi.');bank=await response.json();}
     E.validateBank(bank);
     $('home-subtitle').textContent=bank.length+' câu hỏi · Độ khó tăng dần';
-    $('rule-question-count').textContent=bank.length+' câu hỏi, tự động tăng độ khó từ siêu dễ đến siêu khó.';
+    $('rule-question-count').textContent=bank.length+' câu hỏi: '+E.LEVELS.map(level=>bank.filter(q=>q.difficulty===level).length+' câu '+levels[level].toLowerCase()).join(', ')+'.';
     const ladder=E.makeScoreLadder(E.makeProgressiveRound(bank));
     const maxBonus=Math.max(...ladder.map((points,index)=>points-(ladder[index-1]||0)));
     const baseMax=ladder[ladder.length-1];
@@ -41,7 +41,7 @@
   const stopTimer=()=>{if(interval!==null){clearInterval(interval);interval=null;}};
   function begin(){
     if(!bank.length)return;
-    try{stopTimer();round=E.startRound(E.makeProgressiveRound(bank));show('game');renderQuestion();}
+    try{stopTimer();window.PruMusic?.reset?.();round=E.startRound(E.makeProgressiveRound(bank));show('game');renderQuestion();}
     catch(err){show('home');setLoadState(false,err.message);}
   }
   function renderQuestion(){
@@ -164,6 +164,8 @@
       return;
     }
     stopTimer();$('help-panel').hidden=true;
+    if(outcome.outcome==='correct')window.PruMusic?.playCorrect?.();
+    else window.PruMusic?.playOutcome?.('lose');
     if(outcome.outcome==='timeout'){updateTimer(0);if($('exit-dialog').open)$('exit-dialog').close();}
     buttons.forEach(b=>{b.disabled=true;b.classList.toggle('correct',b.dataset.letter===outcome.correct);b.classList.toggle('wrong',outcome.outcome==='wrong'&&b.dataset.letter===round.currentChoice);b.classList.toggle('dimmed',b.dataset.letter!==outcome.correct&&b.dataset.letter!==round.currentChoice);});
     $('score').textContent=number.format(round.score);
@@ -180,6 +182,7 @@
   function displayResult(){
     stopTimer();if($('exit-dialog').open)$('exit-dialog').close();
     const won=round.outcome==='completed'||round.outcome==='cashedOut';
+    window.PruMusic?.playOutcome?.(won?'victory':'lose');
     const titles={completed:round.skippedCount?'Hoàn thành hành trình!':'Chinh phục thành công!',cashedOut:'Bảo toàn điểm thành công!',timeout:'Hết giờ!',wrong:'Kết thúc lượt chơi',quit:'Đã thoát lượt chơi'};
     $('result-title').textContent=titles[round.outcome]||'Kết thúc lượt chơi';
     $('result-icon').textContent=won?'★':'×';

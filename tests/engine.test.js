@@ -4,25 +4,22 @@ const Q=require('../assets/qr.js');
 const bank=require('../questions.json');
 const ladder=E.makeScoreLadder(E.makeProgressiveRound(bank));
 const N=bank.length;
-const counts=[5,15,15,8,8];
-assert.equal(bank.length,51);
+const counts=[5,20,5];
+assert.equal(bank.length,30);
 assert(E.validateBank(bank));
-assert.deepEqual(E.LEVELS.map(l=>bank.filter(q=>q.difficulty===l).length),[5,15,15,8,8]);
+assert.deepEqual(E.LEVELS.map(l=>bank.filter(q=>q.difficulty===l).length),[5,20,5]);
 // Source order and answer letters reproduce the bold choices in the three Word documents.
-const expectedKeys={
+const sourceKeys={
   warmup:'B C D A C',
   official:'D B C B A B B C A B B B A B A B C B A C C B B C B B B B B A',
   advanced:'B C B B B D C C D C C D B C C B'
 };
-for (const [group,key] of Object.entries(expectedKeys)){
-  const rows=bank.filter(q=>q.sourceGroup===group);
-  assert.equal(rows.map(q=>q.correct).join(' '),key);
-  assert.deepEqual(rows.map(q=>q.sourceNumber),rows.map((q,i)=>i+1));
-}
-assert.equal(new Set(bank.map(q=>q.question)).size,51);
+for(const q of bank)assert.equal(q.correct,sourceKeys[q.sourceGroup].split(' ')[q.sourceNumber-1]);
+assert.deepEqual(bank.map(q=>q.id),[1,2,3,4,5,6,7,8,9,10,11,12,13,18,23,26,27,28,29,30,31,32,33,34,35,43,45,46,49,51]);
+assert.equal(new Set(bank.map(q=>q.question)).size,30);
 assert.equal(ladder.length,N);
 assert(ladder.every((score,i)=>score>(ladder[i-1]||0)));
-assert.deepEqual([4,19,34,42,50].map(i=>ladder[i]),[500,1500,3000,8000,15000]);
+assert.deepEqual([4,24,29].map(i=>ladder[i]),[500,8000,15000]);
 assert.equal(E.rewardFor(0),null);
 assert.equal(E.rewardFor(499),null);
 for(const [score,tier] of [[500,'Bronze'],[1499,'Bronze'],[1500,'Silver'],[3000,'Gold'],[8000,'Platinum'],[15000,'Diamond']]){
@@ -88,7 +85,7 @@ for(let attempt=0;attempt<10;attempt++){
 const legacy=bank.map(q=>({...q,difficulty:q.difficulty==='VeryEasy'?'Easy':q.difficulty==='VeryHard'?'Hard':q.difficulty}));
 assert.deepEqual(E.makeProgressiveRound(legacy).map(q=>q.difficulty),['Easy','Medium','Hard'].flatMap(l=>Array(legacy.filter(q=>q.difficulty===l).length).fill(l)));
 assert.throws(()=>E.validateBank([bank[0],bank[0]]));
-assert.equal(E.makeProgressiveRound(bank.filter(q=>q.difficulty!=='VeryHard')).length,43);
+assert.equal(E.makeProgressiveRound(bank.filter(q=>q.difficulty!=='Hard')).length,25);
 assert.throws(()=>E.makeProgressiveRound([]));
 let seed=20261217;
 const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -98,6 +95,6 @@ for(let i=0;i<250;i++){
   assert.equal(new Set(qs.map(q=>q.id)).size,N);
   qs.forEach(q=>seen.add(q.id));
 }
-assert.equal(seen.size,51);
+assert.equal(seen.size,30);
 const matrix=Q.makeMatrix('https://example.github.io/pru-quiz/');assert.equal(matrix.length,37);assert(matrix.every(r=>r.length===37&&r.every(v=>typeof v==='boolean')));assert.throws(()=>Q.makeMatrix('x'.repeat(107)));
-console.log('PASS: score ladder, all reward thresholds, 50 cashout positions, wrong/timeout/quit at every question, no duplicate advance, full completion, independent decision time, 51 questions in five progressive stages, bank and QR.');
+console.log('PASS: score ladder, all reward thresholds, 29 cashout positions, wrong/timeout/quit at every question, no duplicate advance, full completion, independent decision time, 30 questions in three progressive stages, bank and QR.');
