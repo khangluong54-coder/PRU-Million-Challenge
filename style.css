@@ -302,10 +302,148 @@ dialog::backdrop{background:#09163099}dialog h2{font-size:24px;margin:0 0 8px}di
   .help-short{font-size:11px}
   .help-state{font-size:9px}
 }
-#home-subtitle {
-    display: none;
-}
 
-#header-caption {
-    visibility: hidden;
+/* V1.6.1 — Home Screen refresh: same campaign imagery and game behaviour. */
+/* Preserve the two previously requested hidden labels. */
+#home-subtitle { display: none; }
+#header-caption { visibility: hidden; }
+
+/* Use the entire photograph, without the empty header separator or footer. */
+body[data-screen="home"] .app-header,
+body[data-screen="home"] .app-footer { display: none; }
+body[data-screen="home"] .app-main {
+  padding: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+body[data-screen="home"] .screen-home {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+body[data-screen="home"] .home-content {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+}
+body[data-screen="home"] .home-hero {
+  width: min(100%, 960px);
+  padding: clamp(56px, 17vh, 190px) 20px 24px;
+  text-shadow: 0 3px 20px #07152c99;
+}
+body[data-screen="home"] .home-hero h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .11em;
+  margin: 0;
+  font-size: clamp(38px, min(5.3vw, 9.2vh), 94px);
+  line-height: 1.05;
+  letter-spacing: -.025em;
+  font-weight: 800;
+}
+.home-title-intro { display: block; font-size: .76em; font-weight: 700; }
+.home-title-name { display: block; font-size: 1em; font-weight: 800; white-space: nowrap; }
+body[data-screen="home"] .hero-ribbon { display: none; }
+body[data-screen="home"] .home-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.55vw, 26px);
+  width: 100%;
+  margin: clamp(24px, 4.2vh, 48px) auto 0;
+}
+body[data-screen="home"] .home-actions .btn {
+  min-height: clamp(52px, 8vh, 76px);
+  font-size: clamp(18px, 1.94vw, 30px);
+  font-weight: 700;
+  padding: 10px 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+body[data-screen="home"] #home-start {
+  width: clamp(166px, 18.6vw, 310px);
+  gap: .45em;
+  background: var(--red);
+  color: #fff;
+}
+body[data-screen="home"] #home-start:not(:disabled):hover { background: var(--red-dark); }
+.start-arrow { display: inline-block; line-height: 1; font-size: 1.18em; font-weight: 400; }
+body[data-screen="home"] #home-rules {
+  width: clamp(126px, 13.35vw, 224px);
+  color: #fff;
+  background: #0b1c36a8;
+  border: 1.5px solid #fff;
+  text-shadow: 0 1px 6px #0007;
+}
+body[data-screen="home"] #home-rules:hover { background: #203954de; border-color: #fff; }
+body[data-screen="home"] .load-message { margin: 12px auto 0; }
+
+/* Compact QR card; preserve the generated QR and copy-link action. */
+body[data-screen="home"] .qr-panel {
+  right: clamp(16px, 3.1vw, 54px);
+  bottom: clamp(15px, 6.3vh, 64px);
+  gap: 10px;
+  padding: 10px 13px;
+  max-width: none;
+  width: max-content;
+  border-radius: 15px;
+  background: #fffdf7ef;
+}
+body[data-screen="home"] .qr-wrap { flex-basis: 76px; padding: 2px; }
+body[data-screen="home"] .qr-wrap canvas { width: 74px; height: 74px; }
+body[data-screen="home"] .qr-panel h2 { font-size: clamp(14px, 1.15vw, 18px); margin: 0 0 4px; }
+body[data-screen="home"] #qr-description {
+  font-size: 11px;
+  max-width: 180px;
+  margin-bottom: 3px;
+}
+/* Hide the redundant instruction on the normal public-site state but retain
+   useful text when the QR cannot be generated, and the accessible copy link. */
+body[data-screen="home"] .qr-panel:has(.qr-wrap:not([hidden])) #qr-description { display: none; }
+body[data-screen="home"] .qr-panel #copy-url { font-size: 11px; }
+
+/* Portrait adaptation keeps the original mobile background and avoids clipping. */
+@media (max-width: 880px) and (orientation: portrait) {
+  body[data-screen="home"] .home-hero {
+    width: min(100%, 640px);
+    padding: clamp(90px, 24vh, 260px) 16px 24px;
+  }
+  body[data-screen="home"] .home-hero h1 {
+    font-size: clamp(28px, 8.8vw, 60px);
+  }
+  body[data-screen="home"] .home-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 10px;
+    width: min(100%, 400px);
+    margin-top: clamp(22px, 3.5vh, 38px);
+  }
+  body[data-screen="home"] .home-actions .btn {
+    width: 100% !important;
+    font-size: clamp(15px, 4.4vw, 21px);
+    min-height: 51px;
+    padding: 10px 8px;
+  }
+  body[data-screen="home"] .qr-panel { display: none; }
+}
+@media (max-width: 340px) and (orientation: portrait) {
+  body[data-screen="home"] .home-actions {
+    width: min(100%, 230px);
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 660px) and (orientation: landscape) {
+  body[data-screen="home"] .home-hero { padding-top: clamp(26px, 13vh, 100px); }
+  body[data-screen="home"] .home-hero h1 { font-size: clamp(30px, min(5.3vw, 10vh), 60px); }
+  body[data-screen="home"] .home-actions { margin-top: 22px; }
+  body[data-screen="home"] .home-actions .btn { min-height: 46px; font-size: clamp(16px, 2vw, 22px); }
+  body[data-screen="home"] .qr-panel { right: 12px; bottom: 12px; padding: 7px; gap: 7px; }
+  body[data-screen="home"] .qr-wrap { flex-basis: 64px; }
+  body[data-screen="home"] .qr-wrap canvas { width: 62px; height: 62px; }
+}
+@media (max-width: 670px) and (orientation: landscape) {
+  body[data-screen="home"] .qr-panel { display: none; }
 }
