@@ -302,3 +302,10 @@ dialog::backdrop{background:#09163099}dialog h2{font-size:24px;margin:0 0 8px}di
   .help-short{font-size:11px}
   .help-state{font-size:9px}
 }
+#home-subtitle {
+    display: none;
+}
+
+#header-caption {
+    visibility: hidden;
+}
